@@ -160,3 +160,5 @@ There are 3 types of datasets:
 - Training: The enter complete dataset that would be used to extract features and train to fit a model etc.
 - Validation:  
 -  
+
+<img src="https://latex.codecogs.com/png.latex?\dpi{120}&space;\bg_black&space;\large&space;\frac{1}{2m}&space;\sum_{i=1}^{m}&space;(h_\theta&space;(x^i)&space;-&space;y^i)^2" title="\large \frac{1}{2m} \sum_{i=1}^{m} (h_\theta (x^i) - y^i)^2" />
