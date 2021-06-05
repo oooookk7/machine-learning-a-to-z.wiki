@@ -160,7 +160,3 @@ There are 3 types of datasets:
 - Training: The enter complete dataset that would be used to extract features and train to fit a model etc.
 - Validation:  
 -  
-
-Training Set: Here, you have the complete training dataset. You can extract features and train to fit a model and so on.
-Validation Set: This is crucial to choose the right parameters for your estimator. We can divide the training set into a train set and validation set. Based on the validation test results, the model can be trained(for instance, changing parameters, classifiers). This will help us get the most optimized model.
-Testing Set: Here, once the model is obtained, you can predict using the model obtained on the training set.
