@@ -303,7 +303,7 @@ The intuition can be inferred from the distribution itself on how the [z-score](
 
 (Source: [Donna Roberts, n.d.](https://mathbitsnotebook.com/Algebra2/Statistics/STzScores.html))
 
-Notice the standard deviation in the above example is `3`, hence if the mean is `0` and the deviation is `1`, it will always be within a range of `-1`-`1` for both axis.
+Notice the standard deviation unit range in the above example is `-3`-`3`.
 
 For more other types of feature scalers, read [here](https://towardsdatascience.com/all-about-feature-scaling-bcc0ad75cb35).
 
