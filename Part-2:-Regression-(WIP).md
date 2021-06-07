@@ -184,11 +184,15 @@ Still using the Least-squares approach, we derive the following,
 
 (Source: [M. Bremer, 2012](http://mezeylab.cb.bscb.cornell.edu/labmembers/documents/supplement%205%20-%20multiple%20regression.pdf))
 
-In order to derive the coefficients, we have to solve the following,
+In order to derive the coefficients, let <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\hat{\vec{\beta}}}" /> and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\hat{\vec{y}}}" /> be estimated values of <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\vec{\beta}}" /> and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\vec{y}}" />.
+
+Note that <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\vec{\epsilon}} = \mathbf{\vec{y}} - \mathbf{\hat{\vec{y}}}" />.
+
+We have to solve the following,
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\hat{\vec{y}}} = \mathbf{\vec{\beta}} \cdot \mathbf{\vec{X}}" /><br>
 
-Which gives us this derivation,
+Which by solving gives us this derivation,
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\vec{\beta}} = (\mathbf{\vec{X}}^{'} \cdot \mathbf{\vec{X}})^{-1} \cdot \mathbf{\vec{X}}^{'} \cdot \mathbf{\vec{y}}" /><br>
 
