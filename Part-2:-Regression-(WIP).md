@@ -190,7 +190,7 @@ Note that <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mat
 
 We have to solve the following,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\hat{\vec{y}}} = \mathbf{\vec{\beta}} \cdot \mathbf{\vec{X}}" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\hat{\vec{y}}} = \mathbf{\hat{\vec{\beta}}} \cdot \mathbf{\vec{X}}" /><br>
 
 Which by solving gives us this derivation,
 
