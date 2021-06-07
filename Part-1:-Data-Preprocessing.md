@@ -301,7 +301,7 @@ The intuition can be inferred from the distribution itself on how the [z-score](
 
 <img src="https://mathbitsnotebook.com/Algebra2/Statistics/normalstandard.jpg" width="400" height="auto" />
 
-(Source: [Donna Roberts, n.d.](https://mathbitsnotebook.com/Algebra2/Statistics/STzScores.html) - _Example of normal distribution where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}x" />-axis is the z-score and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}y" /> is the density_)
+(Source: [Donna Roberts, n.d.](https://mathbitsnotebook.com/Algebra2/Statistics/STzScores.html) - _Example of normal distribution where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}x" />-axis is the z-score and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}y" /> is the probability density_)
 
 For more other types of feature scalers, read [here](https://towardsdatascience.com/all-about-feature-scaling-bcc0ad75cb35).
 
