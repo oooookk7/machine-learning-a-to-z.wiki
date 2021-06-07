@@ -66,7 +66,7 @@ Examples include the [Monte Carlo algorithm](https://en.wikipedia.org/wiki/Monte
 
 Models require only a small amount of labeled data with a large amount of unlabeled data during training. These algorithms falls between unsupervised learning and supervised learning, and are a special instance of [Weak supervision](https://en.wikipedia.org/wiki/Weak_supervision) (where noisy, limited, or imprecise sources are used to provide supervision signal for labeling large amounts of training data in a supervised learning setting).
 
-## What is Regression?
+## What is Regression analysis?
 
 <img src="https://i.stack.imgur.com/5UKKs.png" width="450" height="auto" />
 
@@ -116,7 +116,47 @@ Assume we have access to limited data from the year 2001 to 2012, and we want to
 In short, it is by using the function (the line we drew) to predict the value of a dependent variable for an independent variable that is outside the range of our data (e.g. beyond all possible data points).
 
 ## Simple linear regression
-A
+
+<img src="https://www.spss-tutorials.com/img/simple-linear-regression-scatter-conditional-prediction.png" width="400" height="auto" />
+
+(Source: [Ruben Geert van den Berg, n.d.](https://www.spss-tutorials.com/simple-linear-regression/))
+
+It is a linear regression model used to estimate and establish a statistical relationship between the two quantitative variables (with one independent variable <img src="https://latex.codecogs.com/svg.latex?\large\color{White}x" /> and dependent variable <img src="https://latex.codecogs.com/svg.latex?\large\color{White}y" />), and find a linear function <img src="https://latex.codecogs.com/svg.latex?\large\color{White}f(x)" /> (a non-vertical straight line) to predict as accurate as possible the dependent variable values as a function of the independent variable.
+
+### Mathematical explanation
+
+This is the model function where we expect to start drawing our line from,
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}f(x_i) = {\beta}_0 + {\beta}_1 x_i" /><br>
+
+- <img src="https://latex.codecogs.com/svg.latex?\large\color{White}f(x_i)" /> is the estimated (or predicted) value against the actual value <img src="https://latex.codecogs.com/svg.latex?\large\color{White}y_i" />.
+- <img src="https://latex.codecogs.com/svg.latex?\large\color{White}{\beta}_0" /> is the intercept (aka the predicted value of <img src="https://latex.codecogs.com/svg.latex?\large\color{White}y" /> when <img src="https://latex.codecogs.com/svg.latex?\large\color{White}x=0" />).
+- <img src="https://latex.codecogs.com/svg.latex?\large\color{White}{\beta}_1" /> is the regression coefficient (e.g. how much we expect <img src="https://latex.codecogs.com/svg.latex?\large\color{White}y" /> to change as <img src="https://latex.codecogs.com/svg.latex?\large\color{White}x" /> increases).
+- <img src="https://latex.codecogs.com/svg.latex?\large\color{White}x_i" /> is the independent variable at point <img src="https://latex.codecogs.com/svg.latex?\large\color{White}i" />.
+
+However, because not all data points would fit, this would be the representation of the actual function of <img src="https://latex.codecogs.com/svg.latex?\large\color{White}y_i" />,
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}y_i = f(x_i) + {\epsilon}_i" /><br>
+
+- <img src="https://latex.codecogs.com/svg.latex?\large\color{White}{\epsilon}_i" /> is the error of the estimate at point <img src="https://latex.codecogs.com/svg.latex?\large\color{White}i" /> (e.g. how much variation there is in our estimate of the regression coefficient). This is also known as the [residual](https://en.wikipedia.org/wiki/Errors_and_residuals).
+
+Re-arranging it to make <img src="https://latex.codecogs.com/svg.latex?\large\color{White}{\epsilon}_i" /> the subject gives,
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}{\epsilon}_i = y_i - {\beta}_0 - {\beta}_1 x_i" />
+
+We want to find the minimum total residual error, and to achieve that we use the [Least squares](https://en.wikipedia.org/wiki/Ordinary_least_squares) approach, where we want to find <img src="https://latex.codecogs.com/svg.latex?\large\color{White}Q_{min}({\beta}_0, {\beta}_1)" /> such that,
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}Q({\beta}_0, {\beta}_1) = \sum_{i=1}^{n} {\epsilon}_i^2 = \sum_{i=1}^{n} (y_i - {\beta}_0 - {\beta}_1 x_i)^2" />
+
+Let <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\hat{{\beta}_0}" /> and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\hat{{\beta}_1}" /> be estimated values of <img src="https://latex.codecogs.com/svg.latex?\large\color{White}{\beta}_0" /> and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}{\beta}_1" /> so that we can find <img src="https://latex.codecogs.com/svg.latex?\large\color{White}Q_{min}({\beta}_0, {\beta}_1)" />. 
+
+The mean for <img src="https://latex.codecogs.com/svg.latex?\large\color{White}x" /> and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}y" /> are <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\bar{x} = \frac{1}{n} \sum_{i=1}^{n} x_i" /> and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\bar{y} = \frac{1}{n} \sum_{i=1}^{n} y_i" /> respectively.
+
+This leads us to the following formulas to derive the coefficients where,
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\hat{{\beta}_0} = \bar{y} - \hat{{\beta}_1} \bar{x}" /><br>
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\hat{{\beta}_1} = \sum_{i=1}^{n} \frac{(y_i - \bar{y})}{(x_i - \bar{x})}" />
 
 ## Multiple linear regression
 B
