@@ -115,7 +115,7 @@ Assume we have access to limited data from the year 2001 to 2012, and we want to
 
 In short, it is by using the function (the line we drew) to predict the value of a dependent variable for an independent variable that is outside the range of our data (e.g. beyond all possible data points).
 
-## Simple linear regression
+## [Simple linear regression](https://en.wikipedia.org/wiki/Simple_linear_regression)
 
 <img src="https://www.spss-tutorials.com/img/simple-linear-regression-scatter-conditional-prediction.png" width="400" height="auto" />
 
@@ -123,7 +123,7 @@ In short, it is by using the function (the line we drew) to predict the value of
 
 It is a linear regression model used to estimate and establish a statistical relationship between the two quantitative variables (with one independent variable <img src="https://latex.codecogs.com/svg.latex?\large\color{White}x" /> and dependent variable <img src="https://latex.codecogs.com/svg.latex?\large\color{White}y" />), and find a linear function <img src="https://latex.codecogs.com/svg.latex?\large\color{White}f(x)" /> (a non-vertical straight line) to predict as accurate as possible the dependent variable values as a function of the independent variable.
 
-### Mathematical explanation
+### Mathematical description
 
 This is the model function where we expect to start drawing our line from,
 
@@ -144,7 +144,7 @@ Re-arranging it to make <img src="https://latex.codecogs.com/svg.latex?\large\co
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}{\epsilon}_i = y_i - {\beta}_0 - {\beta}_1 x_i" /><br>
 
-We want to find the minimum total residual error, and to achieve that we use the [Least squares](https://en.wikipedia.org/wiki/Ordinary_least_squares) approach, where we want to find <img src="https://latex.codecogs.com/svg.latex?\large\color{White}Q_{min}({\beta}_0, {\beta}_1)" /> such that,
+We want to find the minimum total residual error, and to achieve that we use the [Least squares](https://en.wikipedia.org/wiki/Ordinary_least_squares) approach, where we want to find <img src="https://latex.codecogs.com/svg.latex?\large\color{White}Q_{min}({\beta}_0, {\beta}_1)" /> such that for all <img src="https://latex.codecogs.com/svg.latex?\large\color{White}n" /> data rows,
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}Q({\beta}_0, {\beta}_1) = \sum_{i=1}^{n} {\epsilon}_i^2 = \sum_{i=1}^{n} (y_i - {\beta}_0 - {\beta}_1 x_i)^2" />
 
@@ -158,8 +158,44 @@ This leads us to the following formulas to derive the coefficients where,
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\hat{{\beta}_1} = \sum_{i=1}^{n} \frac{(y_i - \bar{y})}{(x_i - \bar{x})}" />
 
-## Multiple linear regression
-B
+## [Multiple linear regression](http://mezeylab.cb.bscb.cornell.edu/labmembers/documents/supplement%205%20-%20multiple%20regression.pdf)
+
+<img src="http://faculty.cas.usf.edu/mbrannick/regression/Part3/gifs/ChevyPlot.jpg" width="350" height="auto" />
+
+(Source: [mbrannick, n.d.](http://faculty.cas.usf.edu/mbrannick/regression/Part3/Reg2.html))
+
+Similar to the Simple linear regression model except with <img src="https://latex.codecogs.com/svg.latex?\large\color{White}p" /> independent variables from  <img src="https://latex.codecogs.com/svg.latex?\large\color{White}x_{(i,1)}" /> to <img src="https://latex.codecogs.com/svg.latex?\large\color{White}x_{(i,p)}" />.
+
+### Mathematical description
+
+For the case of multiple variables, we are going to denote them in matrix form, where the representation of the actual function is,
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\vec{y}} = \mathbf{\vec{\beta}} \cdot \mathbf{\vec{X}} + \mathbf{\vec{\epsilon}}" /><br>
+
+Where,
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\vec{y}} = \begin{bmatrix}y_1\\ ...\\ y_i\\ \end{bmatrix}, \mathbf{\vec{\beta}} = \begin{bmatrix}{\beta}_1\\ ...\\ {\beta}_p\\ \end{bmatrix}, \mathbf{\vec{\epsilon}} = \begin{bmatrix}{\epsilon}_1\\ ...\\ {\epsilon}_i\\ \end{epsilon}, \mathbf{\vec{X}} =\begin{bmatrix}x_{(1,1)} & ... & x_{(1,p)}\\ ... & ... & ...\\ x_{(i,1)} & ... & x_{(i,p)}\end{bmatrix}" /><br>
+
+Still using the Least-squares approach, we derive the following,
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}Q({\beta}_0, ..., {\beta}_n) = \sum_{i=1}^{n} {\epsilon}^2 = {\epsilon}^{'} \cdot {\epsilon} = (\mathbf{\vec{y}} - \mathbf{\vec{\beta}} \cdot \mathbf{\vec{X}})^{'} \cdot (\mathbf{\vec{y}} - \mathbf{\vec{\beta}} \cdot \mathbf{\vec{X}})" /><br>
+
+<img src="https://raw.githubusercontent.com/oooookk7/machine-learning-a-to-z/master/least-squares-multivariable-regression.png" width="400" height="auto" />
+
+(Source: [M. Bremer, 2012](http://mezeylab.cb.bscb.cornell.edu/labmembers/documents/supplement%205%20-%20multiple%20regression.pdf))
+
+In order to derive the coefficients, we have to solve the following,
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\vec{y}} = \mathbf{\vec{\beta}} \cdot \mathbf{\vec{X}}" /><br>
+
+Which gives us these derivations,
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\vec{\beta}} = (\mathbf{\vec{X}}^{'} \cdot \mathbf{\vec{X}})^{-1} \cdot \mathbf{\vec{X}}^{'} \cdot \mathbf{\vec{y}}" /><br>
+
+
+
+
+
 
 ## Polynomial linear regression
 C
