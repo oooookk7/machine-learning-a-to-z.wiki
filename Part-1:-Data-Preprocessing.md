@@ -235,13 +235,13 @@ Note that <img src="https://latex.codecogs.com/svg.latex?\large\color{White}F({\
 
 Expanding the formula, it results in this (this comes into play of the extra term we mentioned in the cost function),
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}F({\theta}_{0,n})"/><br>
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}= F({\theta}_{0,n-1}) - \color{Orange} \alpha \color{White}(\color{DarkGreen} J^{'} ({\theta}_0, {\theta}_1) \cdot \frac{\partial J}{\partial {\theta_0}} \color{White})"/><br>
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}= F({\theta}_{0,n-1}) - \color{Orange} \alpha \color{White}(\color{DarkGreen} \frac{1}{m} \sum_{i=1}^{m} (h_\theta (x^i)-y^i) \cdot (1) \color{White})"/><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}F({\theta}_{(0,n)})"/><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}= F({\theta}_{(0,n-1)}) - \color{Orange} \alpha \color{White}(\color{DarkGreen} J^{'} ({\theta}_0, {\theta}_1) \cdot \frac{\partial J}{\partial {\theta_0}} \color{White})"/><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}= F({\theta}_{(0,n-1)}) - \color{Orange} \alpha \color{White}(\color{DarkGreen} \frac{1}{m} \sum_{i=1}^{m} (h_\theta (x^i)-y^i) \cdot (1) \color{White})"/><br>
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}F({\theta}_{1,n})"/><br>
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}= F({\theta}_{1,n-1}) - \color{Orange} \alpha \color{White}(\color{DarkGreen} J^{'} ({\theta}_0, {\theta}_1) \cdot \frac{\partial J}{\partial {\theta_0}} \color{White})"/><br>
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}= F({\theta}_{1,n-1}) - \color{Orange} \alpha \color{White}(\color{DarkGreen} \frac{1}{m} \sum_{i=1}^{m} (h_\theta (x^i)-y^i) \cdot (x^i) \color{White})"/><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}F({\theta}_{(1,n)})"/><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}= F({\theta}_{(1,n-1)}) - \color{Orange} \alpha \color{White}(\color{DarkGreen} J^{'} ({\theta}_0, {\theta}_1) \cdot \frac{\partial J}{\partial {\theta_0}} \color{White})"/><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}= F({\theta}_{(1,n-1)}) - \color{Orange} \alpha \color{White}(\color{DarkGreen} \frac{1}{m} \sum_{i=1}^{m} (h_\theta (x^i)-y^i) \cdot (x^i) \color{White})"/><br>
 
 To understand how the derivatives work, this is based on differentiation using [Chain rule](https://tutorial.math.lamar.edu/classes/calci/chainrule.aspx).
 
