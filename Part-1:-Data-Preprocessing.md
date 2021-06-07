@@ -278,7 +278,7 @@ There are 2 types of common feature scaling,
 
 - **Standardization**: Good to use when data follows a Gaussian distribution (not always true). It does not have a bounding range hence outliers will not be affected by standardization.
 
-Ultimately there's no hard-rule to which to choose, and it's always ideal to compare the performance for each for the best results.
+Ultimately there's no hard rule to which to choose, and it's always ideal to compare the performance for each for the best results.
 
 #### Normalization
 
@@ -289,11 +289,11 @@ This is a scaling technique in which values are shifted and rescaled so that the
 Why this would be within the range of `0`-`1`?
 
 1. <img src="https://latex.codecogs.com/svg.latex?\large\color{White}x_{max} - x_{min}"/> would certainly result in the largest distance.
-2. <img src="https://latex.codecogs.com/svg.latex?\large\color{White}x_{new}x - x_{min} \geq 0"/> for all <img src="https://latex.codecogs.com/svg.latex?\large\color{White}x"/>
+2. <img src="https://latex.codecogs.com/svg.latex?\large\color{White}x - x_{min} \geq 0"/> for all <img src="https://latex.codecogs.com/svg.latex?\large\color{White}x"/>
 
 #### Standardization
 
-This is a scaling technique in which values are centered around the mean with a unit standard deviation. This results in a Gaussian distribution with a standard deviation of `1` and mean of `0`.
+This is a scaling technique in which values are centered around the mean with a unit standard deviation. This results in a Gaussian distribution with a standard deviation of `1` and a mean of `0`.
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}x_{new} = \frac{x - \mu}{\sigma}"/><br>
 
