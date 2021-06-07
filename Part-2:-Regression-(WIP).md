@@ -186,9 +186,9 @@ Still using the Least-squares approach, we derive the following,
 
 In order to derive the coefficients, we have to solve the following,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\vec{y}} = \mathbf{\vec{\beta}} \cdot \mathbf{\vec{X}}" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\hat{y}} = \mathbf{\vec{\beta}} \cdot \mathbf{\vec{X}}" /><br>
 
-Which gives us these derivations,
+Which gives us this derivation,
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\vec{\beta}} = (\mathbf{\vec{X}}^{'} \cdot \mathbf{\vec{X}})^{-1} \cdot \mathbf{\vec{X}}^{'} \cdot \mathbf{\vec{y}}" /><br>
 
