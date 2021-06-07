@@ -148,7 +148,7 @@ We want to find the minimum total residual error, and to achieve that we use the
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}Q({\beta}_0, {\beta}_1) = \sum_{i=1}^{n} {\epsilon}_i^2 = \sum_{i=1}^{n} (y_i - {\beta}_0 - {\beta}_1 x_i)^2" />
 
-Let <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\hat{{\beta}_0}" /> and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\hat{{\beta}_1}" /> be estimated values of <img src="https://latex.codecogs.com/svg.latex?\large\color{White}{\beta}_0" /> and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}{\beta}_1" /> so that we can find <img src="https://latex.codecogs.com/svg.latex?\large\color{White}Q_{min}({\beta}_0, {\beta}_1)" />. 
+Let <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\hat{{\beta}_0}" /> and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\hat{{\beta}_1}" /> be estimated values of <img src="https://latex.codecogs.com/svg.latex?\large\color{White}{\beta}_0" /> and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}{\beta}_1" />. Finding these values would help us find <img src="https://latex.codecogs.com/svg.latex?\large\color{White}Q_{min}({\beta}_0, {\beta}_1)" />. 
 
 The mean for <img src="https://latex.codecogs.com/svg.latex?\large\color{White}x" /> and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}y" /> are <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\bar{x} = \frac{1}{n} \sum_{i=1}^{n} x_i" /> and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\bar{y} = \frac{1}{n} \sum_{i=1}^{n} y_i" /> respectively.
 
