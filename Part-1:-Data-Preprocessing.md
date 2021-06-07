@@ -369,11 +369,11 @@ Then apply the above function with <img src="https://latex.codecogs.com/svg.late
 
 Note that <img src="https://latex.codecogs.com/svg.latex?\large\color{White}E[f(x)]" /> is because <img src="https://latex.codecogs.com/svg.latex?\large\color{White}f(x)" /> is deterministic hence resulting in 1 probability.
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}E[(y-g(x))^2]=E[(f(x)+\epsilon - g(x))^2]=...=\color{Orange}(f(x)-E[g(x))])^2\color{White}+\color{Blue}{\sigma}^2\color{White}+\color{DarkGreen}Var[g(x)]" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}E[(y-g(x))^2]=E[(f(x)+\epsilon - g(x))^2]=...=\color{Orange}(f(x)-E[g(x))])^2\color{White}+\color{Turquoise}{\sigma}^2\color{White}+\color{DarkGreen}Var[g(x)]" /><br>
 
 Resulting in,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}Error(x)=\color{Orange}(Bias)^2\color{White}+\color{Blue}Irreducible Error\color{White}+\color{DarkGreen}Variance" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}Error(x)=\color{Orange}(Bias)^2\color{White}+\color{Turquoise}Irreducible Error\color{White}+\color{DarkGreen}Variance" /><br>
 
 The mean (or expectation) of all <img src="https://latex.codecogs.com/svg.latex?\large\color{White}y" /> data points error becomes the <img src="https://latex.codecogs.com/svg.latex?\large\color{White}Error(x)"/>. Some intuition:
 
