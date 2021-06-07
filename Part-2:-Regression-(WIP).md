@@ -164,7 +164,7 @@ This leads us to the following formulas to derive the coefficients where,
 
 (Source: [mbrannick, n.d.](http://faculty.cas.usf.edu/mbrannick/regression/Part3/Reg2.html))
 
-Similar to the Simple linear regression model except with <img src="https://latex.codecogs.com/svg.latex?\large\color{White}p" /> independent variables from  <img src="https://latex.codecogs.com/svg.latex?\large\color{White}x_{(i,1)}" /> to <img src="https://latex.codecogs.com/svg.latex?\large\color{White}x_{(i,p)}" />.
+It is similar to the Simple linear regression model except with <img src="https://latex.codecogs.com/svg.latex?\large\color{White}p" /> independent variables from  <img src="https://latex.codecogs.com/svg.latex?\large\color{White}x_{(i,1)}" /> to <img src="https://latex.codecogs.com/svg.latex?\large\color{White}x_{(i,p)}" />.
 
 ### Mathematical description
 
@@ -191,10 +191,6 @@ In order to derive the coefficients, we have to solve the following,
 Which gives us these derivations,
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\vec{\beta}} = (\mathbf{\vec{X}}^{'} \cdot \mathbf{\vec{X}})^{-1} \cdot \mathbf{\vec{X}}^{'} \cdot \mathbf{\vec{y}}" /><br>
-
-
-
-
 
 
 ## Polynomial linear regression
