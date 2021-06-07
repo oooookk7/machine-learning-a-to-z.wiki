@@ -142,7 +142,7 @@ However, because not all data points would fit, this would be the representation
 
 Re-arranging it to make <img src="https://latex.codecogs.com/svg.latex?\large\color{White}{\epsilon}_i" /> the subject gives,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}{\epsilon}_i = y_i - {\beta}_0 - {\beta}_1 x_i" />
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}{\epsilon}_i = y_i - {\beta}_0 - {\beta}_1 x_i" /><br>
 
 We want to find the minimum total residual error, and to achieve that we use the [Least squares](https://en.wikipedia.org/wiki/Ordinary_least_squares) approach, where we want to find <img src="https://latex.codecogs.com/svg.latex?\large\color{White}Q_{min}({\beta}_0, {\beta}_1)" /> such that,
 
