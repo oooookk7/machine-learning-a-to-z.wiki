@@ -170,7 +170,7 @@ Building upon this, it gives the following formula,
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\sum_{i=1}^{m} (h_\theta (x^i)-y^i)^2" />
 
-Then we use the [Mean-Squared error](https://en.wikipedia.org/wiki/Mean_squared_error) to measure of the quality of the estimator function, and derive the average of all squared errors (how far are they for each point on average).
+Then we use the [Mean-Squared error](https://en.wikipedia.org/wiki/Mean_squared_error) to measure the quality of the estimator function and derive the average of all squared errors (how far are they for each point on average).
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\frac{1}{m} \sum_{i=1}^{m} (h_\theta (x^i)-y^i)^2" />
 
@@ -221,16 +221,16 @@ The algorithm works where all the iterations are repeated until it reaches conve
 
 This can be also described as the equation below, 
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}F({\theta}_{j,1}) = F({\theta}_{j,0}) - \color{Orange} \alpha \color{White}(\color{DarkGreen} \nabla F({\theta}_{j,0}) \color{White})"/><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}F({\theta}_{(j,1)}) = F({\theta}_{(j,0)}) - \color{Orange} \alpha \color{White}(\color{DarkGreen} \nabla F({\theta}_{(j,0)}) \color{White})"/><br>
 
 Where the iterations decrease monotically until <img src="https://latex.codecogs.com/svg.latex?\large\color{White}n"/> (total number of iterations until the min) is reached,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}F({\theta}_{j,0}) > F({\theta}_{j,1}) > ... > F({\theta}_{j,n})"/><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}F({\theta}_{(j,0)}) > F({\theta}_{(j,1)}) > ... > F({\theta}_{(j,n)})"/><br>
 
-Note that <img src="https://latex.codecogs.com/svg.latex?\large\color{White}F({\theta}_{j,n}) = F({\theta}_{j,n-1}) + 0"/> since the gradient would be none on upon reaching the minima and then the iterations stops. To understand the formula,
+Note that <img src="https://latex.codecogs.com/svg.latex?\large\color{White}F({\theta}_{(j,n)}) = F({\theta}_{(j,n-1)}) + 0"/> since the gradient would be none on upon reaching the minima and then the iterations stops. To understand the formula,
 
 - <img src="https://latex.codecogs.com/svg.latex?\large\color{Orange} \alpha"/> is the learning step (aka. how long is the step and how fast should it descend)
-- <img src="https://latex.codecogs.com/svg.latex?\large\color{DarkGreen} \nabla F({\theta}_{j,0})"/> is the gradient (or rate of change) that the function is moving.
+- <img src="https://latex.codecogs.com/svg.latex?\large\color{DarkGreen} \nabla F({\theta}_{(j,0)})"/> is the gradient (or rate of change) that the function is moving.
 - The intuition behind the subtraction of the gradient is due to the descent it is moving (against its gradient or direction it is moving).
 
 Expanding the formula, it results in this (this comes into play of the extra term we mentioned in the cost function),
@@ -266,11 +266,11 @@ Algorithms such as distance-based algorithms (e.g. [K-means](https://en.wikipedi
 
 (Source: [Baijayanta Roy, 2020](https://towardsdatascience.com/all-about-feature-scaling-bcc0ad75cb35) - _Example of gradient descent without feature scaling_)
 
-For example, a huge value X in the formula will affect the step size of the gradient-descent algorithm, and difference in ranges of features will cause different step sizes for each feature. For the gradient descent to move smoothy towards the minima and at the same rate for all features, scaling the data to a standard may aid it.
+For example, a huge value X in the formula will affect the step size of the gradient-descent algorithm, and differences in ranges of features will cause different step sizes for each feature. For the gradient descent to move smoothly towards the minima and at the same rate for all features, scaling the data to a standard may aid it.
 
-For distance-based algorithms, if different features have different scales, there might be a chance that a higher weightage is given to features with higher magnitude which will impact the performance of the ML algorithm and make it biased toward a feature.
+For distance-based algorithms, if different features have different scales, there might be a chance that a higher weightage is given to features with a higher magnitude which will impact the performance of the ML algorithm and make it biased toward a feature.
 
-Some algorithms may assume that the data is also centered at `0`. For example, if we initialise the weights of a small multi-layer perceptron with tanh activitation units to `0` (cenetered around `0`) we want to ensure that the model weights "equally".
+Some algorithms may assume that the data is also centered at `0`. For example, if we initialize the weights of a small multi-layer perceptron with tanh activation units to `0` (centered around `0`) we want to ensure that the model weights "equally".
 
 There are 2 types of common feature scaling,
 
