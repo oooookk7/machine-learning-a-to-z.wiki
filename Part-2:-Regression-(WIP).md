@@ -14,7 +14,7 @@ It's seen as a sub-field of [AI (Artificial Intelligence)](https://en.wikipedia.
 
 ## Categorization
 
-### Supervised learning
+### [Supervised learning](https://en.wikipedia.org/wiki/Supervised_learning)
 
 <img src="https://miro.medium.com/max/4448/1*_YfYURermogYfTxYUEhXNA.jpeg" width="500" height="auto" />
 
@@ -28,11 +28,11 @@ These models learn from a labeled dataset that comes from some observations (e.g
 
 #### Types
 
-- **Classification**: Problem when the output variable is a category (e.g. disease or no disease). Examples include the [SVM (Support Vector Machine)](https://en.wikipedia.org/wiki/Support-vector_machine), the [Random Forest Classification](https://en.wikipedia.org/wiki/Random_forest), and the [Naive Bayers Classifer](https://en.wikipedia.org/wiki/Naive_Bayes_classifier).
+- **[Classification](https://en.wikipedia.org/wiki/Statistical_classification)**: Problem when the output variable is a category (e.g. disease or no disease). Examples include the [SVM (Support Vector Machine)](https://en.wikipedia.org/wiki/Support-vector_machine), the [Random Forest Classification](https://en.wikipedia.org/wiki/Random_forest), and the [Naive Bayers Classifer](https://en.wikipedia.org/wiki/Naive_Bayes_classifier).
 
-- **Regression**: Problem when the output variable is a real continuous value (e.g. stock price prediction). Examples include the [Linear Regression](https://en.wikipedia.org/wiki/Linear_regression), the [Random Forest Regression](https://en.wikipedia.org/wiki/Random_forest), and the [SVR (Support Vector Regression)](https://en.wikipedia.org/wiki/Support-vector_machine).
+- **[Regression](https://en.wikipedia.org/wiki/Regression_analysis)**: Problem when the output variable is a real continuous value (e.g. stock price prediction). Examples include the [Linear Regression](https://en.wikipedia.org/wiki/Linear_regression), the [Random Forest Regression](https://en.wikipedia.org/wiki/Random_forest), and the [SVR (Support Vector Regression)](https://en.wikipedia.org/wiki/Support-vector_machine).
 
-### Non-Supervised learning
+### [Non-Supervised learning](https://en.wikipedia.org/wiki/Unsupervised_learning)
 
 <img src="https://miro.medium.com/max/4448/1*f3xba3IZ-8vwsyzhoTlpzw.jpeg" width="500" height="auto" />
 
@@ -44,23 +44,27 @@ These models unlike supervised learning are intended to explore the data and dra
 
 #### Types
 
-- **Clustering**: Problem where you want to unveil the inherent groupings in the data (e.g. grouping animals based on characteristics like the length of its tail or its species). Examples include the [K-means clustering](https://en.wikipedia.org/wiki/K-means_clustering) and the [hierarchical clustering](https://en.wikipedia.org/wiki/Hierarchical_clustering).
+- **[Clustering](https://en.wikipedia.org/wiki/Cluster_analysis)**: Problem where you want to unveil the inherent groupings in the data (e.g. grouping animals based on characteristics like the length of its tail or its species). Examples include the [K-means clustering](https://en.wikipedia.org/wiki/K-means_clustering) and the [hierarchical clustering](https://en.wikipedia.org/wiki/Hierarchical_clustering).
 
-- **Association**: Rule learning where you want to discover association rules (e.g. people that buy a brand Y handbag buy a brand X shoe). Examples include the [Apriori algorithm](https://en.wikipedia.org/wiki/Apriori_algorithm) and the [Eclat algorithm](https://www.geeksforgeeks.org/ml-eclat-algorithm).
+- **[Association](https://en.wikipedia.org/wiki/Association_rule_learning)**: Rule learning where you want to discover association rules (e.g. people that buy a brand Y handbag buy a brand X shoe). Examples include the [Apriori algorithm](https://en.wikipedia.org/wiki/Apriori_algorithm) and the [Eclat algorithm](https://www.geeksforgeeks.org/ml-eclat-algorithm).
 
-### Reinforcement learning
+### [Reinforcement learning](https://en.wikipedia.org/wiki/Reinforcement_learning)
 
 <img src="https://miro.medium.com/max/3646/1*e2CL8Al7syAh-Mc5OaMHwQ.jpeg" width="500" height="auto" />
 
 (Source: [Serafeim Loukas, 2020](https://towardsdatascience.com/what-is-machine-learning-a-short-note-on-supervised-unsupervised-semi-supervised-and-aed1573ae9bb))
 
-These models' algorithms use estimated errors as rewards or penalties. If the error is big, the result is a high penalty and low reward. If the error is small, the result is a low penalty and high reward.  Trial and error search and delayed reward are the most relevant characteristics of reinforcement learning. It allows the automatic determination of the ideal behaviour within a specific context in order to maximize the desired performance.  The reinforcement signal (known as the reward feedback) is required for the model to learn which action is best and to take next.
+These models' algorithms use estimated errors as rewards or penalties. If the error is big, the result is a high penalty and low reward. If the error is small, the result is a low penalty and high reward.  Trial and error search and delayed reward are the most relevant characteristics of reinforcement learning. It allows the automatic determination of the ideal behavior within a specific context in order to maximize the desired performance.  The reinforcement signal (known as the reward feedback) is required for the model to learn which action is best and to take next.
 
 1. The **agent** (e.g. drone making a delivery, super Mario navigating a game) is the algorithm that makes the possible **actions** (e.g. running left or right, jumping high or low, crouching or standing still) it can take in its current **environment** (e.g. laws of physics, rules of society and its action and consequences, game rules).
 
 2. The **interpreter** in the agent would take the agent's current state and action as input, and based on the **state** the agent finds itself in, a **reward** is the feedback returned that measures the success or failure of the agent's action (e.g. if Mario touches a coin, he wins a point). The agent then employs the policy (aka the strategy it uses) to determine the next action based on the current state. It maps the states to actions that promise the highest reward.
 
 Examples include the [Monte Carlo algorithm](https://en.wikipedia.org/wiki/Monte_Carlo_method), and the [Q-learning algorithm](https://en.wikipedia.org/wiki/Q-learning).
+
+### [Semi-Supervised learning](https://en.wikipedia.org/wiki/Semi-supervised_learning)
+
+Models require only a small amount of labeled data with a large amount of unlabeled data during training. These algorithms falls between unsupervised learning and supervised learning, and are a special instance of [Weak supervision](https://en.wikipedia.org/wiki/Weak_supervision) (where noisy, limited, or imprecise sources are used to provide supervision signal for labeling large amounts of training data in a supervised learning setting).
 
 ## What is Regression?
 
