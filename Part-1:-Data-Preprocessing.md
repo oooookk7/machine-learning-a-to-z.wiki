@@ -293,7 +293,7 @@ Why this would be within the range of `0`-`1`?
 
 #### Standardization
 
-This is a scaling technique in which values are centered around the mean with a unit standard deviation. This results in a Gaussian distribution with a standard deviation of `1` and a mean of `0`.
+This is a scaling technique in which values are centered around the mean with a unit standard deviation (values are basically the z-score). This results in a Gaussian distribution with a standard deviation of `1` and a mean of `0`.
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}x_{new} = \frac{x - \mu}{\sigma}"/><br>
 
@@ -301,9 +301,7 @@ The intuition can be inferred from the distribution itself on how the [z-score](
 
 <img src="https://mathbitsnotebook.com/Algebra2/Statistics/normalstandard.jpg" width="400" height="auto" />
 
-(Source: [Donna Roberts, n.d.](https://mathbitsnotebook.com/Algebra2/Statistics/STzScores.html))
-
-Notice the standard deviation unit range in the above example is `-3`-`3`.
+(Source: [Donna Roberts, n.d.](https://mathbitsnotebook.com/Algebra2/Statistics/STzScores.html) - _Example of normal distribution where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}x" />-axis is the z-score and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}y" /> is the density_)
 
 For more other types of feature scalers, read [here](https://towardsdatascience.com/all-about-feature-scaling-bcc0ad75cb35).
 
