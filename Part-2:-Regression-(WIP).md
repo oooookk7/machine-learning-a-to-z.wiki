@@ -64,11 +64,52 @@ Examples include the [Monte Carlo algorithm](https://en.wikipedia.org/wiki/Monte
 
 ## What is Regression?
 
+<img src="https://i.stack.imgur.com/5UKKs.png" width="450" height="auto" />
 
+(Source: [@Pluviophile, 2020](https://stats.stackexchange.com/questions/450846/what-happens-when-we-introduce-more-variables-to-a-linear-regression-model) - _Example of independent and dependent variable_)
 
-What is regression?
+<img src="https://miro.medium.com/max/3720/1*04Yl1l3W0RnGc0APz0ErPQ.png" width="550" height="auto" />
 
-Types of regression we are covering and explain their models and math
+(Source: [Mehmet Toprak, 2020](https://medium.com/@toprak.mhmt/logistic-regression-9ddcc3b6c55d) - _Example of independent and dependent variables in dataset_)
+
+<img src="https://www.researchgate.net/profile/Kamaruzaman-Jusoff/publication/41846190/figure/tbl3/AS:651901213368325@1532436769340/Regression-results-for-independent-variable-against-dependent-variables.png" width="500" height="auto" />
+
+(Source: [Kamaruzaman Jusoff, 2009](https://www.researchgate.net/figure/Regression-results-for-independent-variable-against-dependent-variables_tbl3_41846190) - _Example of independent and dependent variables in real-world research dataset_)
+
+Regression analysis is the process of estimating the relationship between a dependent variable and an (or more than one) independent variable.  It can be utilized to access the strength of the relationship between variables and for modeling future relationship(s) between them. In other words, it means utilizing a function (from a selected family of functions) to the sample data set under [some error function](https://heartbeat.fritz.ai/5-regression-loss-functions-all-machine-learners-should-know-4fb140e9d4b0) (e.g. [Cost function](https://en.wikipedia.org/wiki/Loss_function)). It is one of the most basic tools used in the area of ML for prediction, and you can fit a function on the available data in an attempt to predict the outcome for future data points.
+
+<img src="https://miro.medium.com/max/1400/1*x2cMaV5t46OKp56aoOt7tg.jpeg" width="450" height="auto" />
+<img src="https://miro.medium.com/max/1400/1*g0TgDvCUAyNDMsmW7bRNfQ.jpeg" width="450" height="auto" />
+
+(Source: [Aqeel Anwar, 2021](https://towardsdatascience.com/a-beginners-guide-to-regression-analysis-in-machine-learning-8a828b491bbf) - _Left the graph our minds attempt to estimate the number from by 2018, Right the actual data_)
+
+For context (from the graph on the left), suppose we have a graph with data points from the year 2001 to 2013 for the total number of college graduates with master's degrees. Based on the underlying pattern, you can assume and estimate it around `2.0`-`2.1` million.
+
+Now on the actual data (from the graph on the right), we see it actually goes to `2.0` million. In fact from the beginning, we could see that the number of graduates increases almost linearly with the year. Our mind is able to estimate that as this is a simpler problem of fitting a line to data, which process is known as [Regression analysis](https://en.wikipedia.org/wiki/Regression_analysis). Food for thought: What happens in the context of machines if this is a pattern that our minds could detect?
+
+Fitting a function based on the available data can serve 2 purposes: Interpolation and Extrapolation.
+
+### Interpolation
+
+<img src="https://miro.medium.com/max/1400/1*4eVV0rx9n81pMOnEDW9Lqg.jpeg" width="450" height="auto" />
+<img src="https://miro.medium.com/max/1400/1*4XIWpLQXdZgiUXsWtHuibg.jpeg" width="450" height="auto" />
+
+(Source: [Aqeel Anwar, 2021](https://towardsdatascience.com/a-beginners-guide-to-regression-analysis-in-machine-learning-8a828b491bbf) - _Left shows the current data, Right shows the estimated line_)
+
+Assume we have access to sparse data we know about the number of graduates for every 4 years (on the left), we want to estimate the number of graduates for all the missing years in-between. To do that, we can fit a line to the limited data points, which is the interpolation process.
+
+In short, it is by using the function (the line we drew) to predict the value of a dependent variable for an independent variable in the midst of our data (e.g. in-between data points).
+
+### Extrapolation
+
+<img src="https://miro.medium.com/max/1400/1*x2cMaV5t46OKp56aoOt7tg.jpeg" width="450" height="auto" />
+<img src="https://miro.medium.com/max/1400/1*ee_S3W1O36MfwXBYO_uH5Q.png" width="450" height="auto" />
+
+(Source: [Aqeel Anwar, 2021](https://towardsdatascience.com/a-beginners-guide-to-regression-analysis-in-machine-learning-8a828b491bbf) - _Left shows the current data, Right shows the estimated line_)
+
+Assume we have access to limited data from the year 2001 to 2012, and we want to predict the number of graduates from 2013 to 2018. Since the number of graduates increases almost linearly with each year, it would make sense to fit a line to the dataset to assume the prediction. Then based on the actual dataset, we can see that the prediction is very close.
+
+In short, it is by using the function (the line we drew) to predict the value of a dependent variable for an independent variable that is outside the range of our data (e.g. beyond all possible data points).
 
 ## Simple linear regression
 A
