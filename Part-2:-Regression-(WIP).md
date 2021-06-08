@@ -174,7 +174,7 @@ For the case of multiple variables, we are going to denote them in matrix form, 
 
 Where,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\vec{y}} = \begin{bmatrix}y_1\\ ...\\ y_i\\ \end{bmatrix}, \mathbf{\vec{\beta}} = \begin{bmatrix}{\beta}_1\\ ...\\ {\beta}_p\\ \end{bmatrix}, \mathbf{\vec{\epsilon}} = \begin{bmatrix}{\epsilon}_1\\ ...\\ {\epsilon}_i\\ \end{epsilon}, \mathbf{\vec{X}} =\begin{bmatrix}x_{(1,1)} & ... & x_{(1,p)}\\ ... & ... & ...\\ x_{(i,1)} & ... & x_{(i,p)}\end{bmatrix}" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\vec{y}} = \begin{bmatrix}y_1\\ ...\\ y_i\\ \end{bmatrix}, \mathbf{\vec{\beta}} = \begin{bmatrix}{\beta}_1\\ ...\\ {\beta}_p\\ \end{bmatrix}, \mathbf{\vec{\epsilon}} = \begin{bmatrix}{\epsilon}_1\\ ...\\ {\epsilon}_i\\ \end{epsilon}, \mathbf{\vec{X}} =\begin{bmatrix}1 & x_{(1,1)} & ... & x_{(1,p)}\\ 1 & ... & ... & ...\\ 1 & x_{(i,1)} & ... & x_{(i,p)}\end{bmatrix}" /><br>
 
 Still using the Least-squares approach, we derive the following,
 
