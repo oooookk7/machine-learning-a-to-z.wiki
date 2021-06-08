@@ -170,35 +170,46 @@ It is similar to the Simple linear regression model except with <img src="https:
 
 For the case of multiple variables, we are going to denote them in matrix form, where the representation of the actual function is,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\vec{y}} = \mathbf{\vec{\beta}} \cdot \mathbf{\vec{X}} + \mathbf{\vec{\epsilon}}" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{y} = \mathbf{\beta} \cdot \mathbf{X} + \mathbf{\epsilon}" /><br>
 
 Where,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\vec{y}} = \begin{bmatrix}y_1\\ ...\\ y_i\\ \end{bmatrix}, \mathbf{\vec{\beta}} = \begin{bmatrix}{\beta}_1\\ ...\\ {\beta}_p\\ \end{bmatrix}, \mathbf{\vec{\epsilon}} = \begin{bmatrix}{\epsilon}_1\\ ...\\ {\epsilon}_i\\ \end{epsilon}, \mathbf{\vec{X}} =\begin{bmatrix}1 & x_{(1,1)} & ... & x_{(1,p)}\\ 1 & ... & ... & ...\\ 1 & x_{(i,1)} & ... & x_{(i,p)}\end{bmatrix}" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{y} = \begin{bmatrix}y_1\\ ...\\ y_i\\ \end{bmatrix}, \mathbf{\beta} = \begin{bmatrix}{\beta}_1\\ ...\\ {\beta}_p\\ \end{bmatrix}, \mathbf{\epsilon} = \begin{bmatrix}{\epsilon}_1\\ ...\\ {\epsilon}_i\\ \end{epsilon}, \mathbf{X} =\begin{bmatrix}1 & x_{(1,1)} & ... & x_{(1,p)}\\ ... & ... & ... & ...\\ 1 & x_{(i,1)} & ... & x_{(i,p)}\end{bmatrix}" /><br>
 
 Still using the Least-squares approach, we derive the following,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}Q({\beta}_0, ..., {\beta}_n) = \sum_{i=1}^{n} {\epsilon}^2 = {\epsilon}^{'} \cdot {\epsilon} = (\mathbf{\vec{y}} - \mathbf{\vec{\beta}} \cdot \mathbf{\vec{X}})^{'} \cdot (\mathbf{\vec{y}} - \mathbf{\vec{\beta}} \cdot \mathbf{\vec{X}})" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}Q({\beta}_0, ..., {\beta}_n) = \sum_{i=1}^{n} {\epsilon}^2 = {\epsilon}^{'} \cdot {\epsilon} = (\mathbf{y} - \mathbf{\beta} \cdot \mathbf{X})^{'} \cdot (\mathbf{y} - \mathbf{\beta} \cdot \mathbf{X})" /><br>
 
-<img src="https://raw.githubusercontent.com/oooookk7/machine-learning-a-to-z/master/least-squares-multivariable-regression.png" width="400" height="auto" />
+<img src="https://raw.githubusercontent.com/oooookk7/machine-learning-a-to-z/master/least-squares-multivariable-regression.png" width="450" height="auto" />
 
 (Source: [M. Bremer, 2012](http://mezeylab.cb.bscb.cornell.edu/labmembers/documents/supplement%205%20-%20multiple%20regression.pdf))
 
-In order to derive the coefficients, let <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\hat{\vec{\beta}}}" /> and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\hat{\vec{y}}}" /> be estimated values of <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\vec{\beta}}" /> and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\vec{y}}" />.
+In order to derive the coefficients, let <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\hat{\beta}}" /> and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\hat{y}}" /> be estimated values of <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\beta}" /> and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{y}" />.
 
-Note that <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\vec{\epsilon}} = \mathbf{\vec{y}} - \mathbf{\hat{\vec{y}}}" />.
+Note that <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\epsilon} = \mathbf{y} - \mathbf{\hat{y}}" />.
 
 We have to solve the following,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\hat{\vec{y}}} = \mathbf{\hat{\vec{\beta}}} \cdot \mathbf{\vec{X}}" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\hat{y}} = \mathbf{\hat{\beta}} \cdot \mathbf{X}" /><br>
 
 Which by solving gives us this derivation,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\vec{\beta}} = (\mathbf{\vec{X}}^{'} \cdot \mathbf{\vec{X}})^{-1} \cdot \mathbf{\vec{X}}^{'} \cdot \mathbf{\vec{y}}" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\hat{\beta}} = (\mathbf{X}^{'} \cdot \mathbf{X})^{-1} \cdot \mathbf{X}^{'} \cdot \mathbf{y}" /><br>
 
 
 ## Polynomial linear regression
-C
+
+<img src="https://animoidin.files.wordpress.com/2018/07/polim_vs_linear.jpg?w=909&h=584&crop=1" width="400" height="auto" />
+
+(Source: [ANIMOID10, 2018](https://animoidin.wordpress.com/2018/07/01/polynomial-regression/) - _Green showing linear regression fit, Red showing polynomial regression fit_)
+
+Unlike the linear regression model, it is between the several quantitative variables (with one dependent variable and several independent variables) and finds a polynomial function to predict as accurately as possible the dependent variable values as a function of the independent variables. 
+
+
+
+
+
+
 
 ## Support Vector regression
 D
