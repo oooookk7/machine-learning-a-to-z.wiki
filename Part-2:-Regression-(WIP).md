@@ -218,6 +218,8 @@ Except that,
 
 The approach to solving for the coefficients is the same as the Multiple linear regression model.
 
+Ideally, a polynomial <img src="https://latex.codecogs.com/svg.latex?\large\color{White}m \geq 3" /> should be ideal enough. For more information to find the optimum polynomial <img src="https://latex.codecogs.com/svg.latex?\large\color{White}m" />, you may read [here](https://autarkaw.org/2008/07/05/finding-the-optimum-polynomial-order-to-use-for-regression)..
+
 ## Support Vector regression
 D
 
