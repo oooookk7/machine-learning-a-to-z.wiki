@@ -320,7 +320,7 @@ The ideal is to minimize the following,
 
 This introduces another additional hyperparameter <img src="https://latex.codecogs.com/svg.latex?\large\color{White}C" />, and as it increases, the tolerance for points outside <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\epsilon" /> increases. If <img src="https://latex.codecogs.com/svg.latex?\large\color{White}C" />, approaches `0`, the tolerance depletes until it becomes till simplified (perhaps linear?).
 
-Read more [here](https://towardsdatascience.com/an-introduction-to-support-vector-regression-svr-a3ebc1672c2).
+To know more about choosing the best <img src="https://latex.codecogs.com/svg.latex?\large\color{White}C" /> value, read more [here](https://towardsdatascience.com/an-introduction-to-support-vector-regression-svr-a3ebc1672c2).
 
 
 ## Decision tree regression
