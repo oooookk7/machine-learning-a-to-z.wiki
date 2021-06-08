@@ -186,16 +186,15 @@ Still using the Least-squares approach, we derive the following,
 
 In order to derive the coefficients, let <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\hat{\beta}}" /> and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\hat{y}}" /> be estimated values of <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\beta}" /> and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{y}" />.
 
-Note that <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\epsilon} = \mathbf{y} - \mathbf{\hat{y}}" />.
+This would give us, 
 
-We have to solve the following,
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\epsilon} = \mathbf{y} - \mathbf{\hat{y}}" /><br>
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\hat{y}} = \mathbf{\hat{\beta}} \cdot \mathbf{X}" /><br>
 
-Which by solving gives us this derivation,
+Which by manipulation of the matrix systems equation, we get this, 
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\hat{\beta}} = (\mathbf{X}^{'} \cdot \mathbf{X})^{-1} \cdot \mathbf{X}^{'} \cdot \mathbf{y}" /><br>
-
 
 ## Polynomial linear regression
 
@@ -203,13 +202,21 @@ Which by solving gives us this derivation,
 
 (Source: [ANIMOID10, 2018](https://animoidin.wordpress.com/2018/07/01/polynomial-regression/) - _Green showing linear regression fit, Red showing polynomial regression fit_)
 
-Unlike the linear regression model, it is between the several quantitative variables (with one dependent variable and several independent variables) and finds a polynomial function to predict as accurately as possible the dependent variable values as a function of the independent variables. 
+Unlike the linear regression model, it is between the several quantitative variables (with one dependent variable and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}p" />-number of independent variables) and finds a polynomial function instead of a linear function to predict the dependent variable.
 
+### Mathematical description
 
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}f(x_i, m) = {\beta}_0 + \sum_{p=1}^{m} {\beta}_p x_i^p" /><br>
 
+Similarly to the Multiple linear regression model, we denote it as matrix form where,
 
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{y} = \mathbf{\beta} \cdot \mathbf{X} + \mathbf{\epsilon}" /><br>
 
+Except that,
 
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{X} = \begin{bmatrix}1 & x_1 & x_1^2 & ... & x_1^p\\ ... & ...  & ... & ... & ...\\ 1 & x_i & x_i^2 & ... & x_i^p\end{bmatrix}" /><br>
+
+The approach to solving for the coefficients is the same as the Multiple linear regression model.
 
 ## Support Vector regression
 D
