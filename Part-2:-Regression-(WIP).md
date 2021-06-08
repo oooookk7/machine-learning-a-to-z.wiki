@@ -318,7 +318,7 @@ The ideal is to minimize the following,
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}{\xi}_i" /> (upper) and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}{\xi}_i^{*}" /> (lower) are the called slack data points as above or below the band. Sometimes the algorithm may not work for all data points, as such we need to account for the possibility of errors larger than <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\epsilon" /> (the margin width) using the slack variables.
 
-This introduces another additional hyperparameter <img src="https://latex.codecogs.com/svg.latex?\large\color{White}C" />, and as it increases, the tolerance for points outside <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\epsilon" /> increases. If <img src="https://latex.codecogs.com/svg.latex?\large\color{White}C" />, approaches `0`, the tolerance depletes until it becomes till simplified (perhaps linear?).
+This introduces another additional hyperparameter <img src="https://latex.codecogs.com/svg.latex?\large\color{White}C" />, and as it increases, the tolerance for points outside <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\epsilon" /> increases. If <img src="https://latex.codecogs.com/svg.latex?\large\color{White}C" />, approaches `0`, the tolerance depletes until it becomes too simplified (perhaps linear?).
 
 To know more about choosing the best <img src="https://latex.codecogs.com/svg.latex?\large\color{White}C" /> value, read more [here](https://towardsdatascience.com/an-introduction-to-support-vector-regression-svr-a3ebc1672c2).
 
