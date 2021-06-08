@@ -220,10 +220,19 @@ Except that,
 
 The approach to solving for the coefficients is the same as the Multiple linear regression model.
 
-Ideally, a polynomial <img src="https://latex.codecogs.com/svg.latex?\large\color{White}m \geq 3" /> should be ideal enough. For more information to find the optimum polynomial <img src="https://latex.codecogs.com/svg.latex?\large\color{White}m" />, you may read [here](https://autarkaw.org/2008/07/05/finding-the-optimum-polynomial-order-to-use-for-regression).
+Finding the polynomial <img src="https://latex.codecogs.com/svg.latex?\large\color{White}m" /> that works for the model with the data set is experimental (meaning it is a trial-and-error to which fits most data points more accurately). For more information to find the optimal polynomial <img src="https://latex.codecogs.com/svg.latex?\large\color{White}m" /> for the model, you may read [here](https://autarkaw.org/2008/07/05/finding-the-optimum-polynomial-order-to-use-for-regression).
 
 ## Support Vector regression
-D
+
+<img src="https://miro.medium.com/max/1400/1*nrXHNqC_hqpyux7GUbtqAQ.png" width="450" height="auto" />
+
+(Source: [Tom Sharp, 2020](https://towardsdatascience.com/an-introduction-to-support-vector-regression-svr-a3ebc1672c2))
+
+
+
+
+
+
 
 ## Decision tree regression
 E
