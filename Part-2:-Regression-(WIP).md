@@ -178,7 +178,7 @@ Where,
 
 Still using the Least-squares approach, we derive the following,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}Q({\beta}_0, ..., {\beta}_n) = \sum_{i=1}^{n} {\epsilon}^2 = {\epsilon}^{'} \cdot {\epsilon} = (\mathbf{y} - \mathbf{\beta} \cdot \mathbf{X})^{'} \cdot (\mathbf{y} - \mathbf{\beta} \cdot \mathbf{X})" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}Q({\beta}_0, ..., {\beta}_n) = \sum_{i=1}^{n} {\epsilon}^2 = {\epsilon}^{T} \cdot {\epsilon} = (\mathbf{y} - \mathbf{\beta} \cdot \mathbf{X})^{T} \cdot (\mathbf{y} - \mathbf{\beta} \cdot \mathbf{X})" /><br>
 
 <img src="https://raw.githubusercontent.com/oooookk7/machine-learning-a-to-z/master/least-squares-multivariable-regression.png" width="450" height="auto" />
 
@@ -194,7 +194,7 @@ This would give us,
 
 Which by manipulation of the matrix systems equation, we get this, 
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\hat{\beta}} = (\mathbf{X}^{'} \cdot \mathbf{X})^{-1} \cdot \mathbf{X}^{'} \cdot \mathbf{y}" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\hat{\beta}} = (\mathbf{X}^{T} \cdot \mathbf{X})^{-1} \cdot \mathbf{X}^{T} \cdot \mathbf{y}" /><br>
 
 ## Polynomial linear regression
 
@@ -202,7 +202,7 @@ Which by manipulation of the matrix systems equation, we get this,
 
 (Source: [ANIMOID10, 2018](https://animoidin.wordpress.com/2018/07/01/polynomial-regression/) - _Green showing linear regression fit, Red showing polynomial regression fit_)
 
-Unlike the linear regression model, it is between the several quantitative variables (with one dependent variable and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}p" />-number of independent variables) and finds a polynomial function instead of a linear function to predict the dependent variable.
+Unlike the linear regression model, it tries to find a polynomial function instead of a linear function to predict the dependent variable.
 
 Read [here](http://home.iitk.ac.in/~shalab/regression/Chapter12-Regression-PolynomialRegression.pdf) for more information.
 
@@ -222,7 +222,7 @@ The approach to solving for the coefficients is the same as the Multiple linear 
 
 Finding the polynomial <img src="https://latex.codecogs.com/svg.latex?\large\color{White}m" /> that works for the model with the data set is experimental (meaning it is a trial-and-error to which fits most data points more accurately). For more information to find the optimal polynomial <img src="https://latex.codecogs.com/svg.latex?\large\color{White}m" /> for the model, you may read [here](https://autarkaw.org/2008/07/05/finding-the-optimum-polynomial-order-to-use-for-regression).
 
-## Support Vector regression
+## [Support Vector regression](https://en.wikipedia.org/wiki/Support-vector_machine)
 
 <img src="https://miro.medium.com/max/1400/1*nrXHNqC_hqpyux7GUbtqAQ.png" width="450" height="auto" />
 
