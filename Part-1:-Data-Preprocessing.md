@@ -197,7 +197,7 @@ In the above example, it uses 1 parameter in which <img src="https://latex.codec
 
 (Source: [Richter Brzeski, 2016](https://stats.stackexchange.com/questions/241715/gradient-descent-and-cost-function-trouble))
 
-<img src="https://lh3.googleusercontent.com/proxy/KPQvsuaGxjUkcHFDDpB8DFe0e1-jjnLeN_uz20aYe4JZaCezlBhv1MouaPDrYNW6bJz3I78tHLxYiyzLGEqYCZR2S8kQ979gDsjDAoduV9iK0aiXkZXeZtBMArTUYO6ri4urSvvmv71gWYzQ9cfxV_nwp3SZs7jYJn990dHL4QOK-g" width="400" height="auto" />
+<img src="https://lh3.googleusercontent.com/proxy/fwOvNX6mDZ0cjV8eRheYQXHxM_Chu2FYfxKF9vO_3pk_NLKsGaQntHbpIPFLL7De4pn4aSo7Wz_jKIvIfbr7xwmXYW7tGM-Gijb6nKR8cXpJnaMdCKrfy9v1SBcXC7oYUA3ApiMprr320xcEYHK-PeMPeTpAtN3EULebjkID2B0_IA" width="400" height="auto" />
 
 (Source: [Andrew Ng, n.d.](http://openclassroom.stanford.edu/MainFolder/DocumentPage.php?course=MachineLearning&doc=exercises/ex2/ex2.html))
 
