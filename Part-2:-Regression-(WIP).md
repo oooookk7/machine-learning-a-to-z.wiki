@@ -121,11 +121,11 @@ In short, it is by using the function (the line we drew) to predict the value of
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}y = m_1 x_1 + m_2 x_2 + ... + m_p x_p + m_0 x_0" /><br>
 
-Above is an example of the common equation(s) written for regression.
+Above is are examples of the common equations written for regression.
 
-- <img src="https://latex.codecogs.com/svg.latex?\large\color{White}m" /> or <img src="https://latex.codecogs.com/svg.latex?\large\color{White}m_p" /> represents the weight (or coefficients).
+- <img src="https://latex.codecogs.com/svg.latex?\large\color{White}m" /> or <img src="https://latex.codecogs.com/svg.latex?\large\color{White}m_p" /> (for <img src="https://latex.codecogs.com/svg.latex?\large\color{White}p \geq 1" />) represents the weight (or coefficients).
 - <img src="https://latex.codecogs.com/svg.latex?\large\color{White}y" /> represents the dependent variable.
-- <img src="https://latex.codecogs.com/svg.latex?\large\color{White}x" /> or <img src="https://latex.codecogs.com/svg.latex?\large\color{White}x_p" /> represents the independent variable that derives the value of the dependent variable.
+- <img src="https://latex.codecogs.com/svg.latex?\large\color{White}x" /> or <img src="https://latex.codecogs.com/svg.latex?\large\color{White}x_p" /> (for <img src="https://latex.codecogs.com/svg.latex?\large\color{White}p \geq 1" />) represents the independent variable that derives the value of the dependent variable.
 - <img src="https://latex.codecogs.com/svg.latex?\large\color{White}b" /> or <img src="https://latex.codecogs.com/svg.latex?\large\color{White}m_0 x_0" /> represents the bias (or intersection).
 
 ## [Simple linear regression](https://en.wikipedia.org/wiki/Simple_linear_regression)
