@@ -66,6 +66,20 @@ Examples include the [Monte Carlo algorithm](https://en.wikipedia.org/wiki/Monte
 
 Models require only a small amount of labeled data with a large amount of unlabeled data during training. These algorithms falls between unsupervised learning and supervised learning, and are a special instance of [Weak supervision](https://en.wikipedia.org/wiki/Weak_supervision) (where noisy, limited, or imprecise sources are used to provide supervision signal for labeling large amounts of training data in a supervised learning setting).
 
+
+### General idea of Equations
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}y = mx + b" /><br>
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}y = m_1 x_1 + m_2 x_2 + ... + m_p x_p + m_0 x_0" /><br>
+
+Above is are examples of the common equations written for regression.
+
+- <img src="https://latex.codecogs.com/svg.latex?\large\color{White}m" /> or <img src="https://latex.codecogs.com/svg.latex?\large\color{White}m_p" /> (for <img src="https://latex.codecogs.com/svg.latex?\large\color{White}p \geq 1" />) represents the weight (or coefficients). It represents the strength of the relationship, and increasing the input influences the output, which conversely, decreasing weights to near zero means this input does not change the output.
+- <img src="https://latex.codecogs.com/svg.latex?\large\color{White}y" /> represents the dependent variable.
+- <img src="https://latex.codecogs.com/svg.latex?\large\color{White}x" /> or <img src="https://latex.codecogs.com/svg.latex?\large\color{White}x_p" /> (for <img src="https://latex.codecogs.com/svg.latex?\large\color{White}p \geq 1" />) represents the independent variable that derives the value of the dependent variable.
+- <img src="https://latex.codecogs.com/svg.latex?\large\color{White}b" /> or <img src="https://latex.codecogs.com/svg.latex?\large\color{White}m_0 x_0" /> represents the bias (or intersection). It represents how far off our predictions are from real values. High bias allows algorithms to learn fast but makes it less flexible (as it results in over-fitting and lower predictive performance), low bias creates less assumptions about the form of the target function (which results in under-fitting).
+
 ## What is Regression analysis?
 
 <img src="https://i.stack.imgur.com/5UKKs.png" width="450" height="auto" />
@@ -114,19 +128,6 @@ In short, it is by using the function (the line we drew) to predict the value of
 Assume we have access to limited data from the year 2001 to 2012, and we want to predict the number of graduates from 2013 to 2018. Since the number of graduates increases almost linearly with each year, it would make sense to fit a line to the dataset to assume the prediction. Then based on the actual dataset, we can see that the prediction is very close.
 
 In short, it is by using the function (the line we drew) to predict the value of a dependent variable for an independent variable that is outside the range of our data (e.g. beyond all possible data points).
-
-### Basis
-
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}y = mx + b" /><br>
-
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}y = m_1 x_1 + m_2 x_2 + ... + m_p x_p + m_0 x_0" /><br>
-
-Above is are examples of the common equations written for regression.
-
-- <img src="https://latex.codecogs.com/svg.latex?\large\color{White}m" /> or <img src="https://latex.codecogs.com/svg.latex?\large\color{White}m_p" /> (for <img src="https://latex.codecogs.com/svg.latex?\large\color{White}p \geq 1" />) represents the weight (or coefficients).
-- <img src="https://latex.codecogs.com/svg.latex?\large\color{White}y" /> represents the dependent variable.
-- <img src="https://latex.codecogs.com/svg.latex?\large\color{White}x" /> or <img src="https://latex.codecogs.com/svg.latex?\large\color{White}x_p" /> (for <img src="https://latex.codecogs.com/svg.latex?\large\color{White}p \geq 1" />) represents the independent variable that derives the value of the dependent variable.
-- <img src="https://latex.codecogs.com/svg.latex?\large\color{White}b" /> or <img src="https://latex.codecogs.com/svg.latex?\large\color{White}m_0 x_0" /> represents the bias (or intersection).
 
 ## [Simple linear regression](https://en.wikipedia.org/wiki/Simple_linear_regression)
 
