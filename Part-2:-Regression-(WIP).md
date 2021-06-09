@@ -240,7 +240,7 @@ Finding the polynomial <img src="https://latex.codecogs.com/svg.latex?\large\col
 
 <img src="https://miro.medium.com/max/1400/1*nrXHNqC_hqpyux7GUbtqAQ.png" width="450" height="auto" />
 
-(Source: [Tom Sharp, 2020](https://towardsdatascience.com/an-introduction-to-support-vector-regression-svr-a3ebc1672c2))
+(Source: [Tom Sharp, 2020](https://towardsdatascience.com/an-introduction-to-support-vector-regression-svr-a3ebc1672c2) - _Chart of 2 variables <img src="https://latex.codecogs.com/svg.latex?\large\color{White}X_1" /> and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}X_2" />_)
 
 The [Support Vector Machine (SVM)](https://en.wikipedia.org/wiki/Support-vector_machine) is a classification algorithm, but in this section, we are only going to briefly describe the mechanism behind the SVM and describe how it aids in SVR as it is an extension from SVM.
 
@@ -300,7 +300,7 @@ The width of the margin depends on the type of margin optimized. There are 2 kin
 
 To understand this <img src="https://latex.codecogs.com/svg.latex?\large\color{Orange} y_i(\mathbf{W}^{T} \cdot \mathbf{X}_i - b)" />, 
 
-- If both <img src="https://latex.codecogs.com/svg.latex?\large\color{White}y_i" /> and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{W}^{T} \cdot \mathbf{X}_i - b" /> are positive (means data point above upper-bound) or negative (means data point below lower-bound) and means the requirement of bound `-1 < eqn < 1`, the multiplication produces a value of `>= 1`. This would allow the algorithm to distinguish the classification it belongs to easily. During the adjustment for the margin band via soft-margin optimization, this gets ignored as it may result in a `max(0, <=0)`.
+- If both <img src="https://latex.codecogs.com/svg.latex?\large\color{White}y_i" /> and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{W}^{T} \cdot \mathbf{X}_i - b" /> are positive (means data point above upper-bound) or negative (means data point below lower-bound) and meets the requirement of bound `-1 >= eqn` or `eqn >= 1`, the multiplication produces a value of `>= 1`. This would allow the algorithm to distinguish the classification it belongs to easily. During the adjustment for the margin band via soft-margin optimization, this gets ignored as it may result in a `max(0, <=0)`.
 
 - If <img src="https://latex.codecogs.com/svg.latex?\large\color{White} y_i(\mathbf{W}^{T} \cdot \mathbf{X}_i - b)" /> is less than `1`. This would mean an error and this data point tends to be ignored. During the adjustment for the margin band via soft-margin optimization, its result is factored in (as it passes `max(0, >= 0)` which is averaged to adjust the boundaries and widen the band.
 
@@ -322,7 +322,6 @@ For any <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathb
 
 - [**Hyperbolic**](https://en.wikipedia.org/wiki/Hyperbolic_function): <img src="https://latex.codecogs.com/svg.latex?\large\color{White}k(\mathbf{x}_i, \mathbf{x}_j) = (\kappa \mathbf{x}_i, \mathbf{x}_j + c)" /> for <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\kappa > 0" /> and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}c < 0" />.
 
-https://en.wikipedia.org/wiki/Kernel_trick
 ### Regression context
 
 <img src="https://miro.medium.com/max/1400/1*BunsGiCZCPAHzp33L2lCBA.png" width="500" height="auto" />
@@ -341,9 +340,10 @@ This introduces another additional hyperparameter <img src="https://latex.codeco
 
 To know more about choosing the best <img src="https://latex.codecogs.com/svg.latex?\large\color{White}C" /> value, read more [here](https://towardsdatascience.com/an-introduction-to-support-vector-regression-svr-a3ebc1672c2).
 
-
 ## Decision tree regression
-E
+
+
+
 
 ## Random forest regression
 F
