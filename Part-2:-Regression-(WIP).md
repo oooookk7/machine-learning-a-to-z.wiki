@@ -364,7 +364,7 @@ For classification trees, it seeks to minimize the [Gini Impurity](https://bambi
 
 ### Algorithmic description
 
-<img src="http://res.cloudinary.com/dyd911kmh/image/upload/f_auto,q_auto:best/v1528907338/regression-tree_g8zxq5.png" width="600" height="auto" />
+<img src="http://res.cloudinary.com/dyd911kmh/image/upload/f_auto,q_auto:best/v1528907338/regression-tree_g8zxq5.png" width="550" height="auto" />
 
 (Source: [James Le, 2018](https://www.datacamp.com/community/tutorials/decision-trees-R))
 
