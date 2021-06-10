@@ -174,9 +174,9 @@ This leads us to the following formulas to derive the coefficients where,
 
 ## [Multiple linear regression](http://mezeylab.cb.bscb.cornell.edu/labmembers/documents/supplement%205%20-%20multiple%20regression.pdf)
 
-<img src="http://faculty.cas.usf.edu/mbrannick/regression/Part3/gifs/ChevyPlot.jpg" width="350" height="auto" />
+<img src="https://i.stack.imgur.com/O5036.png" width="350" height="auto" />
 
-(Source: [mbrannick, n.d.](http://faculty.cas.usf.edu/mbrannick/regression/Part3/Reg2.html))
+(Source: [matan, 2021](https://stackoverflow.com/questions/66098443/how-to-plot-3d-linear-regression))
 
 It is similar to the Simple linear regression model except with <img src="https://latex.codecogs.com/svg.latex?\large\color{White}p" /> independent variables from  <img src="https://latex.codecogs.com/svg.latex?\large\color{White}x_{(i,1)}" /> to <img src="https://latex.codecogs.com/svg.latex?\large\color{White}x_{(i,p)}" />.
 
@@ -250,7 +250,7 @@ Before we continue, these are some terms to be aware of,
 - **Hyperplane**: The separating line between two data classes in SVM. In regression, this will be the line that is used to predict the continuous output.
 - **Decision boundary**: The demarcation line on both the positive or negative sides, which is used to classify a data point as positive or negative, and the same concept in SVM will be used in SVR.
 
-### Mathematical description (briefly on SVM)
+### Mathematical description
 
 <img src="https://shuzhanfan.github.io/assets/images/2018-05-07/4.jpg" width="450" height="auto" />
 
@@ -340,10 +340,45 @@ This introduces another additional hyperparameter <img src="https://latex.codeco
 
 To know more about choosing the best <img src="https://latex.codecogs.com/svg.latex?\large\color{White}C" /> value, read more [here](https://towardsdatascience.com/an-introduction-to-support-vector-regression-svr-a3ebc1672c2).
 
-## Decision tree regression
+## [Decision tree regression](https://en.wikipedia.org/wiki/Decision_tree_learning)
 
+<img src="http://www.sthda.com/english/sthda-upload/figures/machine-learning-essentials/039-decision-tree-models-ctree-r-conditional-inference-tree-1.png" width="500" height="auto" />
 
+(Source: [kassambara, 2018](http://www.sthda.com/english/articles/35-statistical-machine-learning-essentials/141-cart-model-decision-tree-essentials/#regression-trees))
 
+Decision trees can be used to solve regression and classification problems and predicts the class or value of the target variable by learning the decision rules inferred from the training data (and its features). For this reason, they are sometimes referred to as Classification And Regression Trees (CART). These models are an example of a more general area of machine learning known as [adaptive basis function models](https://www.cross-entropy.net/ML310/Adaptive_Basis_Function_Models_and_Online_Learning.pdf),  and unlike linear regression, the models are not linear in the parameters and are only able to compute a locally optimal [Maximum Likelihood Estimate (MLE)](https://en.wikipedia.org/wiki/Maximum_likelihood_estimation) for the parameters.
+
+The prediction starts from the root of the tree, which attributes are compared with the record's attributes, and gets branched to the next node through comparison again until it reaches the terminal node. How the tree is formed is by repeatedly partitioning the data into multiple sub-spaces and that the outcomes in each final sub-space are as homogeneous as possible (which process is called recursive partitioning). For classification trees, the variable is a categorical variable, whereas, for regression trees, the variable is a continuous variable.
+
+Some terminologies to know:
+
+- **Root Node**: Represents the entire population or sample and this further gets divided into sub-trees.
+- **Splitting**: Process of dividing a node into two or more sub-nodes.
+- **Decision Node**: When a sub-node splits into further sub-nodes, then it is called the decision node.
+- **Leaf/Terminal Node**: The final nodes that do not split further.
+- **Pruning**: Process of removing sub-nodes of a decision node. It is the opposite of the splitting process.
+- **Branch/Sub-Tree**: Subsection of the entire tree.
+- **Parent and Child Node**: Parent node contains child nodes (sub-nodes of the parent node).
+
+For classification trees, it seeks to minimize the [Gini Impurity](https://bambielli.com/til/2017-10-29-gini-impurity), whereas the regression trees seek to minimize the [Residual Sum of Squares (RSS)](https://www.investopedia.com/terms/r/residual-sum-of-squares.asp) (via [Least squares](https://en.wikipedia.org/wiki/Least_squares) method).
+
+### Algorithmic description
+
+<img src="http://res.cloudinary.com/dyd911kmh/image/upload/f_auto,q_auto:best/v1528907338/regression-tree_g8zxq5.png" width="600" height="auto" />
+
+(Source: [James Le, 2018](https://www.datacamp.com/community/tutorials/decision-trees-R))
+
+Each iteration can be described as (for <img src="https://latex.codecogs.com/svg.latex?\large\color{White}i=1, 2, ..., n - 1" />, where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}n" /> denotes the number of data set points),
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}min\{\sum_{k=i}^{|R_1|} (x_k - E[R_1])^2 \ + \sum_{j=(|R_1| + 1)}^{n} (x_j - E[R_2])^2 \}" /><br>
+
+Each iteration would start from the first element to the second last element and then the iteration stops. It attempts to find the minimum sum of all RSS at each <img src="https://latex.codecogs.com/svg.latex?\large\color{White}i" /> data points. In summary, the algorithm works like this,
+
+1. From the current branch (or the root if it's the first process), iterate them until the minimum RSS is found.
+2. Start partitioning them into 2 branches based on the point with the least RSS (hence the `min()`).
+3. Repeat step 1 to continue partitioning the branches until it is irreducible. 
+
+For a more graphical description, read [here](https://arifromadhan19.medium.com/regrssion-in-decision-tree-a-step-by-step-cart-classification-and-regression-tree-196c6ac9711e).
 
 ## Random forest regression
 F
