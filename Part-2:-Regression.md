@@ -516,7 +516,7 @@ This is a statistical measure of how close the data is fitted to the regression 
 
 The formula is as follows, where the total value is by subtracting from `1` the [Residual Sum of Squares (RSS)](https://en.wikipedia.org/wiki/Residual_sum_of_squares) divided by the [Total Sum of Squares (TSS)](https://en.wikipedia.org/wiki/Total_sum_of_squares),
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}R^2 = 1 - \frac{RSS}{TSS} = 1 - \frac{\sum_{i=1}^{n} (y_i - f(x_i))^2}{\sum_{i=1}^{n} (y_i - \mu)^2}" />
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}R^2 = 1 - \frac{RSS}{TSS} = 1 - \frac{\sum_{i=1}^{n} (y_i - f(x_i))^2}{\sum_{i=1}^{n} (y_i - \mu)^2}" /><br>
 
 ### Adjusted R-Squared
 
@@ -529,7 +529,7 @@ For example, the problems are:
 
 The formula is as follows (where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}n" /> is the total number of data points and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}k" /> numbers of independent variables (e.g. <img src="https://latex.codecogs.com/svg.latex?\large\color{White}p" /> dimensions) (including the constant) in the model),
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}R_{adj}^2 = 1 - [\frac{(1 - R^2)(n - 1)}{n-k-1}]" />
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}R_{adj}^2 = 1 - [\frac{(1 - R^2)(n - 1)}{n-k-1}]" /><br>
 
 Although both <img src="https://latex.codecogs.com/svg.latex?\large\color{White}R^2" /> and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}R_{adj}^2" /> gives an idea of how many data points fall within the line of the regression equation, the main difference between them is that the <img src="https://latex.codecogs.com/svg.latex?\large\color{White}R_{adj}^2" /> assumes that every single independent variable explains the variation in the dependent variable, and tells you the percentage of variation explained only by the independent variables that actually affect the dependent variable.
 
