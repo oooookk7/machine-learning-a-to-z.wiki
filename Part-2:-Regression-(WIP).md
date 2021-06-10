@@ -394,6 +394,15 @@ Random forest regression extension of the Decision Tree algorithm utilizing the 
 
 The number of features that can be split at each node is limited to some percentage of the total, which ensures that the ensemble model does not rely too heavily on any individual feature and makes fair use of all potentially predictive features. Each tree draws a random sample from the original data when generating its splits, which adds a further element of randomness that prevents overfitting (unlike decision trees).
 
+### Algorithmic description
+
+In summary, the algorithm works like this,
+
+1. Pick at random <img src="https://latex.codecogs.com/svg.latex?\large\color{White}k" /> data points from the training set.
+2. Build a decision tree associated with these <img src="https://latex.codecogs.com/svg.latex?\large\color{White}k" /> data points.
+3. Choose the number <img src="https://latex.codecogs.com/svg.latex?\large\color{White}N" /> of trees to build, and repeat step 1 and 2. 
+4. For a new data point, make each one of the <img src="https://latex.codecogs.com/svg.latex?\large\color{White}N" />-tree trees predict the value of <img src="https://latex.codecogs.com/svg.latex?\large\color{White}y" /> for the data point in question and assign the new data point to the average across all of the predicted <img src="https://latex.codecogs.com/svg.latex?\large\color{White}y" /> values.
+
 ### [Ensemble learning](http://www.scholarpedia.org/article/Ensemble_learning)
 
 <img src="http://www.scholarpedia.org/w/images/thumb/8/82/Combining_classifiers2.jpg/450px-Combining_classifiers2.jpg" width="350" height="auto" />
@@ -498,12 +507,3 @@ For example,
 2. Observations that are incorrectly predicted are given higher weights.
 3. Then, another model is created and predictions are made on the dataset.
 4. This process continues until the final model, which contains the weighted mean of all the models. The boosting algorithms combine a number of weak learners (previous models) to form a strong learner, as individual models will not perform well on the entire dataset, therefore it boosts the performance of the ensemble.
-
-### Algorithmic description
-
-In summary, the algorithm works like this,
-
-1. Pick at random <img src="https://latex.codecogs.com/svg.latex?\large\color{White}k" /> data points from the training set.
-2. Build a decision tree associated with these <img src="https://latex.codecogs.com/svg.latex?\large\color{White}k" /> data points.
-3. Choose the number <img src="https://latex.codecogs.com/svg.latex?\large\color{White}N" /> of trees to build, and repeat step 1 and 2. 
-4. For a new data point, make each one of the <img src="https://latex.codecogs.com/svg.latex?\large\color{White}N" />-tree trees predict the value of <img src="https://latex.codecogs.com/svg.latex?\large\color{White}y" /> for the data point in question and assign the new data point to the average across all of the predicted <img src="https://latex.codecogs.com/svg.latex?\large\color{White}y" /> values.
