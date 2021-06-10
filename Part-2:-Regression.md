@@ -278,9 +278,9 @@ For SVM, there are the upper and lower bounds (known as the decision boundaries)
 
 The classification works like this,
 
-1. For data points that satisfies <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{w} \cdot \mathbf{x} - b \geq \ y_i" />, this data point would be classified under the <img src="https://latex.codecogs.com/svg.latex?\large\color{White}X_2" /> group (above upper bound).
+1. For data points that satisfies <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{w} \cdot \mathbf{x} - b \geq \ y_i" />, this data point would be classified under the <img src="https://latex.codecogs.com/svg.latex?\large\color{White}H_0" /> group (above upper bound).
 
-2. For data points that satisfies <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{w} \cdot \mathbf{x} - b \leq \ -y_i" />, this data point would be classified under the <img src="https://latex.codecogs.com/svg.latex?\large\color{White}X_1" /> group (below lower bound).
+2. For data points that satisfies <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{w} \cdot \mathbf{x} - b \leq \ -y_i" />, this data point would be classified under the <img src="https://latex.codecogs.com/svg.latex?\large\color{White}H_1" /> group (below lower bound).
 
 3. For data points within the margin, these data points are considered negligible (or ignored), and can't be properly determined. Depending on the type of margin set, the algorithm assumes no errors or allows some errors.
 
