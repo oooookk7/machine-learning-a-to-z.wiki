@@ -29,7 +29,7 @@ Classification is the process of categorizing a given set of data into classes (
 - **Multi-Label Classification**: Tasks that have more than 2 class labels with more than 1 possible outcome.
    - For example, a photo may have multiple objects in the scene and the model may predict the presence of multiple known objects such as "bicycle", "human", "cat", "apple", "bush" etc.
    - Essentially a model that makes multiple binary classification predictions.
-   - Examples are multi-label decision trees and random forest.
+   - Popular algorithms that can be used for such: Multi-label decision trees and random forest.
 
 - **Imbalanced Classification**: Tasks where a number of examples in each class is unequally distributed.
    - Examples: Fraud detection, outlier detection, and medical diagnostic tests.
