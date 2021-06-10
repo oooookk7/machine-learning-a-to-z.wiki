@@ -274,7 +274,7 @@ Where,
 
 Note that flipping the sign on <img src="https://latex.codecogs.com/svg.latex?\large\color{White}b" /> results in a top-left to bottom-right slope (instead of bottom-left to top-right slope).
 
-For SVM, there are the upper and lower bounds (known as the decision boundaries) surrounding the hyperplane. These margins in-between these bounds serve as a separation for classification, and the wider the margin, the lower the [generalization error](https://en.wikipedia.org/wiki/Generalization_error) for classification. The margin depends on the following boundary constraint (<img src="https://latex.codecogs.com/svg.latex?\large\color{White}-y_i \leq \mathbf{w}_i \mathbf{x}_i - b \leq y_i" />).
+For SVM, there are the upper and lower bounds (known as the decision boundaries) surrounding the hyperplane. These margins in-between these bounds serve as a separation for classification, and the wider the margin, the lower the [generalization error](https://en.wikipedia.org/wiki/Generalization_error) for classification. The margin depends on the following boundary constraint (where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}y_i = \pm 1" />).
 
 The classification works like this,
 
