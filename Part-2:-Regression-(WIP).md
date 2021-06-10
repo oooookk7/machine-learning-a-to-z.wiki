@@ -507,3 +507,30 @@ For example,
 2. Observations that are incorrectly predicted are given higher weights.
 3. Then, another model is created and predictions are made on the dataset.
 4. This process continues until the final model, which contains the weighted mean of all the models. The boosting algorithms combine a number of weak learners (previous models) to form a strong learner, as individual models will not perform well on the entire dataset, therefore it boosts the performance of the ensemble.
+
+## Measuring errors
+
+### [R-Squared](https://en.wikipedia.org/wiki/Coefficient_of_determination)
+
+This is a statistical measure of how close the data is fitted to the regression line (also known as the coefficient of determination), such as   representing the proportion of the variance for a dependent variable <img src="https://latex.codecogs.com/svg.latex?\large\color{White}y_i" /> that's explained by an independent variable(s) <img src="https://latex.codecogs.com/svg.latex?\large\color{White}x_{(i,p)}" /> (for <img src="https://latex.codecogs.com/svg.latex?\large\color{White}p" /> dimension) in a regression model. However, it doesn't tell you whether your chosen model is good or bad, nor will it tell you whether the data and predictions are biased.
+
+The formula is as follows, where the total value is by subtracting from `1` the [Residual Sum of Squares (RSS)](https://en.wikipedia.org/wiki/Residual_sum_of_squares) divided by the [Total Sum of Squares (TSS)](https://en.wikipedia.org/wiki/Total_sum_of_squares),
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}R^2 = 1 - \frac{RSS}{TSS} = 1 - \frac{\sum_{i=1}^{n} (y_i - f(x_i))^2}{\sum_{i=1}^{n} (y_i - \mu)^2}" />
+
+### Adjusted R-Squared
+
+Due to the problem of <img src="https://latex.codecogs.com/svg.latex?\large\color{White}R^2" /> not being able to determine whether the coefficient estimates and predictions are biased, there is a need to assess the residual plots, which the adjusted <img src="https://latex.codecogs.com/svg.latex?\large\color{White}R^2" /> is able to address.
+
+For example, the problems are:
+
+1. Adding more predictions to the model may cause the model to appear to have a better fit due to it having more terms, instead of decreasing the value.
+2. More predictions and higher-order polynomials may cause the model to contain random noise in the data, resulting in overfitting which may produce a misleading high  <img src="https://latex.codecogs.com/svg.latex?\large\color{White}R^2" /> value and hence lessening the model's ability to make accurate predictions.
+
+The formula is as follows (where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}n" /> is the total number of data points and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}k" /> numbers of independent variables (e.g. <img src="https://latex.codecogs.com/svg.latex?\large\color{White}p" /> dimensions) (including the constant) in the model),
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}R_{adj}^2 = 1 - [\frac{(1 - R^2)(n - 1)}{n-k-1}]" />
+
+Although both <img src="https://latex.codecogs.com/svg.latex?\large\color{White}R^2" /> and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}R_{adj}^2" /> gives an idea of how many data points fall within the line of the regression equation, the main difference between them is that the <img src="https://latex.codecogs.com/svg.latex?\large\color{White}R_{adj}^2" /> assumes that every single independent variable explains the variation in the dependent variable, and tells you the percentage of variation explained only by the independent variables that actually affect the dependent variable.
+
+It can penalize you for adding independent variables that do not fit in the model. This model may produce negative values and if the value dips below `0`, it indicates that the model is a poor fit for the data set.
