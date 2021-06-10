@@ -368,11 +368,11 @@ For classification trees, it seeks to minimize the [Gini Impurity](https://bambi
 
 (Source: [James Le, 2018](https://www.datacamp.com/community/tutorials/decision-trees-R))
 
-Each iteration can be described as (for <img src="https://latex.codecogs.com/svg.latex?\large\color{White}i=1, 2, ..., n - 1" />, where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}n" /> denotes the number of data set points),
+The algorithm for each branch can be described as (where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}n" /> denotes the number of data set points),
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}min\{\sum_{k=i}^{|R_1|} (x_k - E[R_1])^2 \ + \sum_{j=(|R_1| + 1)}^{n} (x_j - E[R_2])^2 \}" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}min\{\sum_{i=1}^{|R_1|} (x_i - E[R_1])^2 \ + \sum_{j=(|R_1| + 1)}^{n} (x_j - E[R_2])^2 \}" /><br>
 
-Each iteration would start from the first element to the second last element and then the iteration stops. It attempts to find the minimum sum of all RSS at each <img src="https://latex.codecogs.com/svg.latex?\large\color{White}i" /> data points. In summary, the algorithm works like this,
+Each iteration would start from the first element, and split into partitions <img src="https://latex.codecogs.com/svg.latex?\large\color{White}R_1" /> (left partition) and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}R_2" /> (right partition). Once it reaches the second last element, the iteration stops. It attempts to find the minimum sum of all RSS at each <img src="https://latex.codecogs.com/svg.latex?\large\color{White}i" /> data points in the current branch. In summary, the algorithm works like this,
 
 1. From the current branch (or the root if it's the first process), iterate them until the minimum RSS is found.
 2. Start partitioning them into 2 branches based on the point with the least RSS (hence the `min()`).
