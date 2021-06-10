@@ -238,6 +238,10 @@ Finding the polynomial <img src="https://latex.codecogs.com/svg.latex?\large\col
 
 ## [Support Vector regression (SVR)](https://shuzhanfan.github.io/2018/05/understanding-mathematics-behind-support-vector-machines/)
 
+<img src="https://raw.githubusercontent.com/oooookk7/machine-learning-a-to-z/master/svm-vector-w-x.png" height="250" height="auto" />
+
+(Source: [Patrick H. Winston, 2010](https://www.youtube.com/watch?v=_PwhiWxHK8o))
+
 <img src="https://miro.medium.com/max/1400/1*nrXHNqC_hqpyux7GUbtqAQ.png" width="450" height="auto" />
 
 (Source: [Tom Sharp, 2020](https://towardsdatascience.com/an-introduction-to-support-vector-regression-svr-a3ebc1672c2) - _Chart of 2 variables <img src="https://latex.codecogs.com/svg.latex?\large\color{White}X_1" /> and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}X_2" />_)
@@ -380,7 +384,126 @@ Each iteration would start from the first element, and split into partitions <im
 
 For a more graphical description, read [here](https://arifromadhan19.medium.com/regrssion-in-decision-tree-a-step-by-step-cart-classification-and-regression-tree-196c6ac9711e).
 
-## Random forest regression
-F
+## [Random forest regression](https://en.wikipedia.org/wiki/Random_forest)
 
-> Remember cost function used as an example for the need of feature scaling.
+<img src="https://miro.medium.com/max/1400/1*ZFuMI_HrI3jt2Wlay73IUQ.png" width="500" height="auto" />
+
+(Source: [Afroz Chakure, 2019](https://medium.com/swlh/random-forest-and-its-implementation-71824ced454f))
+
+Random forest regression extension of the Decision Tree algorithm utilizing the bagging technique from the [ensemble learning method](https://en.wikipedia.org/wiki/Ensemble_learning). It operates by constructing a multitude of decision trees at training time (which trees are run in parallel) and outputs the predicted mean of all the individual trees.
+
+The number of features that can be split at each node is limited to some percentage of the total, which ensures that the ensemble model does not rely too heavily on any individual feature and makes fair use of all potentially predictive features. Each tree draws a random sample from the original data when generating its splits, which adds a further element of randomness that prevents overfitting (unlike decision trees).
+
+### [Ensemble learning](http://www.scholarpedia.org/article/Ensemble_learning)
+
+<img src="http://www.scholarpedia.org/w/images/thumb/8/82/Combining_classifiers2.jpg/450px-Combining_classifiers2.jpg" width="350" height="auto" />
+
+(Source: [Robi Polikar, 2008](http://www.scholarpedia.org/article/Ensemble_learning))
+
+Ensemble learning is a technique that aims at improving the accuracy of results in models by combining multiple models instead of using a single model and can be a combination of the same model or different models.
+
+#### Simple Ensemble techniques
+
+<img src="https://miro.medium.com/max/856/1*XnZwlg7Th3nga25sSlanJQ.jpeg" width="300" height="auto" />
+
+<img src="https://miro.medium.com/max/806/1*bliKQZGPccS7ho9Zo6uC7A.jpeg" width="300" height="auto" />
+
+(Source: [Fernando López, 2020](https://towardsdatascience.com/ensemble-learning-stacking-blending-voting-b37737c4f483) - _Left is "hard" mode where the final answer is considered a vote and Right is "soft" mode where the total probabilities count for the final vote in the max voting_)
+
+Here's an overview of the simple ensemble techniques (basic ideas apart from the advanced ensemble techniques such as stacking, bagging and boosting),
+
+- **Max Voting**: Each prediction from a model is considered as a vote. The final prediction would be taken from the majority vote. This technique is used generally for classifications. 
+
+- **Averaging**: Takes an average of predictions from all models to make the final prediction. This technique is used generally for making predictions in regressions problems or calculating probabilities for classification problems.
+
+- **Weighted Average**: Extension of the averaging method except all models are assigned different weights (defining the importance of each model for prediction), and the total weighted average determines the final prediction.
+
+#### Stacking
+
+<img src="https://miro.medium.com/max/7932/1*CoauXirckomVXxw2Id2w_Q.jpeg" width="800" height="auto" />
+
+(Source: [Fernando López, 2020](https://towardsdatascience.com/ensemble-learning-stacking-blending-voting-b37737c4f483))
+
+Stacking is a technique that uses predictions from multiple models (e.g. [decision tree](https://en.wikipedia.org/wiki/Decision_tree_learning), [KNN](https://en.wikipedia.org/wiki/K-nearest_neighbors_algorithm) or [SVM](https://en.wikipedia.org/wiki/Support-vector_machine)) to build a new model.
+
+<img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2018/05/image-11-300x217.png" height="180" width="auto" />
+
+<img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2018/05/image-10-300x249.png" height="180" width="auto" />
+
+<img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2018/05/image-11-300x217.png" height="180" width="auto" />
+
+<img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2018/05/image-2-300x225.png" height="180" width="auto" />
+
+<img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2018/05/image12-292x300.png" height="180" width="auto" />
+
+(Source: [Aishwarya Singh, 2018](https://www.analyticsvidhya.com/blog/2018/06/comprehensive-guide-for-ensemble-models/))
+
+For example,
+
+1. Train set is split into 10 parts.
+2. For each training set, the base model (e.g. a decision tree) is fitted on 9 parts, and predictions are made for the 10th part.
+3. The base model is then fitted on the whole training data set, and then predictions are made on the test set.
+4. Then steps 2 to 4 are repeated for another base mode (e.g. KNN), which results in another set of predictions for the training set and test set.
+5. Predictions from the training set are then used as features to build a new meta model, which would be used to make final predictions on the test prediction set.
+
+#### Blending
+
+<img src="https://miro.medium.com/max/5676/1*T0L64nrOJSr8-LRJlWfLtQ.jpeg" width="700" height="auto" />
+
+(Source: [Fernando López, 2020](https://towardsdatascience.com/ensemble-learning-stacking-blending-voting-b37737c4f483))
+
+Blending follows the same approach as stacking except it uses only a validation set from the training set to make predictions. The validation set and the predictions are then used to build a model which is run on the test set.
+
+<img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2018/05/image-7-300x226.png" height="180" width="auto" />
+
+<img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2018/05/image-5-768x582.png" height="180" width="auto" />
+
+(Source: [Aishwarya Singh, 2018](https://www.analyticsvidhya.com/blog/2018/06/comprehensive-guide-for-ensemble-models/))
+
+For example,
+
+1. The training set is split into training and validation sets.
+2. Model(s) are fitted on the training set, and the predictions are made on the validation set and the test set.
+3. The validation set and its predictions are used to build a new meta-model.
+
+#### Bagging
+
+Bagging combines the results of multiple models (e.g. all decision trees) to get a generalized result. It simply uses the subsets of data sets (bags) to get a fair idea of the distribution (complete set).
+
+<img src="https://www.kdnuggets.com/wp-content/uploads/Budzik-fig1-ensemble-learning.jpg" width="300" height="auto" />
+
+(Source: [Jay Budzik, 2019](https://www.kdnuggets.com/2019/09/ensemble-learning.html))
+
+For example,
+
+1. Multiple subsets are created from the original dataset.
+2. For each of these subsets, a base model (weak model) is created, and these models run in parallel and are independent of each other.
+3. The combination of all the predictions of all the models determines the final prediction.
+
+#### Boosting
+
+<img src="https://www.kdnuggets.com/wp-content/uploads/Budzik-fig2-ensemble-learning.jpg" width="300" height="auto" />
+
+(Source: [Jay Budzik, 2019](https://www.kdnuggets.com/2019/09/ensemble-learning.html))
+
+Boosting is a sequential process where each subsequent model attempts to correct the errors of the previous model, and the succeeding models are dependent on the previous model.
+
+<img src="https://www.analyticsvidhya.com/wp-content/uploads/2015/11/boosting10.png" width="300" height="auto" />
+
+(Source: [Aishwarya Singh, 2018](https://www.analyticsvidhya.com/blog/2018/06/comprehensive-guide-for-ensemble-models/))
+
+For example,
+
+1. Initially, all data points are given equal weights. Then from a subset of data, a base model is created and predictions are made.
+2. Observations that are incorrectly predicted are given higher weights.
+3. Then, another model is created and predictions are made on the dataset.
+4. This process continues until the final model, which contains the weighted mean of all the models. The boosting algorithms combine a number of weak learners (previous models) to form a strong learner, as individual models will not perform well on the entire dataset, therefore it boosts the performance of the ensemble.
+
+### Algorithmic description
+
+In summary, the algorithm works like this,
+
+1. Pick at random <img src="https://latex.codecogs.com/svg.latex?\large\color{White}k" /> data points from the training set.
+2. Build a decision tree associated with these <img src="https://latex.codecogs.com/svg.latex?\large\color{White}k" /> data points.
+3. Choose the number <img src="https://latex.codecogs.com/svg.latex?\large\color{White}N" /> of trees to build, and repeat step 1 and 2. 
+4. For a new data point, make each one of the <img src="https://latex.codecogs.com/svg.latex?\large\color{White}N" />-tree trees predict the value of <img src="https://latex.codecogs.com/svg.latex?\large\color{White}y" /> for the data point in question and assign the new data point to the average across all of the predicted <img src="https://latex.codecogs.com/svg.latex?\large\color{White}y" /> values.
