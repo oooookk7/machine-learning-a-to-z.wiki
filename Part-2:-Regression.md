@@ -12,7 +12,7 @@ It's seen as a sub-field of [AI (Artificial Intelligence)](https://en.wikipedia.
 
 [Deep Learning](https://en.wikipedia.org/wiki/Deep_learning) is part of a broader family of machine learning methods based on [ANN (Artificial Neural Networks)](https://en.wikipedia.org/wiki/Artificial_neural_networks) with [Representation learning](https://en.wikipedia.org/wiki/Representation_learning).
 
-## Categorization
+## Categorization in ML
 
 ### [Supervised learning](https://en.wikipedia.org/wiki/Supervised_learning)
 
@@ -80,7 +80,7 @@ Above is are examples of the common equations written for regression.
 - <img src="https://latex.codecogs.com/svg.latex?\large\color{White}x" /> or <img src="https://latex.codecogs.com/svg.latex?\large\color{White}x_p" /> (for <img src="https://latex.codecogs.com/svg.latex?\large\color{White}p \geq 1" />) represents the independent variable that derives the value of the dependent variable.
 - <img src="https://latex.codecogs.com/svg.latex?\large\color{White}b" /> or <img src="https://latex.codecogs.com/svg.latex?\large\color{White}m_0 x_0" /> represents the bias (or intersection). It represents how far off our predictions are from real values. High bias allows algorithms to learn fast but makes it less flexible (as it results in over-fitting and lower predictive performance), low bias creates less assumptions about the form of the target function (which results in under-fitting).
 
-## What is Regression analysis?
+## What is Regression in ML?
 
 <img src="https://i.stack.imgur.com/5UKKs.png" width="450" height="auto" />
 
