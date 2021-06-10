@@ -308,9 +308,9 @@ To understand this <img src="https://latex.codecogs.com/svg.latex?\large\color{O
 
      - In the hard-margin adjustment, this would ensure all data points are covered since it aims to optimize the minimum which means adjusting the <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{w}" /> value (the smaller the more minimums you can find with the narrowest gap for <img src="https://latex.codecogs.com/svg.latex?\large\color{White}y_i" />s).
 
-     - In the soft-margin adjustment, this would result in `max(0, <=0)`.
+     - In the soft-margin adjustment, this would result in `max(0, <=0)` and would get ignored.
 
-- If <img src="https://latex.codecogs.com/svg.latex?\large\color{White} y_i(\mathbf{W}^{T} \cdot \mathbf{X}_i - b)" /> is `< 1`. This would mean a data point that cannot be classified and hence ought to be factored in. The smaller the <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{w}" />, the greater the `max(0, >= 0)` value would be.
+- If <img src="https://latex.codecogs.com/svg.latex?\large\color{White} y_i(\mathbf{W}^{T} \cdot \mathbf{X}_i - b)" /> is `< 1`. This would mean a data point that cannot be classified. Hence, in the soft-margin adjustment, it ought to be factored in. The smaller the <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{w}" />, the greater the `max(0, >= 0)` value would be.
 
 To solve these optimization problems (for both hard and soft margins), one example is doing optimizations using the [Lagrange multipliers](http://www-math.mit.edu/~edelman/publications/support_vector.pdf) can be done.
 
