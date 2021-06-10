@@ -278,9 +278,9 @@ For SVM, there are the upper and lower bounds (known as the decision boundaries)
 
 The classification works like this,
 
-1. For data points that satisfies <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{w} \cdot \mathbf{x} - b \geq \ y_i" />, this data point would be classified under the <img src="https://latex.codecogs.com/svg.latex?\large\color{White}H_0" /> group (above upper bound).
+1. For data points that satisfies <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{w} \cdot \mathbf{x} - b \geq \ 1" />, this data point would be classified under the <img src="https://latex.codecogs.com/svg.latex?\large\color{White}H_0" /> group (above upper bound).
 
-2. For data points that satisfies <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{w} \cdot \mathbf{x} - b \leq \ -y_i" />, this data point would be classified under the <img src="https://latex.codecogs.com/svg.latex?\large\color{White}H_1" /> group (below lower bound).
+2. For data points that satisfies <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{w} \cdot \mathbf{x} - b \leq \ -1" />, this data point would be classified under the <img src="https://latex.codecogs.com/svg.latex?\large\color{White}H_1" /> group (below lower bound).
 
 3. For data points within the margin, these data points are considered negligible (or ignored), and can't be properly determined. Depending on the type of margin set, the algorithm assumes no errors or allows some errors.
 
@@ -298,15 +298,19 @@ The classification works like this,
 
 The width of the margin depends on the type of margin optimized. There are 2 kinds of margins,
 
-1. **Hard-margin**: This sets the boundary constraint to (<img src="https://latex.codecogs.com/svg.latex?\large\color{White}-1 \leq \mathbf{w}_i \mathbf{x}_i - b \leq 1" />), which implies <img src="https://latex.codecogs.com/svg.latex?\large\color{White}y_i = \pm 1" />. The general end-goal is to optimize (by minimizing) the following,<br><br><img src="https://latex.codecogs.com/svg.latex?\large\color{White}min\{ \left\|\mathbf{W}\right\|^2 \ |\ \ \color{Orange} y_i(\mathbf{W}^{T} \cdot \mathbf{X}_i - b) \color{White} \geq 1 \}\ \ i=1, 2, ..., n" /><br><br>The problem this can bring is overfitting problems.
+1. **Hard-margin**: This assumes no errors, hence leaving a tight margin, which can bring overfitting problems. The general end-goal is to optimize (by minimizing) the following,<br><br><img src="https://latex.codecogs.com/svg.latex?\large\color{White}min\{ \left\|\mathbf{W}\right\|^2 \ |\ \ \color{Orange} y_i(\mathbf{W}^{T} \cdot \mathbf{X}_i - b) \color{White} \geq 1 \}\ \ i=1, 2, ..., n" />
 
-2. **Soft-margin**: Unlike the hard margin, it allows some room for error data points by extending the margin (remember this still uses the <img src="https://latex.codecogs.com/svg.latex?\large\color{White}y_i = \pm 1" /> boundaries). The general end-goal is to optimize (by minimizing) the following (by applying the [hinge loss function](https://en.wikipedia.org/wiki/Hinge_loss)),<br><br><img src="https://latex.codecogs.com/svg.latex?\large\color{White}\frac{1}{n} \sum_{i=1}^{n} max(0, 1 - \color{Orange}y_i(\mathbf{W}^{T} \cdot \mathbf{X}_i - b)\color{White}) + \lambda\left \|\mathbf{W} \right \|^2" /><br><br>Where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\lambda" /> is the configured trade-off in increasing the margin-size to ensure <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{X}_i" /> lies on the correct side of the margin.<br>The problem this can bring is under-fitting problems.
+2. **Soft-margin**: Unlike the hard margin, it allows some room for error data points by extending the margin, but it may bring underfitting problems. The general end-goal is to optimize (by minimizing) the following (by applying the [hinge loss function](https://en.wikipedia.org/wiki/Hinge_loss)),<br><br><img src="https://latex.codecogs.com/svg.latex?\large\color{White}\frac{1}{n} \sum_{i=1}^{n} max(0, 1 - \color{Orange}y_i(\mathbf{W}^{T} \cdot \mathbf{X}_i - b)\color{White}) + \lambda\left \|\mathbf{W} \right \|^2" /><br><br>Where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\lambda" /> is the configured trade-off in increasing the margin-size to ensure <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{X}_i" /> lies on the correct side of the margin.
 
 To understand this <img src="https://latex.codecogs.com/svg.latex?\large\color{Orange} y_i(\mathbf{W}^{T} \cdot \mathbf{X}_i - b)" />, 
 
-- If both <img src="https://latex.codecogs.com/svg.latex?\large\color{White}y_i" /> and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{W}^{T} \cdot \mathbf{X}_i - b" /> are positive (means data point above upper-bound) or negative (means data point below lower-bound) and meets the requirement of bound `-1 >= eqn` or `eqn >= 1`, the multiplication produces a value of `>= 1`. This would allow the algorithm to distinguish the classification it belongs to easily. During the adjustment for the margin band via soft-margin optimization, this gets ignored as it may result in a `max(0, <=0)`.
+- If both <img src="https://latex.codecogs.com/svg.latex?\large\color{White}y_i" /> and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{W}^{T} \cdot \mathbf{X}_i - b" /> are `1 <=` (means data point above upper-bound) or `>= -1` (means data point below lower-bound), the multiplication would produce a value of `>= 1`. 
 
-- If <img src="https://latex.codecogs.com/svg.latex?\large\color{White} y_i(\mathbf{W}^{T} \cdot \mathbf{X}_i - b)" /> is less than `1`. This would mean an error and this data point tends to be ignored. During the adjustment for the margin band via soft-margin optimization, its result is factored in (as it passes `max(0, >= 0)` which is averaged to adjust the boundaries and widen the band.
+     - In the hard-margin adjustment, this would ensure all data points are covered since it aims to optimize the minimum which means adjusting the <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{w}" /> value (the smaller the more minimums you can find with the narrowest gap for <img src="https://latex.codecogs.com/svg.latex?\large\color{White}y_i" />s).
+
+     - In the soft-margin adjustment, this would result in `max(0, <=0)`.
+
+- If <img src="https://latex.codecogs.com/svg.latex?\large\color{White} y_i(\mathbf{W}^{T} \cdot \mathbf{X}_i - b)" /> is `< 1`. This would mean a data point that cannot be classified and hence ought to be factored in. The smaller the <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{w}" />, the greater the `max(0, >= 0)` value would be.
 
 To solve these optimization problems (for both hard and soft margins), one example is doing optimizations using the [Lagrange multipliers](http://www-math.mit.edu/~edelman/publications/support_vector.pdf) can be done.
 
