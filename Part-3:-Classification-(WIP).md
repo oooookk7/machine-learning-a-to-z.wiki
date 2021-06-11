@@ -36,9 +36,61 @@ Classification is the process of categorizing a given set of data into classes (
    - Think about fraud detection datasets commonly have a fraud rate of `~1–2%`, and this may skew the output result where if there's no fraud, the accuracy hits `100%`, but if there's a fraud, the accuracy hits close to `0%` due to the imbalanced data set.
    - Popular algorithms that can be used for such: [Random Undersampling](https://machinelearningmastery.com/random-oversampling-and-undersampling-for-imbalanced-classification) and [SMOTE Oversampling](https://machinelearningmastery.com/smote-oversampling-for-imbalanced-classification).
 
-## Logistic Regression
+## [Logistic Regression](https://en.wikipedia.org/wiki/Logistic_regression)
 
-...
+<img src="https://miro.medium.com/max/499/0*ENkZ5v28CDzuaoYU.png" width="450" height="auto" />
+
+(Source: [Meet Nandu, 2019](https://blog.goodaudience.com/machine-learning-using-logistic-regression-in-python-with-code-ab3c7f5f3bed))
+
+It is used to predict the probability of a dependent variable which is dichotomous (a success or failure state). 
+
+It is a modified version of linear regression, which cannot be used as a classification algorithm as its values ranging from infinity to negative infinity, and it returns a continuous value. 
+
+These are the types of logistic regression classifications,
+
+- **Binary or Binomial**: Dependent variable will only have 2 possible types of either `1` (success) or `0` (failure).
+- **Multinomial**: Dependent variable can have 3 or more possible unordered types (e.g. "A", "B" or "C").
+- **Ordinal**: Dependent variable can have 3 or more possible ordered types having a quantitative significance (e.g. "XS" < "S" < "M" < "L").
+
+### Mathematic description
+
+Logistic regression is essentially a modified version of linear regression. 
+
+We require the hypothesis function to be in this range <img src="https://latex.codecogs.com/svg.latex?\large\color{White}0 \leq H_{\theta}(x_i) \leq 1" />.<br>
+
+Therefore to achieve that, we use the [Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) where it is,
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}f(a) = \frac{1}{1 + e^{-a}}" /><br>
+
+Plugging it into the linear regression equation where,
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}y_i = {\beta}_0 + {\beta}_1x_i" /><br>
+
+Becomes the hypothesis function,
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}H_{\theta}(x_i) = \frac{1}{1 + e^{-({\beta}_0 + {\beta}_1x_i)}}" /><br>
+
+And because it is a regression model, we require to optimize the values accordingly to its cost function, where the cost function for the linear regression is,
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}J({\beta}_0 , {\beta}_1 ) = \frac{1}{2m} \sum_{i=1}^{m} (H_\theta (x^i)-y^i)^2" /><br>
+
+Which in the logistic regression, when being worked out it becomes,
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}Cost(H_{\theta}(x_i), y_i) = \begin{cases}-log(H_{\theta}(x_i)), &y_i = 1 \\-log(1 - H_{\theta}(x_i)), &y_i = 0 \end{cases}" /><br>
+
+For the hypothesis function to classify between the 2 states `0` or `1`, there ought to be a decision boundary of `0.5`, for example (see graph below),
+
+<img src="https://miro.medium.com/max/990/1*2Vsum532aNQX9TgR7_rAzQ.png" width="350" height="auto" />
+
+(Source: [Ayush Pant, 2019](https://towardsdatascience.com/introduction-to-logistic-regression-66248243c148))
+
+<img src="https://res.cloudinary.com/dyd911kmh/image/upload/f_auto,q_auto:best/v1534281070/linear_vs_logistic_regression_edxw03.png" width="500" height="auto" />
+
+(Source: [Avinash Navlani, 2019](https://www.datacamp.com/community/tutorials/understanding-logistic-regression-python))
+
+
+
+
 
 ## K-Nearest Neighbours (KNN)
 
