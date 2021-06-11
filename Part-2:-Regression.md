@@ -256,6 +256,8 @@ Before we continue, these are some terms to be aware of,
 
 ### Mathematical description
 
+> Note that this covers the gist and may not be well-covered. To gain better understanding, read [here](http://web.mit.edu/6.034/wwwbob/svm-notes-long-08.pdf).
+
 <img src="https://shuzhanfan.github.io/assets/images/2018-05-07/4.jpg" width="450" height="auto" />
 
 (Source: [Shu Zhan Fan, 2018](https://shuzhanfan.github.io/2018/05/understanding-mathematics-behind-support-vector-machines/))
