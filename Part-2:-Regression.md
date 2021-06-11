@@ -348,7 +348,7 @@ Unlike its classification counterpart, its ideal end-goal is to optimize the mar
 
 The ideal is to minimize the following,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}min\{\frac{1}{2}\left \| \mathbf{w} \right \|^2 + C\sum_{i=1}^{n} |{\xi}_i| \ \ |\ \ |y_i - \mathbf{w} \cdot \mathbf{x}_i| \leq \epsilon + |{\xi}_i |\}" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}min\{\frac{1}{2}\left \| \mathbf{w} \right \|^2 + C\sum_{i=1}^{n} |{\xi}_i| \ \ |\ \ |y_i - \mathbf{w} \cdot \mathbf{x}_i| \leq \epsilon + |{\xi}_i |, \forall\ i \in [1, n]\}" /><br>
 
 Because the algorithm may not work for all data points, we need to account for the possibility of errors larger than <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\epsilon" /> (the margin width) using the slack variables <img src="https://latex.codecogs.com/svg.latex?\large\color{White}{\xi}_i" /> (value that falls outside of the margin or band).
 
