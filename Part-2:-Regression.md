@@ -1,3 +1,4 @@
+
 ## What is [Machine Learning (ML)](https://en.wikipedia.org/wiki/Machine_learning)?
 
 <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Fig-X_All_ML_as_a_subfield_of_AI.jpg/440px-Fig-X_All_ML_as_a_subfield_of_AI.jpg" width="300" height="auto" />
@@ -242,9 +243,9 @@ Finding the polynomial <img src="https://latex.codecogs.com/svg.latex?\large\col
 
 (Source: [Patrick H. Winston, 2010](https://www.youtube.com/watch?v=_PwhiWxHK8o))
 
-<img src="https://miro.medium.com/max/1400/1*nrXHNqC_hqpyux7GUbtqAQ.png" width="450" height="auto" />
+<img src="https://i.stack.imgur.com/oDLS5.png" width="300" height="auto" />
 
-(Source: [Tom Sharp, 2020](https://towardsdatascience.com/an-introduction-to-support-vector-regression-svr-a3ebc1672c2) - _Chart of 2 variables <img src="https://latex.codecogs.com/svg.latex?\large\color{White}X_1" /> and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}X_2" />_)
+(Source: [Octoplus, 2015](https://math.stackexchange.com/questions/1305925/why-is-the-svm-margin-equal-to-frac2-mathbfw))
 
 The [Support Vector Machine (SVM)](https://en.wikipedia.org/wiki/Support-vector_machine) is a classification algorithm, but in this section, we are only going to briefly describe the mechanism behind the SVM and describe how it aids in SVR as it is an extension from SVM.
 
@@ -252,69 +253,74 @@ Before we continue, these are some terms to be aware of,
 
 - **Kernel**: Helps us find a hyperplane in the higher dimensional space (hence decreasing the computational cost), or in a non-linear setting by replacing the <img src="https://latex.codecogs.com/svg.latex?\large\color{White}x" /> term with a non-linear kernel function.
 - **Hyperplane**: The separating line between two data classes in SVM. In regression, this will be the line that is used to predict the continuous output.
-- **Decision boundary**: The demarcation line on both the positive or negative sides, which is used to classify a data point as positive or negative, and the same concept in SVM will be used in SVR.
+- **Decision boundary**: The demarcation line on both the positive or negative sides, which is used to classify a data point as positive or negative, and the same concept in SVM will be used in SVR. The vectors that create the decision boundaries are called the **support vectors**.
 
 ### Mathematical description
 
 > Note that this covers the gist and may not be well-covered. To gain a better understanding, read [here](http://web.mit.edu/6.034/wwwbob/svm-notes-long-08.pdf) and [here](https://www.programmersought.com/article/19173638307/).
 
-<img src="https://shuzhanfan.github.io/assets/images/2018-05-07/4.jpg" width="450" height="auto" />
+<img src="https://shuzhanfan.github.io/assets/images/2018-05-07/3.jpg" width="450" height="auto" />
 
 (Source: [Shu Zhan Fan, 2018](https://shuzhanfan.github.io/2018/05/understanding-mathematics-behind-support-vector-machines/))
 
-By definition, <img src="https://latex.codecogs.com/svg.latex?\large\color{White}x" /> in each data point <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\left \langle \mathbf{x}_i, y_i \right \rangle" /> (for <img src="https://latex.codecogs.com/svg.latex?\large\color{White}i=1,2,...,n" />) is a <img src="https://latex.codecogs.com/svg.latex?\large\color{White}p" /> dimensional vector. It can be visualized as such,
+The hyperplane is a set of data points that satisfies the plane equation such that,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{x}_i = \begin{bmatrix}x_{(i,1)}\\ ... \\ x_{(i,p)} \\ \end{bmatrix}" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\{\left \langle \mathbf{x}_i, y_i \right \rangle\ |\ \mathbf{w}^T \cdot \mathbf{x}_i - b = 0\}" /><br>
 
-The hyperplane equation writes as such, where we denote for any <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{x}_i" /> that satisfies the following constraint (where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}y_i = 0" />),
+Where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{x}_i" /> is a vector with <img src="https://latex.codecogs.com/svg.latex?\large\color{White}p" /> dimensions such that,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{w}_i \cdot \mathbf{x}_i - b = 0" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{x}_i = \begin{bmatrix}x_{(i,1)}\\ ... \\ x_{(i,p)} \\ \end{bmatrix},\  \mathbf{w} = \begin{bmatrix}{\beta}_1\\ ... \\ {\beta}_p \\ \end{bmatrix}" /><br>
 
-Where,
+For SVM, the upper and lower bounds of the hyperplane are the decision boundaries, where they are margins that serve as a separation for classification. The wider the margin, the lower the [generalization error](https://en.wikipedia.org/wiki/Generalization_error) for classification.
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{w}_i = \begin{bmatrix}{\beta}_1\\ ... \\ {\beta}_p \\ \end{bmatrix}" /><br>
+The decision boundaries could be configured as such where it is a set of data points that satisfies the plane equation such that,
 
-Note that flipping the sign on <img src="https://latex.codecogs.com/svg.latex?\large\color{White}b" /> results in a top-left to bottom-right slope (instead of bottom-left to top-right slope).
+- **Upper boundary (`+1`)**: <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\{\left \langle \mathbf{x}_i, y_i \right \rangle\ |\ \mathbf{w}^T \cdot \mathbf{x}_i - b =1 \}" />
+- **Lower boundary (`-1`)**: <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\{\left \langle \mathbf{x}_i, y_i \right \rangle\ |\ \mathbf{w}^T \cdot \mathbf{x}_i - b = -1 \}" />
 
-For SVM, there are the upper and lower bounds (known as the decision boundaries) surrounding the hyperplane. These margins in-between these bounds serve as a separation for classification, and the wider the margin, the lower the [generalization error](https://en.wikipedia.org/wiki/Generalization_error) for classification. The margin depends on the following boundary constraint (where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}y_i = \pm 1" />).
 
-The classification works like this,
+Now we would need to classify groups into the relevant boundaries since from the hyperplane equation, we can start to sort the groups into the relevant sections such that,
 
-1. For data points that satisfies <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{w} \cdot \mathbf{x} - b \geq \ 1" />, this data point would be classified under the <img src="https://latex.codecogs.com/svg.latex?\large\color{White}H_0" /> group (above upper bound).
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}H(x_i) = \begin{cases}+1 & \mathbf{w} \cdot \mathbf{x}_i - b \geq \ 0 \\-1 & \mathbf{w} \cdot \mathbf{x}_i - b < \ 0 \end{cases}" /><br>
 
-2. For data points that satisfies <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{w} \cdot \mathbf{x} - b \leq \ -1" />, this data point would be classified under the <img src="https://latex.codecogs.com/svg.latex?\large\color{White}H_1" /> group (below lower bound).
+With that, we would need to optimize the margins that allow us to start configuring the classification of the groups relevantly.
 
-3. For data points within the margin, these data points are considered negligible (or ignored), and can't be properly determined. Depending on the type of margin set, the algorithm assumes no errors or allows some errors.
 
-<img src="https://i.stack.imgur.com/oDLS5.png" width="300" height="auto" />
-
-(Source: [Octoplus, 2015](https://math.stackexchange.com/questions/1305925/why-is-the-svm-margin-equal-to-frac2-mathbfw))
+#### Hard-Margin
 
 <img src="https://miro.medium.com/max/552/1*CD08yESKvYgyM7pJhCnQeQ.png" width="500" height="auto" />
 
 (Source: [MLMath.io, 2019](https://medium.com/@ankitnitjsr13/math-behind-svm-support-vector-machine-864e58977fdb))
 
+The approach of hard-margin is to assume no errors within the margins, meaning that has to be a perfect fitting, but could result in overfitting.
+
+So to prevent the data points from falling into the margin, it tries to optimize the following by making,
+
+- For data points in `+1` group, make <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{w} \cdot \mathbf{x}_i - b \geq 1" />.
+- For data points in `-1` group, make <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{w} \cdot \mathbf{x}_i - b \leq -1" />.
+
+Which summaries into this optimization statement,
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}min\{ \left \| \mathbf{w} \right \| \ |\ y_i(\mathbf{w} \cdot \mathbf{x}_i - b) \geq 1, \forall\ i \in [1, n]\}" /><br>
+
+Where finding for the <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{w}" /> and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}b" /> values solves the statement above. This can be solved using [Lagrange multipliers](http://www-math.mit.edu/~edelman/publications/support_vector.pdf).
+
+#### Soft-Margin
+
 <img src="https://qph.fs.quoracdn.net/main-qimg-0a3e8d1f008e7e86c10efe9936ead943.webp" width="500" height="auto" />
 
 (Source: [Nishant Nikhil, 2016](https://www.quora.com/What-are-the-objective-functions-of-hard-margin-and-soft-margin-SVM))
 
-The width of the margin depends on the type of margin optimized. There are 2 kinds of margins,
+Unlike the hard margin, it modifies the former by extending the margin to prevent overfitting, but this process may result in underfitting. It utilises the by applying the [hinge loss function](https://en.wikipedia.org/wiki/Hinge_loss) where,
 
-1. **Hard-margin**: This assumes no errors, hence leaving a tight margin, which can bring overfitting problems. The general end-goal is to optimize (by minimizing) the following,<br><br><img src="https://latex.codecogs.com/svg.latex?\large\color{White}min\{ \left\|\mathbf{W}\right\|^2 \ |\ \ \color{Orange} y_i(\mathbf{W}^{T} \cdot \mathbf{X}_i - b) \color{White} \geq 1 \}\ \ i=1, 2, ..., n" />
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}max(0, 1 - y_i(\mathbf{w}^{T} \cdot \mathbf{x}_i - b)" />
 
-2. **Soft-margin**: Unlike the hard margin, it allows some room for error data points by extending the margin, but it may bring underfitting problems. The general end-goal is to optimize (by minimizing) the following (by applying the [hinge loss function](https://en.wikipedia.org/wiki/Hinge_loss)),<br><br><img src="https://latex.codecogs.com/svg.latex?\large\color{White}\frac{1}{n} \sum_{i=1}^{n} max(0, 1 - \color{Orange}y_i(\mathbf{W}^{T} \cdot \mathbf{X}_i - b)\color{White}) + \lambda\left \|\mathbf{W} \right \|^2" /><br><br>Where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\lambda" /> is the configured trade-off in increasing the margin-size to ensure <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{X}_i" /> lies on the correct side of the margin.
+If the data point lies on the correct side of the margin, the maximum should result in a `0`. However, if it doesn't, the maximum would be `> 0`. This can be summarised into this optimization statement,
 
-To understand this <img src="https://latex.codecogs.com/svg.latex?\large\color{Orange} y_i(\mathbf{W}^{T} \cdot \mathbf{X}_i - b)" />, 
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\[\frac{1}{n} \sum_{i=1}^{n} max(0, 1 - y_i(\mathbf{w}^{T} \cdot \mathbf{x}_i - b))\] + \lambda\left \|\mathbf{w} \right \|^2" />
 
-- If both <img src="https://latex.codecogs.com/svg.latex?\large\color{White}y_i" /> and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{W}^{T} \cdot \mathbf{X}_i - b" /> are `1 <=` (means data point above upper-bound) or `>= -1` (means data point below lower-bound), the multiplication would produce a value of `>= 1`. 
 
-     - In the hard-margin adjustment, this would ensure all data points are covered since it aims to optimize the minimum which means adjusting the <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{w}" /> value (the smaller the more minimums you can find with the narrowest gap for <img src="https://latex.codecogs.com/svg.latex?\large\color{White}y_i" />s).
-
-     - In the soft-margin adjustment, this would result in `max(0, <=0)` and would get ignored.
-
-- If <img src="https://latex.codecogs.com/svg.latex?\large\color{White} y_i(\mathbf{W}^{T} \cdot \mathbf{X}_i - b)" /> is `< 1`. This would mean a data point that cannot be classified. Hence, in the soft-margin adjustment, it ought to be factored in. The smaller the <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{w}" />, the greater the `max(0, >= 0)` value would be.
-
-To solve these optimization problems (for both hard and soft margins), one example is doing optimizations using the [Lagrange multipliers](http://www-math.mit.edu/~edelman/publications/support_vector.pdf) can be done.
+Where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\lambda" /> is the configured trade-off in increasing the margin-size to ensure <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{x}_i" /> lies on the correct side of the margin.
 
 #### Non-Linear scenarios
 
@@ -322,9 +328,9 @@ To solve these optimization problems (for both hard and soft margins), one examp
 
 (Source: [SHIVAM5152, 2021](https://www.analyticsvidhya.com/blog/2021/05/support-vector-machines/))
 
-For non-linear scenarios (or even higher-dimensions), the solution is by applying the [kernel trick](https://en.wikipedia.org/wiki/Kernel_trick). Though the resulting algorithm is formally similar, it differs as every dot product is replaced by a non-linear kernel function. 
+For non-linear scenarios (or even higher-dimensions), the solution is by applying the [kernel trick](https://en.wikipedia.org/wiki/Kernel_trick) (but this differs as every dot product is replaced by a non-linear kernel function). 
 
-For any <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{x}_i, \mathbf{x}_j" /> for <img src="https://latex.codecogs.com/svg.latex?\large\color{White}i, j = 1, 2, ..., n" /> where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}i \neq j" />. We denote the kernel function as such <img src="https://latex.codecogs.com/svg.latex?\large\color{White}k(\mathbf{x}_i, \mathbf{x}_j)" />, where it acts as a mapping like for examples:
+We denote the kernel function as such <img src="https://latex.codecogs.com/svg.latex?\large\color{White}k(\mathbf{x}_i, \mathbf{x}_j)" />, where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}i, j = 1, 2, ..., n" /> and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}i \neq j" />. Here are some common kernel functions for SVM,
 
 - [**Radial basis function (RBF)**](https://en.wikipedia.org/wiki/Radial_basis_function_kernel): <img src="https://latex.codecogs.com/svg.latex?\large\color{White}k(\mathbf{x}_i, \mathbf{x}_j) = exp(-\gamma \left \| \mathbf{x}_i - \mathbf{x}_j \right \|^2)" /> for <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\gamma > 0" /> (where sometimes it is parameterized as <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\gamma = 1/(2{\sigma}^2)" />)
 
@@ -332,21 +338,21 @@ For any <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathb
 
 - [**Hyperbolic**](https://en.wikipedia.org/wiki/Hyperbolic_function): <img src="https://latex.codecogs.com/svg.latex?\large\color{White}k(\mathbf{x}_i, \mathbf{x}_j) = (\kappa \mathbf{x}_i, \mathbf{x}_j + c)" /> for <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\kappa > 0" /> and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}c < 0" />.
 
-### Regression context
+### [Regression context](https://towardsdatascience.com/an-introduction-to-support-vector-regression-svr-a3ebc1672c2)
 
 <img src="https://miro.medium.com/max/1400/1*BunsGiCZCPAHzp33L2lCBA.png" width="500" height="auto" />
 
 (Source: [Tom Sharp, 2020](https://towardsdatascience.com/an-introduction-to-support-vector-regression-svr-a3ebc1672c2))
 
-Unlike its classification counterpart, the ideal end-goal is to optimize the margins (like hard-margin) to be small as possible so that predicted data points that fall within the margin (called the <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\epsilon" /> insensitive tube) errors are negligible.
+Unlike its classification counterpart, its ideal end-goal is to optimize the margins to be small as possible, and predicted data points that fall within the margin (<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\epsilon" /> insensitive tube) are considered as errors that are negligible.
 
 The ideal is to minimize the following,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}min\{\frac{1}{2}\left \| \mathbf{W} \right \|^2 + C\sum_{i=1}^{n} ({\xi}_i + {\xi}_i^{*}) \ \ |\ \ |y_i - w_ix_i| \leq \epsilon + |{\xi}_i |\}" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}min\{\frac{1}{2}\left \| \mathbf{w} \right \|^2 + C\sum_{i=1}^{n} |{\xi}_i| \ \ |\ \ |y_i - \mathbf{w} \cdot \mathbf{x}_i| \leq \epsilon + |{\xi}_i |\}" /><br>
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}{\xi}_i" /> (upper) and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}{\xi}_i^{*}" /> (lower) are the called slack data points as above or below the band. Sometimes the algorithm may not work for all data points, as such we need to account for the possibility of errors larger than <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\epsilon" /> (the margin width) using the slack variables.
+Because the algorithm may not work for all data points, we need to account for the possibility of errors larger than <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\epsilon" /> (the margin width) using the slack variables <img src="https://latex.codecogs.com/svg.latex?\large\color{White}{\xi}_i" /> (value that falls outside of the margin or band).
 
-This introduces another additional hyperparameter <img src="https://latex.codecogs.com/svg.latex?\large\color{White}C" />, and as it increases, the tolerance for points outside <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\epsilon" /> increases. If <img src="https://latex.codecogs.com/svg.latex?\large\color{White}C" />, approaches `0`, the tolerance depletes until it becomes the classic hard-margin boundary (less room for errors).
+The hyperparameter <img src="https://latex.codecogs.com/svg.latex?\large\color{White}C" /> can be configured such that as it increases, the tolerance for points outside <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\epsilon" /> increases. If <img src="https://latex.codecogs.com/svg.latex?\large\color{White}C" />, approaches `0`, the tolerance depletes until it becomes the classic hard-margin boundary (less room for errors).
 
 To know more about choosing the best <img src="https://latex.codecogs.com/svg.latex?\large\color{White}C" /> value, read more [here](https://towardsdatascience.com/an-introduction-to-support-vector-regression-svr-a3ebc1672c2).
 
