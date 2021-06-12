@@ -78,7 +78,6 @@ For binary result (with only 2 outcomes),
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}h_{\beta}(x_i) = \frac{1}{1 + e^{-({\beta}_0 + {\beta}_1 x_i)}}" /><br>
 
-
 For the hypothesis function to classify between the 2 states `0` or `1`, there ought to be a decision boundary of `0.5`, for example (see graph below),
 
 <img src="https://miro.medium.com/max/990/1*2Vsum532aNQX9TgR7_rAzQ.png" width="350" height="auto" />
@@ -103,11 +102,17 @@ In short, we want to find the values of <img src="https://latex.codecogs.com/svg
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\hat{w}} = argmax(\hat{L}(\mathbf{w} | \mathbf{x}; \mathbf{y}))" /><br>
 
-In some cases, we want to [regularize](https://en.wikipedia.org/wiki/Regularization_(mathematics)) the weights to find the optimal weight to prevent overfitting. To do so, we add a [regularization function <img src="https://latex.codecogs.com/svg.latex?\large\color{White}R(\mathbf{w})" /> to penalize large weights](https://web.stanford.edu/~jurafsky/slp3/5.pdf),
+In some cases, we want to [regularize](https://en.wikipedia.org/wiki/Regularization_(mathematics)) the weights to find the optimal weight to prevent overfitting. To do so, we add a [regularization function <img src="https://latex.codecogs.com/svg.latex?\large\color{White}R(\mathbf{w})" /> to penalize large weights](https://web.stanford.edu/~jurafsky/slp3/5.pdf) where,
 
-- **[Ridge regression (L2)](https://en.wikipedia.org/wiki/Tikhonov_regularization)**: <br><br><img src="https://latex.codecogs.com/svg.latex?\large\color{White}R(\mathbf{w}) = \lambda \sum_{j=0}^{p} {\beta}_j^2" /><br>For [dual problem](https://www.youtube.com/watch?v=4OifjG2kIJQ), read [here](https://jack.valmadre.net/notes/2014/09/03/ridge-regression-dual/).
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\hat{\mathbf{w}} = argmax(\hat{L}(\mathbf{w} | \mathbf{x}; \mathbf{y})) +  R(\mathbf{w})" /><br>
 
-- **[Manhattan regression (L1)](https://link.springer.com/referenceworkentry/10.1007%2F978-0-387-30164-8_506)**:<br><br><img src="https://latex.codecogs.com/svg.latex?\large\color{White}R(\mathbf{w}) = \lambda \sum_{j=0}^{p} |{\beta}_j|" />
+There is the **[Ridge regression (L2)](https://en.wikipedia.org/wiki/Tikhonov_regularization)** where (for [dual problem](https://www.youtube.com/watch?v=4OifjG2kIJQ), read [here](https://jack.valmadre.net/notes/2014/09/03/ridge-regression-dual/)),
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}R(\mathbf{w}) = \lambda \sum_{j=0}^{p} {\beta}_j^2" /><br>
+
+And the **[Manhattan regression (L1)](https://link.springer.com/referenceworkentry/10.1007%2F978-0-387-30164-8_506)**:
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}R(\mathbf{w}) = \lambda \sum_{j=0}^{p} |{\beta}_j|" /><br>
 
 For finding the optimized <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\lambda" />, read [here](https://developers.google.com/machine-learning/crash-course/regularization-for-simplicity/lambda).
 
