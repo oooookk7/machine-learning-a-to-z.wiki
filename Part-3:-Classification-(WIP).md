@@ -74,6 +74,10 @@ Becomes the hypothesis function,
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}h_{\beta}(x_i) = \frac{1}{1 + e^{-(\mathbf{w}^T \cdot \mathbf{x}_i)}}" /><br>
 
+- Classification (One-for-all - multi. For 2 states is `0.5` boundary).
+
+- Maximum likelihood estimate for finding the weights.
+
 For the hypothesis function to classify between the 2 states `0` or `1`, there ought to be a decision boundary of `0.5`, for example (see graph below),
 
 <img src="https://miro.medium.com/max/990/1*2Vsum532aNQX9TgR7_rAzQ.png" width="350" height="auto" />
