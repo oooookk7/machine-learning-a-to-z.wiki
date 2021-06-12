@@ -38,9 +38,9 @@ Classification is the process of categorizing a given set of data into classes (
 
 ## [Logistic Regression](https://en.wikipedia.org/wiki/Logistic_regression)
 
-<img src="https://miro.medium.com/max/499/0*ENkZ5v28CDzuaoYU.png" width="450" height="auto" />
+<img src="https://res.cloudinary.com/dyd911kmh/image/upload/f_auto,q_auto:best/v1534281070/linear_vs_logistic_regression_edxw03.png" width="500" height="auto" />
 
-(Source: [Meet Nandu, 2019](https://blog.goodaudience.com/machine-learning-using-logistic-regression-in-python-with-code-ab3c7f5f3bed))
+(Source: [Avinash Navlani, 2019](https://www.datacamp.com/community/tutorials/understanding-logistic-regression-python))
 
 It is used to predict the probability of a dependent variable which is dichotomous (a success or failure state). 
 
@@ -53,6 +53,10 @@ These are the types of logistic regression classifications,
 - **Ordinal**: Dependent variable can have 3 or more possible ordered types having a quantitative significance (e.g. "XS" < "S" < "M" < "L").
 
 ### Mathematic description
+
+<img src="https://miro.medium.com/max/499/0*ENkZ5v28CDzuaoYU.png" width="450" height="auto" />
+
+(Source: [Meet Nandu, 2019](https://blog.goodaudience.com/machine-learning-using-logistic-regression-in-python-with-code-ab3c7f5f3bed))
 
 Logistic regression is essentially a modified version of linear regression. 
 
@@ -70,6 +74,20 @@ Becomes the hypothesis function,
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}H_{\theta}(x_i) = \frac{1}{1 + e^{-({\beta}_0 + {\beta}_1x_i)}}" /><br>
 
+For the hypothesis function to classify between the 2 states `0` or `1`, there ought to be a decision boundary of `0.5`, for example (see graph below),
+
+<img src="https://miro.medium.com/max/990/1*2Vsum532aNQX9TgR7_rAzQ.png" width="350" height="auto" />
+
+(Source: [Ayush Pant, 2019](https://towardsdatascience.com/introduction-to-logistic-regression-66248243c148) - _Decision boundary at `0.5`_)
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Binomial_distribution_cdf.svg/1920px-Binomial_distribution_cdf.svg.png" width="350" height="auto" />
+
+(Source: [Tayste, 2008](https://en.wikipedia.org/wiki/Binomial_distribution) - _Binomial CDF distribution_)
+
+Notice how its distribution closely relates to a [Binomial CDF](https://en.wikipedia.org/wiki/Binomial_distribution), hence the .
+
+#### Cost function
+
 And because it is a regression model, we require to optimize the values accordingly to its cost function, where the cost function for the linear regression is,
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}J({\beta}_0 , {\beta}_1 ) = \frac{1}{2m} \sum_{i=1}^{m} (H_\theta (x^i)-y^i)^2" /><br>
@@ -78,15 +96,9 @@ Which in the logistic regression, when being worked out it becomes,
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}Cost(H_{\theta}(x_i), y_i) = \begin{cases}-log(H_{\theta}(x_i)), &y_i = 1 \\-log(1 - H_{\theta}(x_i)), &y_i = 0 \end{cases}" /><br>
 
-For the hypothesis function to classify between the 2 states `0` or `1`, there ought to be a decision boundary of `0.5`, for example (see graph below),
 
-<img src="https://miro.medium.com/max/990/1*2Vsum532aNQX9TgR7_rAzQ.png" width="350" height="auto" />
 
-(Source: [Ayush Pant, 2019](https://towardsdatascience.com/introduction-to-logistic-regression-66248243c148))
 
-<img src="https://res.cloudinary.com/dyd911kmh/image/upload/f_auto,q_auto:best/v1534281070/linear_vs_logistic_regression_edxw03.png" width="500" height="auto" />
-
-(Source: [Avinash Navlani, 2019](https://www.datacamp.com/community/tutorials/understanding-logistic-regression-python))
 
 
 
