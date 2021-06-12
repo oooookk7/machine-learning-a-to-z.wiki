@@ -64,7 +64,7 @@ We require the hypothesis function to be in this range <img src="https://latex.c
 
 Therefore to achieve that, we use the [Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) where it is,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}f(a) = \frac{1}{1 + e^{-a}}" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}g(a) = \frac{1}{1 + e^{-a}}" /><br>
 
 Plugging it into the linear regression equation where,
 
