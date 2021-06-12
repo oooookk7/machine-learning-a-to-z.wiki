@@ -72,11 +72,12 @@ Plugging it into the linear regression equation where,
 
 Becomes the hypothesis function,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}h_{\beta}(x_i) = \frac{1}{1 + e^{-(\mathbf{w}^T \cdot \mathbf{x}_i)}}" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}h_{\beta}(\mathbf{x}_i, p) = \frac{1}{1 + e^{-(\mathbf{w}^T \cdot \mathbf{x}_i)}}" /><br>
 
-- Classification (One-for-all - multi. For 2 states is `0.5` boundary).
+For binary result (with only 2 outcomes),
 
-- Maximum likelihood estimate for finding the weights.
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}h_{\beta}(x_i) = \frac{1}{1 + e^{-({\beta}_0 + {\beta}_1 x_i)}}" /><br>
+
 
 For the hypothesis function to classify between the 2 states `0` or `1`, there ought to be a decision boundary of `0.5`, for example (see graph below),
 
@@ -84,11 +85,33 @@ For the hypothesis function to classify between the 2 states `0` or `1`, there o
 
 (Source: [Ayush Pant, 2019](https://towardsdatascience.com/introduction-to-logistic-regression-66248243c148) - _Decision boundary at `0.5`_)
 
-<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Binomial_distribution_cdf.svg/1920px-Binomial_distribution_cdf.svg.png" width="350" height="auto" />
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}y_i =\begin{cases}1 & h_{\beta}(x_i) \geq 0.5 \\0 & h_{\beta}(x_i) < 0.5 \end{cases}" />
 
-(Source: [Tayste, 2008](https://en.wikipedia.org/wiki/Binomial_distribution) - _Binomial CDF distribution_)
+To find the value of <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{w}" />, we would utiltise the [Maximum likelihood function](https://en.wikipedia.org/wiki/Maximum_likelihood_estimation). In this example, we would use the binary result. Since the probabilities are,
 
-Notice how its distribution closely relates to a [Binomial CDF](https://en.wikipedia.org/wiki/Binomial_distribution), hence the .
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}P[Y = 1 | \mathbf{x}; \mathbf{w}] = h_{\beta}(x_i)" /><br>
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}P[Y = 0 | \mathbf{x}; \mathbf{w}] = 1 - h_{\beta}(x_i)" /><br>
+
+The likelihood function could be represented as a [Bernoulli distribution](https://en.wikipedia.org/wiki/Bernoulli_distribution) (is a [Binomial distribution](https://en.wikipedia.org/wiki/Binomial_distribution) with a special case where `n=1`) as such with parameters (in this case <img src="https://latex.codecogs.com/svg.latex?\large\color{White}n" /> represents the number of data points),
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}L(\mathbf{w} | \mathbf{x}; \mathbf{y}) = P[Y | \mathbf{x}; \mathbf{w}]" /><br>
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}= \prod_{i=1}^{n} P[y_i | \mathbf{x}; \mathbf{w}] = \prod_{i=1}^{n}(h_{\beta}(x_i))^{y_i}(1 - h_{\beta}(x_i))^{(1-y_i)}" /><br>
+
+In short, we want to find the values of <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{w}" /> that results in the maximum value of the likelihood function. This should result in finding an estimated <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\hat{w}}" /> and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\hat{L}" />,
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\hat{w}} = argmax(\hat{L}(\mathbf{w} | \mathbf{x}; \mathbf{y}))" /><br>
+
+In some cases, we want to [regularize](https://en.wikipedia.org/wiki/Regularization_(mathematics)) the weights to find the optimal weight to prevent overfitting. To do so, we add a [regularization function <img src="https://latex.codecogs.com/svg.latex?\large\color{White}R(\mathbf{w})" /> to penalize large weights](https://web.stanford.edu/~jurafsky/slp3/5.pdf),
+
+- **[Ridge regression (L2)](https://en.wikipedia.org/wiki/Tikhonov_regularization)**: <br><br><img src="https://latex.codecogs.com/svg.latex?\large\color{White}R(\mathbf{w}) = \lambda \sum_{j=0}^{p} {\beta}_j^2" /><br>For [dual problem](https://www.youtube.com/watch?v=4OifjG2kIJQ), read [here](https://jack.valmadre.net/notes/2014/09/03/ridge-regression-dual/).
+
+- **[Manhattan regression (L1)](https://link.springer.com/referenceworkentry/10.1007%2F978-0-387-30164-8_506)**:<br><br><img src="https://latex.codecogs.com/svg.latex?\large\color{White}R(\mathbf{w}) = \lambda \sum_{j=0}^{p} |{\beta}_j|" />
+
+For finding the optimized <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\lambda" />, read [here](https://developers.google.com/machine-learning/crash-course/regularization-for-simplicity/lambda).
+
+By default, logistic regressions only have 2 outcomes, and various techniques such as "One-vs-Rest" (OVR) are used. Read [here](https://towardsdatascience.com/multi-class-classification-one-vs-all-one-vs-one-94daed32a87b?gi=2bc7e544a1eb) for more information.
 
 #### Cost function
 
@@ -100,13 +123,7 @@ Which in the logistic regression, when being worked out it becomes,
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}Cost(h_{\beta}(x_i), y_i) = \begin{cases}-log(h_{\beta}(x_i)), &y_i = 1 \\-log(1 - h_{\beta}(x_i)), &y_i = 0 \end{cases}" /><br>
 
-
-
-
-
-
-
-
+Implementations can be done using [Gradient descent algorithm](https://en.wikipedia.org/wiki/Gradient_descent) or [Newton-CG algorithm](https://link.springer.com/article/10.1007/s10107-019-01362-7) or more.
 
 ## K-Nearest Neighbours (KNN)
 
