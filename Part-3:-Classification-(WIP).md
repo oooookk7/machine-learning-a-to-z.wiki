@@ -68,7 +68,7 @@ Therefore to achieve that, we use the [Sigmoid function](https://en.wikipedia.or
 
 Plugging it into the linear regression equation where,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}y_i = {\beta}_0 + {\beta}_1 x_{(i,1)} + ... + {\beta}_p x_{(i,p)} = \mathbf{w}^T \cdot \mathbf{x}_i" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}f(\mathbf{x}_i) = {\beta}_0 + {\beta}_1 x_{(i,1)} + ... + {\beta}_p x_{(i,p)} = \mathbf{w}^T \cdot \mathbf{x}_i" /><br>
 
 Becomes the hypothesis function,
 
