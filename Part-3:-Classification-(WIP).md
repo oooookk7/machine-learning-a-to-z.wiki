@@ -120,11 +120,16 @@ And because it is a regression model, we need to optimize the values accordingly
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}J(\mathbf{w}) = \frac{1}{2m} \sum_{i=1}^{m} (h_\beta(\mathbf{x}_i)-y_i)^2" /><br>
 
+<img src="https://miro.medium.com/max/1134/1*gAsyT-YdsQZUMF81NTZQdQ.png" width="400" height="auto" /> 
+<img src="https://miro.medium.com/max/1112/1*2QLAi8r4BWFZ4AC6aQLzbA.png" width="400" height="auto" /> 
+
+(Source: [Ayush Pant, 2019](https://towardsdatascience.com/introduction-to-logistic-regression-66248243c148))
+
 Which in the logistic regression, when being worked out it becomes,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}Cost(h_{\beta}(\mathbf{x}_i), y_i) = \begin{cases}-log(h_{\beta}(\mathbf{x}_i)), &y_i = 1 \\-log(1 - h_{\beta}(\mathbf{x}_i)), &y_i = 0 \end{cases}" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}J(h_{\beta}(\mathbf{x}_i), y_i) = \begin{cases}-log(h_{\beta}(\mathbf{x}_i)), &y_i = 1 \\-log(1 - h_{\beta}(\mathbf{x}_i)), &y_i = 0 \end{cases}" /><br>
 
-Implementations can be done using [Gradient descent algorithm](https://en.wikipedia.org/wiki/Gradient_descent) or [Newton-CG algorithm](https://link.springer.com/article/10.1007/s10107-019-01362-7) or more.
+Example algorithms that implements such are [Gradient descent algorithm](https://en.wikipedia.org/wiki/Gradient_descent) or [Newton-CG algorithm](https://link.springer.com/article/10.1007/s10107-019-01362-7).
 
 ## K-Nearest Neighbours (KNN)
 
