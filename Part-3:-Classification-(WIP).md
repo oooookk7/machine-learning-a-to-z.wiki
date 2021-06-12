@@ -68,11 +68,11 @@ Therefore to achieve that, we use the [Sigmoid function](https://en.wikipedia.or
 
 Plugging it into the linear regression equation where,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}y_i = {\beta}_0 + {\beta}_1x_i" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}y_i = {\beta}_0 + {\beta}_1 x_{(i,1)} + ... + {\beta}_p x_{(i,p)} = \mathbf{w}^T \cdot \mathbf{x}_i" /><br>
 
 Becomes the hypothesis function,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}H_{\theta}(x_i) = \frac{1}{1 + e^{-({\beta}_0 + {\beta}_1x_i)}}" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}h_{\beta}(x_i) = \frac{1}{1 + e^{-(\mathbf{w}^T \cdot \mathbf{x}_i)}}" /><br>
 
 For the hypothesis function to classify between the 2 states `0` or `1`, there ought to be a decision boundary of `0.5`, for example (see graph below),
 
@@ -90,11 +90,11 @@ Notice how its distribution closely relates to a [Binomial CDF](https://en.wikip
 
 And because it is a regression model, we require to optimize the values accordingly to its cost function, where the cost function for the linear regression is,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}J({\beta}_0 , {\beta}_1 ) = \frac{1}{2m} \sum_{i=1}^{m} (H_\theta (x^i)-y^i)^2" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}J({\beta}_0 , {\beta}_1 ) = \frac{1}{2m} \sum_{i=1}^{m} (h_\beta (x^i)-y^i)^2" /><br>
 
 Which in the logistic regression, when being worked out it becomes,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}Cost(H_{\theta}(x_i), y_i) = \begin{cases}-log(H_{\theta}(x_i)), &y_i = 1 \\-log(1 - H_{\theta}(x_i)), &y_i = 0 \end{cases}" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}Cost(h_{\beta}(x_i), y_i) = \begin{cases}-log(h_{\beta}(x_i)), &y_i = 1 \\-log(1 - h_{\beta}(x_i)), &y_i = 0 \end{cases}" /><br>
 
 
 
