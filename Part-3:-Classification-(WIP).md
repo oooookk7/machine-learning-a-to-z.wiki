@@ -120,8 +120,8 @@ And because it is a regression model, we need to optimize the values accordingly
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}J(\mathbf{w}) = \frac{1}{2m} \sum_{i=1}^{m} (h_\beta(\mathbf{x}_i)-y_i)^2" /><br>
 
-<img src="https://miro.medium.com/max/1134/1*gAsyT-YdsQZUMF81NTZQdQ.png" width="400" height="auto" /> 
-<img src="https://miro.medium.com/max/1112/1*2QLAi8r4BWFZ4AC6aQLzbA.png" width="400" height="auto" /> 
+<img src="https://miro.medium.com/max/1134/1*gAsyT-YdsQZUMF81NTZQdQ.png" width="300" height="auto" /> 
+<img src="https://miro.medium.com/max/1112/1*2QLAi8r4BWFZ4AC6aQLzbA.png" width="300" height="auto" /> 
 
 (Source: [Ayush Pant, 2019](https://towardsdatascience.com/introduction-to-logistic-regression-66248243c148))
 
@@ -129,11 +129,55 @@ Which in the logistic regression, when being worked out it becomes,
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}J(h_{\beta}(\mathbf{x}_i), y_i) = \begin{cases}-log(h_{\beta}(\mathbf{x}_i)), &y_i = 1 \\-log(1 - h_{\beta}(\mathbf{x}_i)), &y_i = 0 \end{cases}" /><br>
 
-Example algorithms that implements such are [Gradient descent algorithm](https://en.wikipedia.org/wiki/Gradient_descent) or [Newton-CG algorithm](https://link.springer.com/article/10.1007/s10107-019-01362-7).
+Example algorithms that implement such are [Gradient descent algorithm](https://en.wikipedia.org/wiki/Gradient_descent) or [Newton-CG algorithm](https://link.springer.com/article/10.1007/s10107-019-01362-7).
 
-## K-Nearest Neighbours (KNN)
+## [K-Nearest Neighbours (KNN)](https://en.wikipedia.org/wiki/K-nearest_neighbors_algorithm)
 
-...
+<img src="https://www.fromthegenesis.com/wp-content/uploads/2018/09/K_NN_Ad.jpg" width="300" height="auto" />
+
+(Source: [fromthegenesis.com, 2018](https://www.fromthegenesis.com/pros-and-cons-of-k-nearest-neighbors/))
+
+K-Nearest Neighbour (KNN) is one of the simplest ML algorithms which assumes the similarity between new data points with the most similar available categories nearest to it. It's a [non-parametric algorithm](https://machinelearningmastery.com/parametric-and-nonparametric-machine-learning-algorithms), which means it does not make any assumption on the underlying data and is a [lazy learner algorithm](https://en.wikipedia.org/wiki/Lazy_learning) since it only starts learning from the training set once a new data point is received.
+
+The drawback of using this algorithm is due to its computation time taken to classify new data points.
+
+### Algorithmic description
+
+<img src="http://res.cloudinary.com/dyd911kmh/image/upload/f_auto,q_auto:best/v1531424125/KNN_final1_ibdm8a.png" width="400" height="auto" />
+
+(Source: [Avinash Navlani, 2018](https://www.datacamp.com/community/tutorials/k-nearest-neighbor-classification-scikit-learn))
+
+In summary, the algorithm works like this,
+
+1. Using a distance algorithm, calculate all the distances between the new point to the other points.
+2. Re-order all the data points and their distance starting from the smallest to the largest distance.
+3. Depending on the algorithm used,
+    - For **1-nearest neighbor** classifier, select the first data point from order.
+         - Sort the new data point's class from the first data point's class.
+    - For **weighted nearest neighbour** classifier, select first <img src="https://latex.codecogs.com/svg.latex?\large\color{White}k" /> data points.
+         - Sort the new data point's class based on the majority voted class <img src="https://latex.codecogs.com/svg.latex?\large\color{White}m" />.
+
+For the weighted algorithm for determining the percentage of votes for each class <img src="https://latex.codecogs.com/svg.latex?\large\color{White}m" />, 
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}c(m) = \sum_{i=1}^{k} w_j(\mathbf{x}_i)\ I(\mathbf{x}_i, m)" />
+
+- The weight algorithm <img src="https://latex.codecogs.com/svg.latex?\large\color{White}w_j(\mathbf{x}_i)" />, depending on the type of mechanism, can be uniform where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\frac{1}{k}" /> or a result based on the distance from the data point to the new data point.
+- The <img src="https://latex.codecogs.com/svg.latex?\large\color{White}I(\mathbf{x}_i, m)" /> determines if the data point belongs to class <img src="https://latex.codecogs.com/svg.latex?\large\color{White}m" /> which returns `0` or `1`.
+
+For the distance algorithm, the [Euclidean distance](https://en.wikipedia.org/wiki/Euclidean_distance) is commonly used (for <img src="https://latex.codecogs.com/svg.latex?\large\color{White}p" /> dimensions and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}i \neq j" />) where,
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}d(\mathbf{x}_i, \mathbf{x}_j) = \sqrt[2]{(x_{(i,1)} - x_{j(j,1)})^2 + ... + (x_{(i,p)} - x_{(j,p)})^2}" />
+
+Another algorithm is [Minkowski distance](https://en.wikipedia.org/wiki/Minkowski_distance), which is a generalised format of the Euclidean distance and the [Manhattan distance](https://link.springer.com/referenceworkentry/10.1007%2F978-0-387-30164-8_506)
+
+Where the Manhattan distance is,
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}d(\mathbf{x}_i, \mathbf{x}_j) = \sum_{k=1}^{p} |x_{(i,k)} - x_{j(i,k)}|" />
+
+And the Minkowski distance is basically (where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}r" /> is `1` or `2` generally),
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}d(\mathbf{x}_i, \mathbf{x}_j) = (\sum_{k=1}^{p} |x_{(i,k)} - x_{j(i,k)}|^r)^{\frac{1}{r}}" />
+
 
 ## Support Vector Machine (SVM)
 
