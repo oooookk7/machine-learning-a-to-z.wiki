@@ -247,7 +247,7 @@ Finding the polynomial <img src="https://latex.codecogs.com/svg.latex?\large\col
 
 (Source: [Octoplus, 2015](https://math.stackexchange.com/questions/1305925/why-is-the-svm-margin-equal-to-frac2-mathbfw))
 
-The [Support Vector Machine (SVM)](https://en.wikipedia.org/wiki/Support-vector_machine) is a classification algorithm, but in this section, we are only going to briefly describe the mechanism behind the SVM and describe how it aids in SVR as it is an extension from SVM.
+The [Support Vector Machine (SVM)](https://en.wikipedia.org/wiki/Support-vector_machine) is a classification algorithm, hence we are going to describe the mechanism behind the SVM and then use its intuition to describe how it aids in SVR as it is an extension from SVM.
 
 Before we continue, these are some terms to be aware of,
 
