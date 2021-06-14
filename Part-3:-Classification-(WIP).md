@@ -74,14 +74,6 @@ Becomes the hypothesis function,
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}h_{\beta}(\mathbf{x}_i) = \frac{1}{1 + e^{-(\mathbf{w}^T \cdot \mathbf{x}_i)}}" /><br>
 
-<img src="https://miro.medium.com/max/990/1*2Vsum532aNQX9TgR7_rAzQ.png" width="350" height="auto" />
-
-(Source: [Ayush Pant, 2019](https://towardsdatascience.com/introduction-to-logistic-regression-66248243c148) - _Decision boundary at `0.5`_)
-
-For the hypothesis function to classify between the 2 states `0` or `1`, there ought to be a decision boundary of `0.5`.
-
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}y_i =\begin{cases}1 & h_{\beta}(\mathbf{x}_i) \geq 0.5 \\0 & h_{\beta}(\mathbf{x}_i) < 0.5 \end{cases}" />
-
 To find the value of <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{w}" />, we would utiltise the [Maximum likelihood function](https://en.wikipedia.org/wiki/Maximum_likelihood_estimation). The likelihood function could be represented as a [Bernoulli distribution](https://en.wikipedia.org/wiki/Bernoulli_distribution) (is a [Binomial distribution](https://en.wikipedia.org/wiki/Binomial_distribution) with a special case where `n=1`) as such with parameters (in this case <img src="https://latex.codecogs.com/svg.latex?\large\color{White}n" /> represents the number of data points).
 
 Given that,
@@ -112,7 +104,64 @@ For L1 type, there is the **[Lasso regression (L1)](https://en.wikipedia.org/wik
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}r(\mathbf{w}) = \lambda \sum_{j=0}^{p} |{\beta}_j|" /><br>
 
-For finding the optimized <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\lambda" />, read [here](https://developers.google.com/machine-learning/crash-course/regularization-for-simplicity/lambda). For multinomial scenarios (classification of more than 1 class), various techniques such as ["One-vs-Rest" (OVR)](https://towardsdatascience.com/multi-class-classification-one-vs-all-one-vs-one-94daed32a87b?gi=2bc7e544a1eb) for more information) is used.
+For finding the optimized <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\lambda" />, read [here](https://developers.google.com/machine-learning/crash-course/regularization-for-simplicity/lambda).
+
+#### Decision boundary
+
+<img src="https://miro.medium.com/max/990/1*2Vsum532aNQX9TgR7_rAzQ.png" width="350" height="auto" />
+
+(Source: [Ayush Pant, 2019](https://towardsdatascience.com/introduction-to-logistic-regression-66248243c148) - _Decision boundary at `0.5`_)
+
+For the hypothesis function to classify between the 2 states `0` or `1`, there ought to be a decision boundary of `0.5`.
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}y_i =\begin{cases}1 & h_{\beta}(\mathbf{x}_i) \geq 0.5 \\0 & h_{\beta}(\mathbf{x}_i) < 0.5 \end{cases}" /><br>
+
+<img src="https://s3-us-west-2.amazonaws.com/courses-images/wp-content/uploads/sites/132/2016/04/21214509/Screen-Shot-2015-06-15-at-2.58.18-PM.png" width="300" height="auto" />
+
+(Source: [lumenlearning.com, n.d.](https://courses.lumenlearning.com/introstats1/chapter/the-exponential-distribution/) - _Example of PDF from origin to determine probability_)
+
+Given that it is a continuous variable, starting from the origin, the calculation of the probability works like that for the binary classifier,
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}P[Y_i = 0] = \frac{e^{-(\mathbf{w}^T \cdot \mathbf{x}_i)}}{1 + e^{-(\mathbf{w}^T \cdot \mathbf{x}_i)}}" /><br>
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}P[Y_i = 1] = 1 - \frac{e^{-(\mathbf{w}^T \cdot \mathbf{x}_i)}}{1 + e^{-(\mathbf{w}^T \cdot \mathbf{x}_i)}} = \frac{1}{1 + e^{-(\mathbf{w}^T \cdot \mathbf{x}_i)}}" /><br>
+
+See how <img src="https://latex.codecogs.com/svg.latex?\large\color{White}P[Y_i = 1]" /> results in the hypothesis function, which is used to determine if the outcome is class `1` (and not means class `0`).
+
+#### [Multinomial classification](https://en.wikipedia.org/wiki/Multiclass_classification)
+
+As logistic regression at its core is a binary classifier, variants are required to classify multiple classes.
+
+For example, one of them is the **One-vs-Rest (OVR) method**, and instead of using the sigmoid function, the [softmax function](https://en.wikipedia.org/wiki/Softmax_function) is used. Softmax unlike sigmoid ensures that the sum of outputs are as per specified dimensions sums up to `1` (which is not guaranteed in sigmoid).
+
+To give a better idea, here is the softmax function for <img src="https://latex.codecogs.com/svg.latex?\large\color{White}K" /> classes,
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}g(a) = \frac{e^{-z(a)}}{\sum_{k=1}^{K} e^{-z(k)}" /><br>
+
+Given that,
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}P[Y_i = A\ |\ A, B, C] = \frac{P[A]}{P[A] \times P[B] \times P[C]}" /> 
+
+
+g(a) = \frac{e^{}}{\sum_{k=1}^{K} e^{-z(k)}" /><br>
+
+hypothesis function for OVR
+
+
+
+Getting to the point, the basic practical difference between Sigmoid and Softmax is that while both give output in [0,1] range, softmax ensures that the sum of outputs along channels (as per specified dimension) is 1 i.e., they are probabilities. Sigmoid just makes output between 0 to 1.
+
+
+
+For multinomial classification,
+
+ there is the 
+
+
+For multinomial scenarios (classification of more than 1 class), various techniques such as ["One-vs-Rest" (OVR)](https://towardsdatascience.com/multi-class-classification-one-vs-all-one-vs-one-94daed32a87b?gi=2bc7e544a1eb) for more information) is used.
+
+
+
 
 #### Cost function
 
