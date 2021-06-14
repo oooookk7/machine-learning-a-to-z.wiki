@@ -104,11 +104,11 @@ In some cases, we want to [regularize](https://en.wikipedia.org/wiki/Regularizat
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\hat{\mathbf{w}} = argmax_{\mathbf{w}}(\hat{L}(\mathbf{w}\ |\ \mathbf{x}_i, y_i\ \forall\ i \in [1, n])) + r(\mathbf{w})" /><br>
 
-For R2 type, there is the **[Ridge regression (L2)](https://en.wikipedia.org/wiki/Tikhonov_regularization)** where (for [dual problem](https://www.youtube.com/watch?v=4OifjG2kIJQ), read [here](https://jack.valmadre.net/notes/2014/09/03/ridge-regression-dual/)) where,
+For L2 type, there is the **[Ridge regression (L2)](https://en.wikipedia.org/wiki/Tikhonov_regularization)** where (for [dual problem](https://www.youtube.com/watch?v=4OifjG2kIJQ), read [here](https://jack.valmadre.net/notes/2014/09/03/ridge-regression-dual/)) where,
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}r(\mathbf{w}) = \lambda \sum_{j=0}^{p} {\beta}_j^2" /><br>
 
-For R1 type, there is the **[Lasso regression (L1)](https://en.wikipedia.org/wiki/Lasso_(statistics))** where,
+For L1 type, there is the **[Lasso regression (L1)](https://en.wikipedia.org/wiki/Lasso_(statistics))** where,
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}r(\mathbf{w}) = \lambda \sum_{j=0}^{p} |{\beta}_j|" /><br>
 
