@@ -187,10 +187,6 @@ And the Minkowski distance is basically (where <img src="https://latex.codecogs.
 
 SVM determines the classes if the data point is `>= 1` (upper decision boundary) or (`<= -1`) (lower decision boundary). This has been [covered here](https://github.com/oooookk7/machine-learning-a-to-z/wiki/Part-2:-Regression#support-vector-regression-svr).
 
-## Kernel SVM
-
-...
-
 ## Naive Bayes 
 
 ...
