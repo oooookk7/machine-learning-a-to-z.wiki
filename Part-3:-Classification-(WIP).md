@@ -176,11 +176,11 @@ Another algorithm is [Minkowski distance](https://en.wikipedia.org/wiki/Minkowsk
 
 Where the Manhattan distance is,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}d(\mathbf{x}_i, \mathbf{x}_j) = \sum_{k=1}^{p} |x_{(i,k)} - x_{j(i,k)}|" />
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}d(\mathbf{x}_i, \mathbf{x}_j) = \sum_{k=1}^{p} |x_{(i,k)} - x_{(j,k)}|" />
 
 And the Minkowski distance is basically (where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}r" /> is `1` or `2` generally),
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}d(\mathbf{x}_i, \mathbf{x}_j) = (\sum_{k=1}^{p} |x_{(i,k)} - x_{j(i,k)}|^r)^{\frac{1}{r}}" />
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}d(\mathbf{x}_i, \mathbf{x}_j) = (\sum_{k=1}^{p} |x_{(i,k)} - x_{(j,k)}|^r)^{\frac{1}{r}}" />
 
 
 ## Support Vector Machine (SVM)
