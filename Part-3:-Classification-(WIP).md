@@ -152,9 +152,9 @@ In summary, the algorithm works like this,
 1. Using a distance algorithm, calculate all the distances between the new point to the other points.
 2. Re-order all the data points and their distance starting from the smallest to the largest distance.
 3. Depending on the algorithm used,
-    - For **1-nearest neighbor** classifier, select the first data point from order.
+    - For the **1-nearest neighbor** classifier, select the first data point from order.
          - Sort the new data point's class from the first data point's class.
-    - For **weighted nearest neighbour** classifier, select first <img src="https://latex.codecogs.com/svg.latex?\large\color{White}k" /> data points.
+    - For the **weighted nearest neighbour** classifier, select first <img src="https://latex.codecogs.com/svg.latex?\large\color{White}k" /> data points.
          - Sort the new data point's class based on the majority voted class <img src="https://latex.codecogs.com/svg.latex?\large\color{White}m" />.
 
 For the weighted algorithm for determining the percentage of votes for each class <img src="https://latex.codecogs.com/svg.latex?\large\color{White}m" />, 
@@ -164,11 +164,15 @@ For the weighted algorithm for determining the percentage of votes for each clas
 - The weight algorithm <img src="https://latex.codecogs.com/svg.latex?\large\color{White}w_j(\mathbf{x}_i)" />, depending on the type of mechanism, can be uniform where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\frac{1}{k}" /> or a result based on the distance from the data point to the new data point.
 - The <img src="https://latex.codecogs.com/svg.latex?\large\color{White}I(\mathbf{x}_i, m)" /> determines if the data point belongs to class <img src="https://latex.codecogs.com/svg.latex?\large\color{White}m" /> which returns `0` or `1`.
 
+<img src="https://raw.githubusercontent.com/oooookk7/machine-learning-a-to-z/master/distance-formula.png" width="300" height="auto" />
+
+(Source: [Maarten Grootendorst, 2021](https://towardsdatascience.com/9-distance-measures-in-data-science-918109d069fa))
+
 For the distance algorithm, the [Euclidean distance](https://en.wikipedia.org/wiki/Euclidean_distance) is commonly used (for <img src="https://latex.codecogs.com/svg.latex?\large\color{White}p" /> dimensions and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}i \neq j" />) where,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}d(\mathbf{x}_i, \mathbf{x}_j) = \sqrt[2]{(x_{(i,1)} - x_{j(j,1)})^2 + ... + (x_{(i,p)} - x_{(j,p)})^2}" />
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}d(\mathbf{x}_i, \mathbf{x}_j) = \sqrt[2]{(x_{(i,1)} - x_{j(j,1)})^2 + ... + (x_{(i,p)} - x_{(j,p)})^2}" /><br>
 
-Another algorithm is [Minkowski distance](https://en.wikipedia.org/wiki/Minkowski_distance), which is a generalised format of the Euclidean distance and the [Manhattan distance](https://link.springer.com/referenceworkentry/10.1007%2F978-0-387-30164-8_506)
+Another algorithm is [Minkowski distance](https://en.wikipedia.org/wiki/Minkowski_distance), which is a generalized format of the Euclidean distance and the [Manhattan distance](https://link.springer.com/referenceworkentry/10.1007%2F978-0-387-30164-8_506)
 
 Where the Manhattan distance is,
 
