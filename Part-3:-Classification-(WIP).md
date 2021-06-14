@@ -108,7 +108,7 @@ There is the **[Ridge regression (L2)](https://en.wikipedia.org/wiki/Tikhonov_re
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}r(\mathbf{w}) = \lambda \sum_{j=0}^{p} {\beta}_j^2" /><br>
 
-And the **[Manhattan regression (L1)](https://link.springer.com/referenceworkentry/10.1007%2F978-0-387-30164-8_506)**:
+And the **[Lasso regression (L1)](https://en.wikipedia.org/wiki/Lasso_(statistics))**:
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}r(\mathbf{w}) = \lambda \sum_{j=0}^{p} |{\beta}_j|" /><br>
 
