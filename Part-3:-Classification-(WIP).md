@@ -166,6 +166,8 @@ Hence to find the probabilities,
 - Probability of Blue: Inverse(Red vs Blue) + (Blue vs Green)
 - Probability of Green: Inverse(Red vs Green) + Inverse(Blue vs Green)
 
+To classify the data point to the class, the class with the highest vote (or probability) is chosen.
+
 #### Cost function
 
 And because it is a regression model, we need to optimize the values accordingly to its cost function, where the cost function for the linear regression is,
@@ -238,6 +240,8 @@ And the Minkowski distance is basically (where <img src="https://latex.codecogs.
 ## Support Vector Machine (SVM)
 
 SVM determines the classes if the data point is `>= 1` (upper decision boundary) or (`<= -1`) (lower decision boundary). This has been [covered here](https://github.com/oooookk7/machine-learning-a-to-z/wiki/Part-2:-Regression#support-vector-regression-svr).
+
+For multi-class versions, read the multinomial section for OVO and OVR as the same methodologies apply.
 
 ## Naive Bayes 
 
