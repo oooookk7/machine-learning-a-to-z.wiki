@@ -104,6 +104,10 @@ For L1 type, there is the **[Lasso regression (L1)](https://en.wikipedia.org/wik
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}r(\mathbf{w}) = \lambda \sum_{j=0}^{p} |{\beta}_j|" /><br>
 
+For Elasticnet, [it is a combination of L1 and L2](https://machinelearningmastery.com/elastic-net-regression-in-python) where,
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}r(\mathbf{w}) = \lambda \sum_{j=0}^{p} |{\beta}_j| + (1 - \lambda)\sum_{j=0}^{p} {\beta}_j^2" /><br>
+
 For finding the optimized <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\lambda" />, read [here](https://developers.google.com/machine-learning/crash-course/regularization-for-simplicity/lambda).
 
 #### Decision boundary
@@ -130,38 +134,37 @@ See how <img src="https://latex.codecogs.com/svg.latex?\large\color{White}P[Y_i 
 
 #### [Multinomial classification](https://en.wikipedia.org/wiki/Multiclass_classification)
 
-As logistic regression at its core is a binary classifier, variants are required to classify multiple classes.
+As logistic regression at its core is a binary classifier, combinations of this binary classifier are required to handle multi-class cases.
 
-For example, one of them is the **One-vs-Rest (OVR) method**, and instead of using the sigmoid function, the [softmax function](https://en.wikipedia.org/wiki/Softmax_function) is used. Softmax unlike sigmoid ensures that the sum of outputs are as per specified dimensions sums up to `1` (which is not guaranteed in sigmoid).
+One of them is the **One-vs-Rest (OVR) method** where a class would be compared against the rest where,
 
-To give a better idea, here is the softmax function for <img src="https://latex.codecogs.com/svg.latex?\large\color{White}K" /> classes,
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}P[Y_i = m] = q_m \times \frac{e^{-g_m(\mathbf{x}_i)}}{1 + \sum_{k=1}^{K} e^{-g_k(\mathbf{x}_i)}}" /><br>
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}g(a) = \frac{e^{-z(a)}}{\sum_{k=1}^{K} e^{-z(k)}" /><br>
+This attempts to find the probability for class <img src="https://latex.codecogs.com/svg.latex?\large\color{White}m" /> for the given <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{x}_i" /> data point.
 
-Given that,
+- There will be <img src="https://latex.codecogs.com/svg.latex?\large\color{White}K" /> number of classes and the new data point will be classified under the class with the highest vote (or percentage).
+- An extra weight specific for each class is <img src="https://latex.codecogs.com/svg.latex?\large\color{White}q_m" /> to adjust the percentage for cases where more data points might be larger in some class (imbalance).
+- For each class <img src="https://latex.codecogs.com/svg.latex?\large\color{White}m" />, its hypothesis function is <img src="https://latex.codecogs.com/svg.latex?\large\color{White}g_m(\mathbf{x}_i)" />.
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}P[Y_i = A\ |\ A, B, C] = \frac{P[A]}{P[A] \times P[B] \times P[C]}" /> 
+Using an example of Red, Blue, Green classes, this should create the following combinations,
 
+- Probability of Red: Red vs (Blue and Green)
+- Probability of Blue: Blue vs (Red and Green)
+- Probability of Green: Green vs (Blue and Red)
 
-g(a) = \frac{e^{}}{\sum_{k=1}^{K} e^{-z(k)}" /><br>
+Another is the **One-vs-One (OVO) method** where each class is compared against a combination. 
 
-hypothesis function for OVR
+Using an example of Red, Blue, Green classes, this should create the following combinations,
 
+- Red vs Blue
+- Red vs Green
+- Blue vs Green
 
+Hence to find the probabilities,
 
-Getting to the point, the basic practical difference between Sigmoid and Softmax is that while both give output in [0,1] range, softmax ensures that the sum of outputs along channels (as per specified dimension) is 1 i.e., they are probabilities. Sigmoid just makes output between 0 to 1.
-
-
-
-For multinomial classification,
-
- there is the 
-
-
-For multinomial scenarios (classification of more than 1 class), various techniques such as ["One-vs-Rest" (OVR)](https://towardsdatascience.com/multi-class-classification-one-vs-all-one-vs-one-94daed32a87b?gi=2bc7e544a1eb) for more information) is used.
-
-
-
+- Probability of Red: (Red vs Blue) + (Red vs Green)
+- Probability of Blue: Inverse(Red vs Blue) + (Blue vs Green)
+- Probability of Green: Inverse(Red vs Green) + Inverse(Blue vs Green)
 
 #### Cost function
 
