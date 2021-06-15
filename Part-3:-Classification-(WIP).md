@@ -60,7 +60,7 @@ These are the types of logistic regression classifications,
 
 Logistic regression is essentially a modified version of linear regression. 
 
-We require the hypothesis function to be in this range <img src="https://latex.codecogs.com/svg.latex?\large\color{White}0 \leq H_{\theta}(x_i) \leq 1" />.<br>
+We require the hypothesis function to be in this range <img src="https://latex.codecogs.com/svg.latex?\large\color{White}0 \leq h_1(x_i) \leq 1" />.<br>
 
 Therefore to achieve that, we use the [Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) where it is,
 
@@ -72,29 +72,29 @@ Plugging it into the linear regression equation where,
 
 Becomes the hypothesis function,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}h_{\beta}(\mathbf{x}_i) = \frac{1}{1 + e^{-(\mathbf{w}^T \cdot \mathbf{x}_i)}}" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}h_1(\mathbf{x}_i) = \frac{1}{1 + e^{-(\mathbf{w}^T \cdot \mathbf{x}_i)}}" /><br>
 
 To find the value of <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{w}" />, we would utiltise the [Maximum likelihood function](https://en.wikipedia.org/wiki/Maximum_likelihood_estimation). The likelihood function could be represented as a [Bernoulli distribution](https://en.wikipedia.org/wiki/Bernoulli_distribution) (is a [Binomial distribution](https://en.wikipedia.org/wiki/Binomial_distribution) with a special case where `n=1`) as such with parameters (in this case <img src="https://latex.codecogs.com/svg.latex?\large\color{White}n" /> represents the number of data points).
 
 Given that,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}P[Y_i = 1\ |\ \mathbf{x}_i; \mathbf{w}] = h_{\beta}(\mathbf{x}_i),\ \ P[Y_i = 0\ |\ \mathbf{x}_i; \mathbf{w}] = 1 - h_{\beta}(\mathbf{x}_i)" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}P[Y_i = 1\ |\ \mathbf{x}_i; \mathbf{w}] = h_1(\mathbf{x}_i),\ \ P[Y_i = 0\ |\ \mathbf{x}_i; \mathbf{w}] = 1 - h_1(\mathbf{x}_i)" /><br>
 
-Then, given that <img src="https://latex.codecogs.com/svg.latex?\large\color{White}y_i" /> is the number of success (either `0` or `1` label), <img src="https://latex.codecogs.com/svg.latex?\large\color{White}h_{\beta}(\mathbf{x}_i)" /> is the probability, and there is only 1 trial,
+Then, given that <img src="https://latex.codecogs.com/svg.latex?\large\color{White}y_i" /> is the number of success (either `0` or `1` label), <img src="https://latex.codecogs.com/svg.latex?\large\color{White}h_1(\mathbf{x}_i)" /> is the probability, and there is only 1 trial,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}Y_i \sim Bin(y_i, 1, h_{\beta}(\mathbf{x}_i))" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}Y_i \sim Bin(y_i, 1, h_1(\mathbf{x}_i))" /><br>
 
 Which gives the likelihood function as,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}L(\mathbf{w}\ |\ \mathbf{x}_i, y_i\ \forall\ i \in [1, n]) = \prod_{i=1}^{n}(h_{\beta}(\mathbf{x}_i))^{y_i}(1 - h_{\beta}(\mathbf{x}_i))^{(1-y_i)}" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}L(\mathbf{w}\ |\ \mathbf{x}_i, y_i\ \forall\ i \in [1, n]) = \prod_{i=1}^{n}(h_1(\mathbf{x}_i))^{y_i}(1 - h_1(\mathbf{x}_i))^{(1-y_i)}" /><br>
 
 In short, we want to find the values of <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{w}" /> that results in the maximum value of the likelihood function. This should result in finding an estimated <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\hat{w}}" /> and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\hat{L}" />,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\hat{w}} = {argmax}_{\mathbf{w}}(\hat{L}(\mathbf{w}\ |\ \mathbf{x}_i, y_i\ \forall\ i \in [1, n]))" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\hat{w}} = {argmax}_{(\mathbf{w})}(\hat{L}(\mathbf{w}\ |\ \mathbf{x}_i, y_i\ \forall\ i \in [1, n]))" /><br>
 
 In some cases, we want to [regularize](https://en.wikipedia.org/wiki/Regularization_(mathematics)) the weights to find the optimal weight to prevent overfitting. To do so, we add a [regularization function <img src="https://latex.codecogs.com/svg.latex?\large\color{White}r(\mathbf{w})" /> to penalize large weights](https://web.stanford.edu/~jurafsky/slp3/5.pdf) where,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\hat{\mathbf{w}} = argmax_{\mathbf{w}}(\hat{L}(\mathbf{w}\ |\ \mathbf{x}_i, y_i\ \forall\ i \in [1, n])) + r(\mathbf{w})" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\hat{\mathbf{w}} = argmax_{(\mathbf{w})}(\hat{L}(\mathbf{w}\ |\ \mathbf{x}_i, y_i\ \forall\ i \in [1, n])) + r(\mathbf{w})" /><br>
 
 For L2 type, there is the **[Ridge regression (L2)](https://en.wikipedia.org/wiki/Tikhonov_regularization)** where (for [dual problem](https://www.youtube.com/watch?v=4OifjG2kIJQ), read [here](https://jack.valmadre.net/notes/2014/09/03/ridge-regression-dual/)) where,
 
@@ -118,7 +118,7 @@ For finding the optimized <img src="https://latex.codecogs.com/svg.latex?\large\
 
 For the hypothesis function to classify between the 2 states `0` or `1`, there ought to be a decision boundary of `0.5`.
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}y_i =\begin{cases}1 & h_{\beta}(\mathbf{x}_i) \geq 0.5 \\0 & h_{\beta}(\mathbf{x}_i) < 0.5 \end{cases}" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}y_i =\begin{cases}1 & h_1(\mathbf{x}_i) \geq 0.5 \\0 & h_1(\mathbf{x}_i) < 0.5 \end{cases}" /><br>
 
 <img src="https://s3-us-west-2.amazonaws.com/courses-images/wp-content/uploads/sites/132/2016/04/21214509/Screen-Shot-2015-06-15-at-2.58.18-PM.png" width="300" height="auto" />
 
@@ -181,7 +181,7 @@ And because it is a regression model, we need to optimize the values accordingly
 
 Which in the logistic regression, when being worked out it becomes,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}J(h_{\beta}(\mathbf{x}_i), y_i) = \begin{cases}-log(h_{\beta}(\mathbf{x}_i)), &y_i = 1 \\-log(1 - h_{\beta}(\mathbf{x}_i)), &y_i = 0 \end{cases}" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}J(h_1(\mathbf{x}_i), y_i) = \begin{cases}-log(h_1(\mathbf{x}_i)), &y_i = 1 \\-log(1 - h_1(\mathbf{x}_i)), &y_i = 0 \end{cases}" /><br>
 
 Example algorithms that implement such are [Gradient descent algorithm](https://en.wikipedia.org/wiki/Gradient_descent) or [Newton-CG algorithm](https://link.springer.com/article/10.1007/s10107-019-01362-7).
 
@@ -245,7 +245,8 @@ For multi-class versions, read the multinomial section for OVO and OVR as the sa
 
 ## Naive Bayes 
 
-...
+
+
 
 ## Decision Tree Classification
 
