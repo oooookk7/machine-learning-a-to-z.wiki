@@ -278,13 +278,11 @@ The decision boundaries could be configured as such where it is a set of data po
 - **Upper boundary (`+1`)**: <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\{\left \langle \mathbf{x}_i, y_i \right \rangle\ |\ \mathbf{w}^T \cdot \mathbf{x}_i - b =1 \}" />
 - **Lower boundary (`-1`)**: <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\{\left \langle \mathbf{x}_i, y_i \right \rangle\ |\ \mathbf{w}^T \cdot \mathbf{x}_i - b = -1 \}" />
 
-
 Now we would need to classify groups into the relevant boundaries since from the hyperplane equation, we can start to sort the groups into the relevant sections such that,
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}h_{\beta}(x_i) = \begin{cases}+1 & \mathbf{w} \cdot \mathbf{x}_i - b \geq \ 0 \\-1 & \mathbf{w} \cdot \mathbf{x}_i - b < \ 0 \end{cases}" /><br>
 
 With that, we would need to optimize the margins that allow us to start configuring the classification of the groups relevantly.
-
 
 #### Hard-Margin
 
@@ -311,22 +309,23 @@ Where finding for the <img src="https://latex.codecogs.com/svg.latex?\large\colo
 
 (Source: [Nishant Nikhil, 2016](https://www.quora.com/What-are-the-objective-functions-of-hard-margin-and-soft-margin-SVM))
 
-Unlike the hard margin, it modifies the former by extending the margin to prevent overfitting, but this process may result in underfitting. What it does is by adding the slack variables when minimizing the objective function where,
+<img src="https://miro.medium.com/max/1400/1*BunsGiCZCPAHzp33L2lCBA.png" width="500" height="auto" />
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}min\{ \left \| \mathbf{w} \right \| \ |\ y_i(\mathbf{w} \cdot \mathbf{x}_i - b) \geq 1, \forall\ i \in [1, n]\}" /><br>
+(Source: [Tom Sharp, 2020](https://towardsdatascience.com/an-introduction-to-support-vector-regression-svr-a3ebc1672c2))
 
+Unlike the hard margin, it modifies the former by extending the margin to prevent overfitting, but this process may result in underfitting,
 
-By adding the slack variables, when minimizing the objective function, it is possible to satisfy the constraint even if the example does not meet the original constraint. The problem is we can always choose a large enough value of ζ so that all the examples will satisfy the constraints.
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}min_{(\mathbf{w}, b, \xi)}\{ \frac{1}{2} \left \| \mathbf{w} \right \|^2 + C \sum_{i=1}^{n} |{\xi}_i| \ |\ y_i(\mathbf{w} \cdot \mathbf{x}_i - b) \geq 1 - |{\xi}_i|, \forall\ i \in [1, n]\}" /><br>
 
+Because the algorithm may not work for all data points, we need to account for the possibility of errors larger than <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\epsilon" /> (the margin width) using the slack variables <img src="https://latex.codecogs.com/svg.latex?\large\color{White}{\xi}_i" /> (value that falls outside of the margin or band).
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}max(0, 1 - y_i(\mathbf{w}^{T} \cdot \mathbf{x}_i - b)" />
+The hyperparameter <img src="https://latex.codecogs.com/svg.latex?\large\color{White}C" /> can be configured such that as it increases, the tolerance for points outside <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\epsilon" /> increases. If <img src="https://latex.codecogs.com/svg.latex?\large\color{White}C" />, approaches `0`, the tolerance depletes until it becomes the classic hard-margin boundary (less room for errors).
 
-If the data point lies on the correct side of the margin, the maximum should result in a `0`. However, if it doesn't, the maximum would be `> 0`. This can be summarised into this optimization statement,
+To know more about choosing the best <img src="https://latex.codecogs.com/svg.latex?\large\color{White}C" /> value, read more [here](https://towardsdatascience.com/an-introduction-to-support-vector-regression-svr-a3ebc1672c2).
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\[\frac{1}{n} \sum_{i=1}^{n} max(0, 1 - y_i(\mathbf{w}^{T} \cdot \mathbf{x}_i - b))\] + \lambda\left \|\mathbf{w} \right \|^2" />
+#### Regression context
 
-
-Where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\lambda" /> is the configured trade-off in increasing the margin-size to ensure <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{x}_i" /> lies on the correct side of the margin.
+Unlike its classification counterpart, its ideal end-goal is to optimize the margins to be small as possible, and predicted data points that fall within the margin (<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\epsilon" /> insensitive tube) are considered as errors that are negligible.
 
 #### Non-Linear scenarios
 
@@ -343,24 +342,6 @@ We denote the kernel function as such <img src="https://latex.codecogs.com/svg.l
 - [**Polynomial**](https://en.wikipedia.org/wiki/Polynomial_kernel): <img src="https://latex.codecogs.com/svg.latex?\large\color{White}k(\mathbf{x}_i, \mathbf{x}_j) = (\mathbf{x}_i, \mathbf{x}_j)^d" /> (for inhomogeneous <img src="https://latex.codecogs.com/svg.latex?\large\color{White}k(\mathbf{x}_i, \mathbf{x}_j) = (\mathbf{x}_i, \mathbf{x}_j + 1)^d" />).
 
 - [**Hyperbolic**](https://en.wikipedia.org/wiki/Hyperbolic_function): <img src="https://latex.codecogs.com/svg.latex?\large\color{White}k(\mathbf{x}_i, \mathbf{x}_j) = (\kappa \mathbf{x}_i, \mathbf{x}_j + c)" /> for <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\kappa > 0" /> and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}c < 0" />.
-
-### [Regression context](https://towardsdatascience.com/an-introduction-to-support-vector-regression-svr-a3ebc1672c2)
-
-<img src="https://miro.medium.com/max/1400/1*BunsGiCZCPAHzp33L2lCBA.png" width="500" height="auto" />
-
-(Source: [Tom Sharp, 2020](https://towardsdatascience.com/an-introduction-to-support-vector-regression-svr-a3ebc1672c2))
-
-Unlike its classification counterpart, its ideal end-goal is to optimize the margins to be small as possible, and predicted data points that fall within the margin (<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\epsilon" /> insensitive tube) are considered as errors that are negligible.
-
-The ideal is to minimize the following,
-
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}min\{\frac{1}{2}\left \| \mathbf{w} \right \|^2 + C\sum_{i=1}^{n} |{\xi}_i| \ \ |\ \ |y_i - \mathbf{w} \cdot \mathbf{x}_i| \leq \epsilon + |{\xi}_i |, \forall\ i \in [1, n]\}" /><br>
-
-Because the algorithm may not work for all data points, we need to account for the possibility of errors larger than <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\epsilon" /> (the margin width) using the slack variables <img src="https://latex.codecogs.com/svg.latex?\large\color{White}{\xi}_i" /> (value that falls outside of the margin or band).
-
-The hyperparameter <img src="https://latex.codecogs.com/svg.latex?\large\color{White}C" /> can be configured such that as it increases, the tolerance for points outside <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\epsilon" /> increases. If <img src="https://latex.codecogs.com/svg.latex?\large\color{White}C" />, approaches `0`, the tolerance depletes until it becomes the classic hard-margin boundary (less room for errors).
-
-To know more about choosing the best <img src="https://latex.codecogs.com/svg.latex?\large\color{White}C" /> value, read more [here](https://towardsdatascience.com/an-introduction-to-support-vector-regression-svr-a3ebc1672c2).
 
 ## [Decision tree regression](https://en.wikipedia.org/wiki/Decision_tree_learning)
 
