@@ -74,7 +74,13 @@ Becomes the hypothesis function,
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}h_1(\mathbf{x}_i) = \frac{1}{1 + e^{-(\mathbf{w}^T \cdot \mathbf{x}_i)}}" /><br>
 
-To find the value of <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{w}" />, we would utiltise the [Maximum likelihood function](https://en.wikipedia.org/wiki/Maximum_likelihood_estimation). The likelihood function could be represented as a [Bernoulli distribution](https://en.wikipedia.org/wiki/Bernoulli_distribution) (is a [Binomial distribution](https://en.wikipedia.org/wiki/Binomial_distribution) with a special case where `n=1`) as such with parameters (in this case <img src="https://latex.codecogs.com/svg.latex?\large\color{White}n" /> represents the number of data points).
+<img src="https://raw.githubusercontent.com/oooookk7/machine-learning-a-to-z/master/maximum-likelihood.png" width="400" height="auto" />
+
+(Source: [StatQuest with Josh Starmer, 2017](https://www.youtube.com/watch?v=XepXtl9YKwc) - _MLE for a seemingly normally distributed data where placing the mean to the center where most data points reside displays the highest "likelihood" value_)
+
+To find the value of <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{w}" />, we would utilize the [Maximum likelihood function (MLE)](https://en.wikipedia.org/wiki/Maximum_likelihood_estimation), where the ideal goal is to find the maximum "likelihood" value possible of the parameter(s) value (e.g. standard deviation, weights). The first step is to make an explicit modeling assumption about the type of distribution the data is sampled from, and then set the parameters of the distribution to find the maximum "likelihood" possible value of the parameters. 
+
+The likelihood function could be represented as a [Bernoulli distribution](https://en.wikipedia.org/wiki/Bernoulli_distribution) (is a [Binomial distribution](https://en.wikipedia.org/wiki/Binomial_distribution) with a special case where `n=1`) as such with parameters (in this case <img src="https://latex.codecogs.com/svg.latex?\large\color{White}n" /> represents the number of data points).
 
 Given that,
 
@@ -177,7 +183,7 @@ And because it is a regression model, we need to optimize the values accordingly
 <img src="https://miro.medium.com/max/1134/1*gAsyT-YdsQZUMF81NTZQdQ.png" width="300" height="auto" /> 
 <img src="https://miro.medium.com/max/1112/1*2QLAi8r4BWFZ4AC6aQLzbA.png" width="300" height="auto" /> 
 
-(Source: [Ayush Pant, 2019](https://towardsdatascience.com/introduction-to-logistic-regression-66248243c148))
+(Source: [Ayush Pant, 2019](https://towardsdatascience.com/introduction-to-logistic-regression-66248243c148) - _To interpret this, for `y=0` case, its related hypothesis function returning closer to `1` would mean minimal errors, and closer `0` means a huge room of errors. This is similar conversely for `y=1`._)
 
 Which in the logistic regression, when being worked out it becomes,
 
@@ -243,8 +249,53 @@ SVM determines the classes if the data point is `>= 1` (upper decision boundary)
 
 For multi-class versions, read the multinomial section for OVO and OVR as the same methodologies apply.
 
-## Naive Bayes 
+## [Naive Bayes](https://en.wikipedia.org/wiki/Naive_Bayes_classifier)
 
+<img src="https://www.machinelearningplus.com/wp-content/uploads/2018/11/05_Naive_bayes_example_new.png" width="400" height="auto" />
+
+(Source: [Selva Prabhakaran, 2018](https://www.machinelearningplus.com/how-naive-bayes-algorithm-works-with-example-and-full-code/))
+
+Naive Bayes classifier is a simple probabilistic classifier based on applying [Bayes theorem](https://en.wikipedia.org/wiki/Bayes%27_theorem). Data sets for each class are fitted into a normal distribution, which would be used later for predictions.
+
+### Mathematical description
+
+Like the Bayes theorem where,
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}P[A|B] = \frac{P[A] \times P[B|A]}{P[B]}" /><br>
+
+In summary, the probability can be described in words as,
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}posterior = \frac{prior \times likelihood}{evidence}" /><br>
+
+Bayes’ theorem states the following relationship, given class variable <img src="https://latex.codecogs.com/svg.latex?\large\color{White}y_m" /> for class <img src="https://latex.codecogs.com/svg.latex?\large\color{White}m" /> and dependent features (<img src="https://latex.codecogs.com/svg.latex?\large\color{White}p"/> dimensions) vector <img src="https://latex.codecogs.com/svg.latex?\large\color{White}f_1, ..., f_p" />,
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}P(y_m | f_1, ..., f_p) = \frac{P(y_m) \times P(f_1, ..., f_p | y_m)}{P(f_1, ..., f_p)}" /><br>
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}P(y_m | f_1, ..., f_p) = \frac{P(y_m) \times \prod_{i=1}^{p} P(f_i | y_m)}{P(f_1, ..., f_p)}" /><br>
+
+Since <img src="https://latex.codecogs.com/svg.latex?\large\color{White}P(f_1, ..., f_p)" /> is a constant given the input, we can approximate to get the following classification rule,
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}P(y_m | f_1, ..., f_p) \propto P(y_m) \times \prod_{i=1}^{p} P(f_i | y_m)" /><br>
+
+This leads to the [Maximum a posterior (MAP) estimation](https://en.wikipedia.org/wiki/Maximum_a_posteriori_estimation) to find the approximate <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\hat{y}_m" /> for <img src="https://latex.codecogs.com/svg.latex?\large\color{White}y_m" /> (for each class <img src="https://latex.codecogs.com/svg.latex?\large\color{White}m" />) such that,
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\hat{y}_m = argmax_{(y)}(P(y_m) \times \prod_{i=1}^{p} P(f_i | y_m))" /><br>
+
+#### Gaussian naïve distribution
+
+<img src="https://image.slidesharecdn.com/patternrecognitionbinoy-05-naivebayesclassifier-160317135724/95/pattern-recognition-binoy-05naive-bayes-classifier-7-638.jpg?cb=1458223134" width="400" height="auto" />
+
+(Source: [@108kaushik, 2016](https://www.slideshare.net/108kaushik/pattern-recognition-binoy-05naive-bayes-classifier))
+
+The formula for the gaussian distribution is that for each class <img src="https://latex.codecogs.com/svg.latex?\large\color{White}m" /> and feature <img src="https://latex.codecogs.com/svg.latex?\large\color{White}f_p" />, it would have its own gaussian distribution with variance <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\sigma}_{(m,p)}^2" /> and mean <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\mu}_{(m,p)}" />.
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}P(f_p = x_{(i,p)} | y_m) = \frac{1}{\sqrt[2]{2 \pi \mathbf{\sigma}_{(m,p)}^2}} e^{-\frac{(x_{(i,p)} - \mathbf{\mu}_{(m,p)})^2}{2\mathbf{\sigma}_{(m,p)}^2}}" /><br>
+
+This is useful for features that have continuous variables such as weight, height.
+
+#### Multinomial naïve distribution
+
+The formula for multinomial distribution,
 
 
 
