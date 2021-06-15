@@ -280,7 +280,7 @@ The decision boundaries could be configured as such where it is a set of data po
 
 Now we would need to classify groups into the relevant boundaries since from the hyperplane equation, we can start to sort the groups into the relevant sections such that,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}h_{\beta}(x_i) = \begin{cases}+1 & \mathbf{w} \cdot \mathbf{x}_i - b \geq \ 0 \\-1 & \mathbf{w} \cdot \mathbf{x}_i - b < \ 0 \end{cases}" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}h(x_i) = \begin{cases}+1 & \mathbf{w} \cdot \mathbf{x}_i - b \geq \ 0 \\-1 & \mathbf{w} \cdot \mathbf{x}_i - b < \ 0 \end{cases}" /><br>
 
 With that, we would need to optimize the margins that allow us to start configuring the classification of the groups relevantly.
 
