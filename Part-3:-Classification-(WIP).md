@@ -172,7 +172,7 @@ To classify the data point to the class, the class with the highest vote (or pro
 
 And because it is a regression model, we need to optimize the values accordingly to its cost function, where the cost function for the linear regression is,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}J(\mathbf{w}) = \frac{1}{2m} \sum_{i=1}^{m} (h_\beta(\mathbf{x}_i)-y_i)^2" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}J(\mathbf{w}) = \frac{1}{2m} \sum_{i=1}^{m} (h_1(\mathbf{x}_i)-y_i)^2" /><br>
 
 <img src="https://miro.medium.com/max/1134/1*gAsyT-YdsQZUMF81NTZQdQ.png" width="300" height="auto" /> 
 <img src="https://miro.medium.com/max/1112/1*2QLAi8r4BWFZ4AC6aQLzbA.png" width="300" height="auto" /> 
