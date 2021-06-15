@@ -292,7 +292,7 @@ With that, we would need to optimize the margins that allow us to start configur
 
 (Source: [MLMath.io, 2019](https://medium.com/@ankitnitjsr13/math-behind-svm-support-vector-machine-864e58977fdb))
 
-The approach of hard-margin is to assume no errors within the margins, meaning that has to be a perfect fitting, but could result in overfitting.
+The approach of hard-margin is to assume no errors within the margins, meaning that has to be a perfect fitting but could result in overfitting.
 
 So to prevent the data points from falling into the margin, it tries to optimize the following by making,
 
@@ -311,7 +311,13 @@ Where finding for the <img src="https://latex.codecogs.com/svg.latex?\large\colo
 
 (Source: [Nishant Nikhil, 2016](https://www.quora.com/What-are-the-objective-functions-of-hard-margin-and-soft-margin-SVM))
 
-Unlike the hard margin, it modifies the former by extending the margin to prevent overfitting, but this process may result in underfitting. It utilises the by applying the [hinge loss function](https://en.wikipedia.org/wiki/Hinge_loss) where,
+Unlike the hard margin, it modifies the former by extending the margin to prevent overfitting, but this process may result in underfitting. What it does is by adding the slack variables when minimizing the objective function where,
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}min\{ \left \| \mathbf{w} \right \| \ |\ y_i(\mathbf{w} \cdot \mathbf{x}_i - b) \geq 1, \forall\ i \in [1, n]\}" /><br>
+
+
+By adding the slack variables, when minimizing the objective function, it is possible to satisfy the constraint even if the example does not meet the original constraint. The problem is we can always choose a large enough value of ζ so that all the examples will satisfy the constraints.
+
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}max(0, 1 - y_i(\mathbf{w}^{T} \cdot \mathbf{x}_i - b)" />
 
