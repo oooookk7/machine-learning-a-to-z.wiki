@@ -339,9 +339,9 @@ We denote the kernel function as such <img src="https://latex.codecogs.com/svg.l
 
 - [**Radial basis function (RBF)**](https://en.wikipedia.org/wiki/Radial_basis_function_kernel): <img src="https://latex.codecogs.com/svg.latex?\large\color{White}k(\mathbf{x}_i, \mathbf{x}_j) = exp(-\gamma \left \| \mathbf{x}_i - \mathbf{x}_j \right \|^2)" /> for <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\gamma > 0" /> (where sometimes it is parameterized as <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\gamma = 1/(2{\sigma}^2)" />)
 
-- [**Polynomial**](https://en.wikipedia.org/wiki/Polynomial_kernel): <img src="https://latex.codecogs.com/svg.latex?\large\color{White}k(\mathbf{x}_i, \mathbf{x}_j) = (\mathbf{x}_i, \mathbf{x}_j)^d" /> (for inhomogeneous <img src="https://latex.codecogs.com/svg.latex?\large\color{White}k(\mathbf{x}_i, \mathbf{x}_j) = (\mathbf{x}_i, \mathbf{x}_j + 1)^d" />).
+- [**Polynomial**](https://en.wikipedia.org/wiki/Polynomial_kernel): <img src="https://latex.codecogs.com/svg.latex?\large\color{White}k(\mathbf{x}_i, \mathbf{x}_j) = (\mathbf{x}_i \cdot \mathbf{x}_j)^d" /> (for inhomogeneous <img src="https://latex.codecogs.com/svg.latex?\large\color{White}k(\mathbf{x}_i, \mathbf{x}_j) = (\mathbf{x}_i, \mathbf{x}_j + 1)^d" />).
 
-- [**Hyperbolic**](https://en.wikipedia.org/wiki/Hyperbolic_function): <img src="https://latex.codecogs.com/svg.latex?\large\color{White}k(\mathbf{x}_i, \mathbf{x}_j) = (\kappa \mathbf{x}_i, \mathbf{x}_j + c)" /> for <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\kappa > 0" /> and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}c < 0" />.
+- [**Hyperbolic**](https://en.wikipedia.org/wiki/Hyperbolic_function): <img src="https://latex.codecogs.com/svg.latex?\large\color{White}k(\mathbf{x}_i, \mathbf{x}_j) = (\kappa \mathbf{x}_i \cdot \mathbf{x}_j + c)" /> for <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\kappa > 0" /> and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}c < 0" />.
 
 ## [Decision tree regression](https://en.wikipedia.org/wiki/Decision_tree_learning)
 
