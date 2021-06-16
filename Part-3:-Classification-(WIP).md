@@ -287,7 +287,7 @@ This leads to the [Maximum a posterior (MAP) estimation](https://en.wikipedia.or
 
 (Source: [@108kaushik, 2016](https://www.slideshare.net/108kaushik/pattern-recognition-binoy-05naive-bayes-classifier))
 
-The formula for the gaussian distribution is that for each class <img src="https://latex.codecogs.com/svg.latex?\large\color{White}m" /> and feature <img src="https://latex.codecogs.com/svg.latex?\large\color{White}f_p" />, it would have its own gaussian distribution with variance <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\sigma}_{(m,p)}^2" /> and mean <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\mu}_{(m,p)}" />.
+The formula for the gaussian distribution is that for each class <img src="https://latex.codecogs.com/svg.latex?\large\color{White}m" /> and its feature <img src="https://latex.codecogs.com/svg.latex?\large\color{White}f_p" />, it would have its own gaussian distribution with variance <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\sigma}_{(m,p)}^2" /> and mean <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{\mu}_{(m,p)}" />.
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}P(f_p = x_{(i,p)} | y_m) = \frac{1}{\sqrt[2]{2 \pi \mathbf{\sigma}_{(m,p)}^2}} e^{-\frac{(x_{(i,p)} - \mathbf{\mu}_{(m,p)})^2}{2\mathbf{\sigma}_{(m,p)}^2}}" /><br>
 
@@ -295,9 +295,21 @@ This is useful for features that have continuous variables such as weight, heigh
 
 #### Multinomial naïve distribution
 
-The formula for multinomial distribution,
+The formula for multinomial distribution is is that for each class <img src="https://latex.codecogs.com/svg.latex?\large\color{White}m" /> and its feature <img src="https://latex.codecogs.com/svg.latex?\large\color{White}f_p" />, it would have its own multinomial distribution.
 
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}P(f_p = x_{(i,p)} | y_m) = \frac{N_{y_m}(f_p) + \alpha}{\sum_{k=0}^{K} N_{y_m}(f_k) + K \alpha}" /><br>
 
+Where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}N_{y_m}(f_p)" /> represents the function that returns the total count for the feature <img src="https://latex.codecogs.com/svg.latex?\large\color{White}f_p" /> for class <img src="https://latex.codecogs.com/svg.latex?\large\color{White}m"/>, and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}K" /> the total number of features. <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\alpha" /> represents the [smoothing variable](https://influentialpoints.com/Training/gaussian_smoothing.htm).
+
+This is useful for features that have countable discrete variables such as the number of boys and girls in a team.
+
+#### Bernoulli naïve Bayes
+
+The formula for bernoulli distribution is is that for each class <img src="https://latex.codecogs.com/svg.latex?\large\color{White}m" /> and its feature <img src="https://latex.codecogs.com/svg.latex?\large\color{White}f_p" />, it would have its own bernoulli distribution.
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}P(f_p = x_{(i,p)} | y_m) = P(f_p | y_m) x_{(i,p)} + (1 - P(f_p | y_m)) (1 - x_{(i,p)})" /><br>
+
+This is useful for features that have boolean variables such as yes/no or success/failure.
 
 ## Decision Tree Classification
 
