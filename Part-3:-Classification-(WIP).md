@@ -324,7 +324,7 @@ This is useful for features that have boolean variables such as yes/no or succes
 
 ## Decision Tree Classification
 
-...
+Similar to the [Decision Tree Regression](https://github.com/oooookk7/machine-learning-a-to-z/wiki/Part-2:-Regression#decision-tree-regression), it splits the tree into partitions using the [Gini's Impurity](https://en.wikipedia.org/wiki/Decision_tree_learning#Gini_impurity). Instead of a continuous value that is 
 
 ## Random Forest Classification
 
