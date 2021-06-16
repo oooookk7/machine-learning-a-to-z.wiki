@@ -138,7 +138,7 @@ Given that it is a continuous variable, starting from the origin, the calculatio
 
 See how <img src="https://latex.codecogs.com/svg.latex?\large\color{White}P[Y_i = 1]" /> results in the hypothesis function, which is used to determine if the outcome is class `1` (and not means class `0`).
 
-#### [Multinomial classification](https://en.wikipedia.org/wiki/Multiclass_classification)
+#### [Multiclass classification](https://en.wikipedia.org/wiki/Multiclass_classification)
 
 As logistic regression at its core is a binary classifier, combinations of this binary classifier are required to handle multi-class cases.
 
@@ -158,21 +158,24 @@ Using an example of Red, Blue, Green classes, this should create the following c
 - Probability of Blue: Blue vs (Red and Green)
 - Probability of Green: Green vs (Blue and Red)
 
+To classify the data point to the class, the class with the highest vote (or probability) is chosen.
+
 Another is the **One-vs-One (OVO) method** where each class is compared against a combination. 
 
-Using an example of Red, Blue, Green classes, this should create the following combinations,
+Using an example of Red, Blue, Green and Yellow classes, this should create the following combinations,
 
 - Red vs Blue
 - Red vs Green
+- Red vs Yellow
+- Blue vs Yellow
 - Blue vs Green
+- Green vs Yellow
 
-Hence to find the probabilities,
+Hence to classify the data point, choose the highest probability of either,
 
-- Probability of Red: (Red vs Blue) + (Red vs Green)
-- Probability of Blue: Inverse(Red vs Blue) + (Blue vs Green)
-- Probability of Green: Inverse(Red vs Green) + Inverse(Blue vs Green)
-
-To classify the data point to the class, the class with the highest vote (or probability) is chosen.
+- Probability of Red: (Red vs Blue) or (Red vs Green)
+- Probability of Blue: Inverse(Red vs Blue) or (Blue vs Green)
+- Probability of Green: Inverse(Red vs Green) or Inverse(Blue vs Green)
 
 #### Cost function
 
@@ -283,7 +286,7 @@ This leads to the [Maximum a posterior (MAP) estimation](https://en.wikipedia.or
 
 #### Gaussian naïve distribution
 
-<img src="https://image.slidesharecdn.com/patternrecognitionbinoy-05-naivebayesclassifier-160317135724/95/pattern-recognition-binoy-05naive-bayes-classifier-7-638.jpg?cb=1458223134" width="400" height="auto" />
+<img src="https://image.slidesharecdn.com/patternrecognitionbinoy-05-naivebayesclassifier-160317135724/95/pattern-recognition-binoy-05naive-bayes-classifier-7-638.jpg?cb=1458223134" width="450" height="auto" />
 
 (Source: [@108kaushik, 2016](https://www.slideshare.net/108kaushik/pattern-recognition-binoy-05naive-bayes-classifier))
 
@@ -295,6 +298,10 @@ This is useful for features that have continuous variables such as weight, heigh
 
 #### Multinomial naïve distribution
 
+<img src="https://miro.medium.com/max/1678/1*5rfv9c70use7jv1oguonaA.png" width="600" height="auto" />
+
+(Source: [Syed Sadat Nazrul, 2018](https://towardsdatascience.com/multinomial-naive-bayes-classifier-for-text-analysis-python-8dd6825ece67))
+
 The formula for multinomial distribution is is that for each class <img src="https://latex.codecogs.com/svg.latex?\large\color{White}m" /> and its feature <img src="https://latex.codecogs.com/svg.latex?\large\color{White}f_p" />, it would have its own multinomial distribution.
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}P(f_p = x_{(i,p)} | y_m) = \frac{N_{y_m}(f_p) + \alpha}{\sum_{k=0}^{K} N_{y_m}(f_k) + K \alpha}" /><br>
@@ -304,6 +311,10 @@ Where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}N_{y_m}(
 This is useful for features that have countable discrete variables such as the number of boys and girls in a team.
 
 #### Bernoulli naïve Bayes
+
+<img src="http://ainotes.agateteam.org/wp-content/uploads/2020/07/Bernoulli-distribution-1.png" width="400" height="auto" />
+
+(Source: [THEAGATETEAM, 2020](http://ainotes.agateteam.org/index.php/2020/07/03/bernoulli-naive-bayes-classifier/))
 
 The formula for bernoulli distribution is is that for each class <img src="https://latex.codecogs.com/svg.latex?\large\color{White}m" /> and its feature <img src="https://latex.codecogs.com/svg.latex?\large\color{White}f_p" />, it would have its own bernoulli distribution.
 
