@@ -379,7 +379,8 @@ Each iteration would start from the first element, and split into partitions <im
 
 1. From the current branch (or the root if it's the first process), iterate them until the minimum RSS is found.
 2. Start partitioning them into 2 branches based on the point with the least RSS (hence the `min()`).
-3. Repeat step 1 to continue partitioning the branches until it is irreducible. 
+3. Repeat step 1 to continue partitioning the branches until it is irreducible.
+4. In each final (or terminal) node, it should contain the final mean value. 
 
 For a more graphical description, read [here](https://arifromadhan19.medium.com/regrssion-in-decision-tree-a-step-by-step-cart-classification-and-regression-tree-196c6ac9711e).
 
