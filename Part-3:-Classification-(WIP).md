@@ -320,17 +320,35 @@ This is useful for features that have boolean variables such as yes/no or succes
 
 ## Decision Tree Classification
 
-For the CART algorithm, it is similar to the [Decision Tree Regression](https://github.com/oooookk7/machine-learning-a-to-z/wiki/Part-2:-Regression#decision-tree-regression), it splits the tree into partitions by instead uses the [Gini's Impurity](https://en.wikipedia.org/wiki/Decision_tree_learning#Gini_impurity) for each split partition and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}K" /> number of classes to classify to,
+### CART Algorithm
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}min_{(R_1,R_2 \subset X)}\{w_{R_1} \left( \sum_{i=1}^{N_{R_1}} \sum_{k \in K(R_1)} P(k)(1-P(k)) \right ) + w_{R_2} \left (\sum_{j=(N_{R_1} + 1)}^{n} \sum_{k \in K(R_2)} P(k)(1-P(k))\right) \}" /><br>
+For the CART algorithm, the steps are similar to the [Decision Tree Regression](https://github.com/oooookk7/machine-learning-a-to-z/wiki/Part-2:-Regression#decision-tree-regression) except a few exceptions where it uses the [Gini's Impurity](https://victorzhou.com/blog/gini-impurity/) to determine the split.
 
-Where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}p_k"/> is the probability for class <img src="https://latex.codecogs.com/svg.latex?\large\color{White}k"/>, <img src="https://latex.codecogs.com/svg.latex?\large\color{White}K(R_1)"/> represents the total number of classes in <img src="https://latex.codecogs.com/svg.latex?\large\color{White}R_1"/>, <img src="https://latex.codecogs.com/svg.latex?\large\color{White}w_{R_1}"/> represents the weight for <img src="https://latex.codecogs.com/svg.latex?\large\color{White}R_1"/> partition (if present else `1`) for example.
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}min_{(S_L,S_R \subset B)}\{1 - \left [ w_{S_L} \left( \sum_{i=1}^{N_{S_L}} \sum_{c_k \in S_L} P(c_k | S_L)(1-P(c_k | S_L)) \right ) + w_{S_R} \left (\sum_{j=(N_{S_L} + 1)}^{N_{B}}  \sum_{c_k \in S_R} P(c_k | S_R)(1-P(c_k | S_R))\right) \right ]\}" /><br>
 
-The final (or terminal) node should be the class label to which the new data point would be classified.
+In summary, it attempts to find the minimum Gini impurity, where the lesser the amount, the less variance in the branch's data set. The final (or terminal) node should be the class label to which the new data point would be classified.
 
-For the [ID3 algorithm](https://en.wikipedia.org/wiki/ID3_algorithm), it uses [Information Gain (IG)](https://en.wikipedia.org/wiki/Information_gain_in_decision_trees) to determine the split and its branches. The one with the highest IG would be chosen to become the next branch to split from.
+- The sets of data points are <img src="https://latex.codecogs.com/svg.latex?\large\color{White}B" /> which represents the total in the current branch (or node), and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}S_L" /> (left) and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}S_R" /> (right) the total in the partitions.
+- <img src="https://latex.codecogs.com/svg.latex?\large\color{White}c_k" /> represents a class in <img src="https://latex.codecogs.com/svg.latex?\large\color{White}B" />.
+- <img src="https://latex.codecogs.com/svg.latex?\large\color{White}N_{B}" /> represents the total number of data points in <img src="https://latex.codecogs.com/svg.latex?\large\color{White}B" /> (same for <img src="https://latex.codecogs.com/svg.latex?\large\color{White}N_{S_L}" /> and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}N_{S_R}" /> respectively).
+- <img src="https://latex.codecogs.com/svg.latex?\large\color{White}w_{S_L}" /> and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}w_{S_R}" /> represents their weighted component respectively, where it is the proprotion of the left and right split (e.g. weighted number of samples in each partition over the number of samples in the node).
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}max_{(R_1,R_2 \subset X)}\{w_{R_1} \left( \sum_{i=1}^{N_{R_1}} \sum_{k \in K(R_1)} p_k(1-p_k) \right ) + w_{R_2} \left (\sum_{j=(N_{R_1} + 1)}^{n} \sum_{k \in K(R_2)} p_k(1-p_k)\right) \}" /><br>
+### [ID3 algorithm](https://en.wikipedia.org/wiki/ID3_algorithm) 
+
+For the ID3 algorithm, it uses [Information Gain (IG)](https://victorzhou.com/blog/information-gain/) to determine the split and its branches. The one with the highest IG would be chosen to become the next branch to split from.
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}max_{(S_L,S_R \subset B)}\{ \sum_{k \subset B} P(c_k | B)log_2(P(c_k| B)) - \left [ \sum_{k \subset S_L} P(c_k|S_L)log_2(P(c_k|S_L)) + \sum_{k \subset S_R} P(c_k|S_R)log_2(P(c_k|S_R)) \right ] \}" /><br>
+
+This calculates how much entropy has been removed. Similarly, the final (or terminal) node should be the class label to which the new data point would be classified.
+
+### [Feature importance](https://towardsdatascience.com/the-mathematics-of-decision-trees-random-forest-and-feature-importance-in-scikit-learn-and-spark-f2861df67e3)
+
+Feature importance is the decrease in node impurity weighted by the probability of reaching the node. The higher the value the more important the feature.
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}im(f_p) = \frac{N(f_p)}{\sum_{f_k \subset T} N(f_k)}" /><br>
+
+- <img src="https://latex.codecogs.com/svg.latex?\large\color{White}N(f_p)" /> calculates the number of splits for the feature.
+- <img src="https://latex.codecogs.com/svg.latex?\large\color{White}f_k" /> represents the number of features in the training data set <img src="https://latex.codecogs.com/svg.latex?\large\color{White}T" />.
 
 ## Random Forest Classification
 
