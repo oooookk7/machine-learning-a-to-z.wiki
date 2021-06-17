@@ -304,11 +304,9 @@ This is useful for features that have continuous variables such as weight, heigh
 
 The formula for multinomial distribution is is that for each class <img src="https://latex.codecogs.com/svg.latex?\large\color{White}m" /> and its feature <img src="https://latex.codecogs.com/svg.latex?\large\color{White}f_p" />, it would have its own multinomial distribution.
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}P(f_p = x_{(i,p)} | y_m) = \frac{N_{y_m}(f_p) + \alpha}{\sum_{k=0}^{K} N_{y_m}(f_k) + K \alpha}" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}P(f_1 = x_{(i,1)}, ..., f_p = x_{(i,p)} | y_m) = \frac{(\sum_{k=1}^{K} x_{(i,k)})!}{\prod_{k=1}^{K} x_{(i,k)}!} \times \prod_{k=1}^{K} P(f_k|y_m)^{x_{(i,k)}}" />
 
-Where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}N_{y_m}(f_p)" /> represents the function that returns the total count for the feature <img src="https://latex.codecogs.com/svg.latex?\large\color{White}f_p" /> for class <img src="https://latex.codecogs.com/svg.latex?\large\color{White}m"/>, and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}K" /> the total number of features. <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\alpha" /> represents the [smoothing variable](https://influentialpoints.com/Training/gaussian_smoothing.htm).
-
-This is useful for features that have countable discrete variables such as the number of boys and girls in a team.
+Where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}K" /> the total number of features. This is useful for features that have countable discrete variables such as the number of boys and girls in a team.
 
 #### Bernoulli naïve Bayes
 
@@ -324,7 +322,14 @@ This is useful for features that have boolean variables such as yes/no or succes
 
 ## Decision Tree Classification
 
-Similar to the [Decision Tree Regression](https://github.com/oooookk7/machine-learning-a-to-z/wiki/Part-2:-Regression#decision-tree-regression), it splits the tree into partitions using the [Gini's Impurity](https://en.wikipedia.org/wiki/Decision_tree_learning#Gini_impurity). Instead of a continuous value that is 
+Similar to the [Decision Tree Regression](https://github.com/oooookk7/machine-learning-a-to-z/wiki/Part-2:-Regression#decision-tree-regression), it splits the tree into partitions by instead uses the [Gini's Impurity](https://en.wikipedia.org/wiki/Decision_tree_learning#Gini_impurity) for each split partition and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}K" /> number of classes to classify to,
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}min_{(R_1,R_2)}\{w_{R_1} \left ( \sum_{i=1}^{|R_1|} \sum_{k=1}^{K} p_k(1-p_k) \right ) \ + w_{R_2} \left (\sum_{j=(|R_1| + 1)}^{n} \sum_{k=1}^{K} p_k(1-p_k)\right ) \}" />
+
+The <img src="https://latex.codecogs.com/svg.latex?\large\color{White}w_{R_1}"/> represents the weight for <img src="https://latex.codecogs.com/svg.latex?\large\color{White}R_1"/> partition for example.
+
+The final (or terminal) node should be the class label to which the new data point would be classified to.
+
 
 ## Random Forest Classification
 
