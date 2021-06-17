@@ -373,11 +373,11 @@ For classification trees, it seeks to minimize the [Gini Impurity](https://bambi
 
 The algorithm for each branch can be described as,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}min_{(R_1, R_2 \subset X_{branch})}\{\sum_{i=1}^{N_{R_1}} (x_i - {\mu}_{R_1})^2 \ + \sum_{j=(N_{R_1} + 1)}^{N_{X_{branch}}} (x_j - {\mu}_{R_2})^2 \}" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}min_{(S_L, S_R \subset B)}\{\sum_{x \subset S_L} (x - {\mu}_{S_L})^2 \ + \sum_{x \subset S_R} (x - {\mu}_{S_R})^2 \}" /><br>
 
-Where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}X_{branch}" /> is the set containing all existing branch data points (and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}N_{X_{branch}}" /> is the count), <img src="https://latex.codecogs.com/svg.latex?\large\color{White}N_{R_1}" /> represents the count of data points in <img src="https://latex.codecogs.com/svg.latex?\large\color{White}R_1" /> partition (and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}{\mu}_{R_1}" /> represents its mean) for example.
+Where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}B" /> is the set containing all existing branch data points (and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}N_{B}" /> is the count), <img src="https://latex.codecogs.com/svg.latex?\large\color{White}N_{S_L}" /> represents the count of data points in <img src="https://latex.codecogs.com/svg.latex?\large\color{White}S_L" /> partition (and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}{\mu}_{S_L}" /> represents its mean) for example.
 
-Each iteration would start from the first element, and split into partitions <img src="https://latex.codecogs.com/svg.latex?\large\color{White}R_1" /> (left partition) and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}R_2" /> (right partition). Once it reaches the second last element, the iteration stops. It attempts to find the minimum sum of all RSS at each <img src="https://latex.codecogs.com/svg.latex?\large\color{White}i" /> data points in the current branch. In summary, the algorithm works like this,
+Each iteration would start from the first element, and split into partitions <img src="https://latex.codecogs.com/svg.latex?\large\color{White}S_L" /> (left partition) and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}S_R" /> (right partition). Once it reaches the second last element, the iteration stops. It attempts to find the minimum sum of all RSS at each <img src="https://latex.codecogs.com/svg.latex?\large\color{White}i" /> data points in the current branch. In summary, the algorithm works like this,
 
 1. From the current branch (or the root if it's the first process), iterate them until the minimum RSS (or MSE) is found.
 2. Start partitioning them into 2 branches based on the point with the least RSS (hence the `min()`).
