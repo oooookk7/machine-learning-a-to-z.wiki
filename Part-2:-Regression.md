@@ -379,7 +379,7 @@ Where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}n" /> de
 
 Each iteration would start from the first element, and split into partitions <img src="https://latex.codecogs.com/svg.latex?\large\color{White}R_1" /> (left partition) and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}R_2" /> (right partition). Once it reaches the second last element, the iteration stops. It attempts to find the minimum sum of all RSS at each <img src="https://latex.codecogs.com/svg.latex?\large\color{White}i" /> data points in the current branch. In summary, the algorithm works like this,
 
-1. From the current branch (or the root if it's the first process), iterate them until the minimum RSS is found.
+1. From the current branch (or the root if it's the first process), iterate them until the minimum RSS (or MSE) is found.
 2. Start partitioning them into 2 branches based on the point with the least RSS (hence the `min()`).
 3. Repeat step 1 to continue partitioning the branches until it is irreducible, in which the terminal nodes are the value of the single sample (or the average of the samples) itself.
 
