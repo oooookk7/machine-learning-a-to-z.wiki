@@ -322,7 +322,7 @@ This is useful for features that have boolean variables such as yes/no or succes
 
 ### CART Algorithm
 
-For the CART algorithm, the steps are similar to the [Decision Tree Regression](https://github.com/oooookk7/machine-learning-a-to-z/wiki/Part-2:-Regression#decision-tree-regression) except a few exceptions where it uses the [Gini's Impurity](https://victorzhou.com/blog/gini-impurity/) to determine the split.
+For the CART algorithm, the steps are similar to the [Decision Tree Regression](https://github.com/oooookk7/machine-learning-a-to-z/wiki/Part-2:-Regression#decision-tree-regression) except a few exceptions where it uses the [Gini's Impurity](https://victorzhou.com/blog/gini-impurity/) metric to determine the split.
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}min_{(S_L,S_R \subset B)}\{1 - \left [ w_{S_L} \left( \sum_{i=1}^{N_{S_L}} \sum_{c_k \in S_L} P(c_k | S_L)(1-P(c_k | S_L)) \right ) + w_{S_R} \left (\sum_{j=(N_{S_L} + 1)}^{N_{B}}  \sum_{c_k \in S_R} P(c_k | S_R)(1-P(c_k | S_R))\right) \right ]\}" /><br>
 
@@ -335,7 +335,7 @@ In summary, it attempts to find the minimum Gini impurity, where the lesser the 
 
 ### [ID3 algorithm](https://en.wikipedia.org/wiki/ID3_algorithm) 
 
-For the ID3 algorithm, it uses [Information Gain (IG)](https://victorzhou.com/blog/information-gain/) to determine the split and its branches. The one with the highest IG would be chosen to become the next branch to split from.
+For the ID3 algorithm, it uses [Information Gain (IG)](https://victorzhou.com/blog/information-gain/) (by applying the entropy metric) to determine the split and its branches. The one with the highest IG would be chosen to become the next branch to split from.
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}max_{(S_L,S_R \subset B)}\{ \sum_{k \subset B} P(c_k | B)log_2(P(c_k| B)) - \left [ \sum_{k \subset S_L} P(c_k|S_L)log_2(P(c_k|S_L)) + \sum_{k \subset S_R} P(c_k|S_R)log_2(P(c_k|S_R)) \right ] \}" /><br>
 
@@ -352,4 +352,4 @@ Feature importance is the decrease in node impurity weighted by the probability 
 
 ## Random Forest Classification
 
-...
+Similar to the [Random forest regression](https://github.com/oooookk7/machine-learning-a-to-z/wiki/Part-2:-Regression#random-forest-regression) except the majority vote classifies the new data point.
