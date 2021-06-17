@@ -363,7 +363,7 @@ Some terminologies to know:
 - **Branch/Sub-Tree**: Subsection of the entire tree.
 - **Parent and Child Node**: Parent node contains child nodes (sub-nodes of the parent node).
 
-For classification trees, it seeks to minimize the [Gini Impurity](https://bambielli.com/til/2017-10-29-gini-impurity), whereas the regression trees seek to minimize the [Residual Sum of Squares (RSS)](https://www.investopedia.com/terms/r/residual-sum-of-squares.asp) or [Mean Squared Error (MSE)](https://en.wikipedia.org/wiki/Mean_squared_error) (via [Least squares](https://en.wikipedia.org/wiki/Least_squares) method).
+For classification trees, it seeks to minimize using the [Gini Impurity](https://bambielli.com/til/2017-10-29-gini-impurity) metric, whereas the regression trees seek to minimize using the [Residual Sum of Squares (RSS)](https://www.investopedia.com/terms/r/residual-sum-of-squares.asp) or [Mean Squared Error (MSE)](https://en.wikipedia.org/wiki/Mean_squared_error) metric (via [Least squares](https://en.wikipedia.org/wiki/Least_squares) method).
 
 ### Algorithmic description
 
@@ -380,7 +380,7 @@ Where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}B" /> is
 Each iteration would start from the first element, and split into partitions <img src="https://latex.codecogs.com/svg.latex?\large\color{White}S_L" /> (left partition) and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}S_R" /> (right partition). Once it reaches the second last element, the iteration stops. It attempts to find the minimum sum of all RSS at each <img src="https://latex.codecogs.com/svg.latex?\large\color{White}i" /> data points in the current branch. In summary, the algorithm works like this,
 
 1. From the current branch (or the root if it's the first process), iterate them until the minimum RSS (or MSE) is found.
-2. Start partitioning them into 2 branches based on the point with the least RSS (hence the `min()`).
+2. Start partitioning them into 2 branches based on the point with the least RSS (or MSE) (hence the `min()`).
 3. Repeat step 1 to continue partitioning the branches until it is irreducible, in which the terminal nodes are the value of the single sample (or the average of the samples) itself.
 
 For a more graphical description, read [here](https://arifromadhan19.medium.com/regrssion-in-decision-tree-a-step-by-step-cart-classification-and-regression-tree-196c6ac9711e).
