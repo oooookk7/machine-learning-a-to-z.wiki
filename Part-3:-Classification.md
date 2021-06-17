@@ -320,9 +320,11 @@ This is useful for features that have boolean variables such as yes/no or succes
 
 ## Decision Tree Classification
 
+Similar to the [Decision Tree Regression](https://github.com/oooookk7/machine-learning-a-to-z/wiki/Part-2:-Regression#decision-tree-regression) algorithmic steps except for the difference in metrics and algorithm used.
+
 ### CART Algorithm
 
-For the CART algorithm, the steps are similar to the [Decision Tree Regression](https://github.com/oooookk7/machine-learning-a-to-z/wiki/Part-2:-Regression#decision-tree-regression) except a few exceptions where it uses the [Gini's Impurity](https://victorzhou.com/blog/gini-impurity/) metric to determine the split.
+For the CART algorithm, it uses the [Gini's Impurity](https://victorzhou.com/blog/gini-impurity/) metric to determine the split and its branches.
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}min_{(S_L,S_R \subset B)}\{1 - \left [ w_{S_L} \left( \sum_{i=1}^{N_{S_L}} \sum_{c_k \in S_L} P(c_k | S_L)(1-P(c_k | S_L)) \right ) + w_{S_R} \left (\sum_{j=(N_{S_L} + 1)}^{N_{B}}  \sum_{c_k \in S_R} P(c_k | S_R)(1-P(c_k | S_R))\right) \right ]\}" /><br>
 
