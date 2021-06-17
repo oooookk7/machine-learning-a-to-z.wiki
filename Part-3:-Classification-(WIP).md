@@ -322,14 +322,15 @@ This is useful for features that have boolean variables such as yes/no or succes
 
 For the CART algorithm, it is similar to the [Decision Tree Regression](https://github.com/oooookk7/machine-learning-a-to-z/wiki/Part-2:-Regression#decision-tree-regression), it splits the tree into partitions by instead uses the [Gini's Impurity](https://en.wikipedia.org/wiki/Decision_tree_learning#Gini_impurity) for each split partition and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}K" /> number of classes to classify to,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}min_{(R_1,R_2 \subset X)}\{w_{R_1} \left( \sum_{i=1}^{N_{R_1}} \sum_{k \in K(R_1)} p_k(1-p_k) \right ) + w_{R_2} \left (\sum_{j=(N_{R_1} + 1)}^{n} \sum_{k \in K(R_2)} p_k(1-p_k)\right) \}" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}min_{(R_1,R_2 \subset X)}\{w_{R_1} \left( \sum_{i=1}^{N_{R_1}} \sum_{k \in K(R_1)} P(k)(1-P(k)) \right ) + w_{R_2} \left (\sum_{j=(N_{R_1} + 1)}^{n} \sum_{k \in K(R_2)} P(k)(1-P(k))\right) \}" /><br>
 
-Where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}p_k"/> is the probability for class <img src="https://latex.codecogs.com/svg.latex?\large\color{White}k"/>, <img src="https://latex.codecogs.com/svg.latex?\large\color{White}K(R_1)"/> represents the total number of classes in <img src="https://latex.codecogs.com/svg.latex?\large\color{White}R_1"/>, <img src="https://latex.codecogs.com/svg.latex?\large\color{White}w_{R_1}"/> represents the weight for <img src="https://latex.codecogs.com/svg.latex?\large\color{White}R_1"/> partition for example.
+Where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}p_k"/> is the probability for class <img src="https://latex.codecogs.com/svg.latex?\large\color{White}k"/>, <img src="https://latex.codecogs.com/svg.latex?\large\color{White}K(R_1)"/> represents the total number of classes in <img src="https://latex.codecogs.com/svg.latex?\large\color{White}R_1"/>, <img src="https://latex.codecogs.com/svg.latex?\large\color{White}w_{R_1}"/> represents the weight for <img src="https://latex.codecogs.com/svg.latex?\large\color{White}R_1"/> partition (if present else `1`) for example.
 
 The final (or terminal) node should be the class label to which the new data point would be classified.
 
-For the [ID3 algorithm](https://en.wikipedia.org/wiki/ID3_algorithm), it uses [Information Gain (IG)](https://en.wikipedia.org/wiki/Information_gain_in_decision_trees) to determine the split and its branches. The one with the highest IG would be chosen to become the next 
+For the [ID3 algorithm](https://en.wikipedia.org/wiki/ID3_algorithm), it uses [Information Gain (IG)](https://en.wikipedia.org/wiki/Information_gain_in_decision_trees) to determine the split and its branches. The one with the highest IG would be chosen to become the next branch to split from.
 
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}max_{(R_1,R_2 \subset X)}\{w_{R_1} \left( \sum_{i=1}^{N_{R_1}} \sum_{k \in K(R_1)} p_k(1-p_k) \right ) + w_{R_2} \left (\sum_{j=(N_{R_1} + 1)}^{n} \sum_{k \in K(R_2)} p_k(1-p_k)\right) \}" /><br>
 
 ## Random Forest Classification
 
