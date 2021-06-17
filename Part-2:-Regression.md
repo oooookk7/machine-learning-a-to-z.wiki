@@ -371,9 +371,11 @@ For classification trees, it seeks to minimize the [Gini Impurity](https://bambi
 
 (Source: [James Le, 2018](https://www.datacamp.com/community/tutorials/decision-trees-R))
 
-The algorithm for each branch can be described as (where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}n" /> denotes the number of data set points),
+The algorithm for each branch can be described as,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}min_{(R_1, R_2)}\{\sum_{i=1}^{|R_1|} (x_i - E[R_1])^2 \ + \sum_{j=(|R_1| + 1)}^{n} (x_j - E[R_2])^2 \}" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}min_{(R_1, R_2)}\{\sum_{i=1}^{N_{R_1}} (x_i - {\mu}_{R_1})^2 \ + \sum_{j=(N_{R_1} + 1)}^{n} (x_j - {\mu}_{R_2})^2 \}" /><br>
+
+Where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}n" /> denotes the total number of data set points, <img src="https://latex.codecogs.com/svg.latex?\large\color{White}N_{R_1}" /> represents the number of data points in <img src="https://latex.codecogs.com/svg.latex?\large\color{White}R_1" /> and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}{\mu}_{R_1}" /> represents the mean of <img src="https://latex.codecogs.com/svg.latex?\large\color{White}R_1" /> for example.
 
 Each iteration would start from the first element, and split into partitions <img src="https://latex.codecogs.com/svg.latex?\large\color{White}R_1" /> (left partition) and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}R_2" /> (right partition). Once it reaches the second last element, the iteration stops. It attempts to find the minimum sum of all RSS at each <img src="https://latex.codecogs.com/svg.latex?\large\color{White}i" /> data points in the current branch. In summary, the algorithm works like this,
 
