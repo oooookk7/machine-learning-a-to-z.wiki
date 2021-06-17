@@ -272,9 +272,7 @@ In summary, the probability can be described in words as,
 
 Bayes’ theorem states the following relationship, given class variable <img src="https://latex.codecogs.com/svg.latex?\large\color{White}y_m" /> for class <img src="https://latex.codecogs.com/svg.latex?\large\color{White}m" /> and dependent features (<img src="https://latex.codecogs.com/svg.latex?\large\color{White}p"/> dimensions) vector <img src="https://latex.codecogs.com/svg.latex?\large\color{White}f_1, ..., f_p" />,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}P(y_m | f_1, ..., f_p) = \frac{P(y_m) \times P(f_1, ..., f_p | y_m)}{P(f_1, ..., f_p)}" /><br>
-
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}P(y_m | f_1, ..., f_p) = \frac{P(y_m) \times \prod_{i=1}^{p} P(f_i | y_m)}{P(f_1, ..., f_p)}" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}P(y_m | f_1, ..., f_p) = \frac{P(y_m) \times P(f_1, ..., f_p | y_m)}{P(f_1, ..., f_p)} = \frac{P(y_m) \times \prod_{i=1}^{p} P(f_i | y_m)}{P(f_1, ..., f_p)}" /><br>
 
 Since <img src="https://latex.codecogs.com/svg.latex?\large\color{White}P(f_1, ..., f_p)" /> is a constant given the input, we can approximate to get the following classification rule,
 
@@ -322,13 +320,15 @@ This is useful for features that have boolean variables such as yes/no or succes
 
 ## Decision Tree Classification
 
-Similar to the [Decision Tree Regression](https://github.com/oooookk7/machine-learning-a-to-z/wiki/Part-2:-Regression#decision-tree-regression), it splits the tree into partitions by instead uses the [Gini's Impurity](https://en.wikipedia.org/wiki/Decision_tree_learning#Gini_impurity) for each split partition and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}K" /> number of classes to classify to,
+For the CART algorithm, it is similar to the [Decision Tree Regression](https://github.com/oooookk7/machine-learning-a-to-z/wiki/Part-2:-Regression#decision-tree-regression), it splits the tree into partitions by instead uses the [Gini's Impurity](https://en.wikipedia.org/wiki/Decision_tree_learning#Gini_impurity) for each split partition and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}K" /> number of classes to classify to,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}min_{(R_1,R_2)}\{w_{R_1} \left ( \sum_{i=1}^{|R_1|} \sum_{k=1}^{K} p_k(1-p_k) \right ) \ + w_{R_2} \left (\sum_{j=(|R_1| + 1)}^{n} \sum_{k=1}^{K} p_k(1-p_k)\right ) \}" />
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}min_{(R_1,R_2 \subset X)}\{w_{R_1} \left( \sum_{i=1}^{N_{R_1}} \sum_{k \in K(R_1)} p_k(1-p_k) \right ) + w_{R_2} \left (\sum_{j=(N_{R_1} + 1)}^{n} \sum_{k \in K(R_2)} p_k(1-p_k)\right) \}" /><br>
 
-The <img src="https://latex.codecogs.com/svg.latex?\large\color{White}w_{R_1}"/> represents the weight for <img src="https://latex.codecogs.com/svg.latex?\large\color{White}R_1"/> partition for example.
+Where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}p_k"/> is the probability for class <img src="https://latex.codecogs.com/svg.latex?\large\color{White}k"/>, <img src="https://latex.codecogs.com/svg.latex?\large\color{White}K(R_1)"/> represents the total number of classes in <img src="https://latex.codecogs.com/svg.latex?\large\color{White}R_1"/>, <img src="https://latex.codecogs.com/svg.latex?\large\color{White}w_{R_1}"/> represents the weight for <img src="https://latex.codecogs.com/svg.latex?\large\color{White}R_1"/> partition for example.
 
-The final (or terminal) node should be the class label to which the new data point would be classified to.
+The final (or terminal) node should be the class label to which the new data point would be classified.
+
+For the [ID3 algorithm](https://en.wikipedia.org/wiki/ID3_algorithm), it uses [Information Gain (IG)](https://en.wikipedia.org/wiki/Information_gain_in_decision_trees) to determine the split and its branches. The one with the highest IG would be chosen to become the next 
 
 
 ## Random Forest Classification
