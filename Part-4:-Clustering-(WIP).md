@@ -54,3 +54,11 @@ Clustering is the task of dividing the data points into a number of groups (or c
 
 - **Grid-based Methods**: Data space is formulated into a finite number of cells to form a grid-like structure, and clustering operations are done on these grids ar fast and independent of the number of data points.
     - Examples include [STING (Statistical Information Grid)](https://www.coursera.org/lecture/cluster-analysis/5-5-sting-a-statistical-information-grid-approach-vuf0F) and [CLIQUE (CLustering In Quest)](https://www.coursera.org/lecture/cluster-analysis/5-6-clique-grid-based-subspace-clustering-AAHTA).
+
+## K-Means Clustering
+
+...
+
+## Agglomerative (Hierarchial) Clustering
+
+...
