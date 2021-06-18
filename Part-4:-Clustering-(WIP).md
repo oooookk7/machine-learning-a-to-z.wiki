@@ -211,3 +211,53 @@ The linkage criteria refer to how the distance between clusters is calculated du
 - **[Ward linkage](https://www.stat.cmu.edu/~cshalizi/350/lectures/08/lecture-08.pdf)**: Find the sum of squared differences for all data point in each cluster to make them into a cluster. Starts with the merged cluster sum squared differences (new mean derived from merge) subtracting the subsequent clusters sum squared differences.<br><br><img src="https://latex.codecogs.com/svg.latex?\large\color{White}L(\mathbf{R}, \mathbf{S}) = \left( \sum_{\mathbf{x} \subset (\mathbf{R} \cup \mathbf{S})} (\mathbf{x} - \mathbf{\mu}_{(\mathbf{R} \cup \mathbf{S})} )^2 \right ) - \left( \sum_{\mathbf{r} \subset \mathbf{R}} (\mathbf{r} - \mathbf{\mu}_{\mathbf{R}} )^2 \right ) - \left( \sum_{\mathbf{s} \subset \mathbf{S}} (\mathbf{s} - \mathbf{\mu}_{\mathbf{S}} )^2 \right )" /><br>
 
 
+## [DBScan Clustering](https://en.wikipedia.org/wiki/DBSCAN) 
+
+<img src="https://www.datanovia.com/en/wp-content/uploads/dn-tutorials/005-advanced-clustering/figures/023-dbscan-density-based-clustering-density-based-clustering-1.png" width="250" height="auto" />
+
+(Source: [Alboukadel Kassambara, n.d.](https://www.datanovia.com/en/lessons/dbscan-density-based-clustering-essentials/))
+
+Density-based spatial clustering of applications with noise (DBScan) is a density-based clustering algorithm that seeks areas in the data that have a high density of observations versus areas of data that are not very dense with observations. It is able to sort data into clusters of varying shapes well, is robust to outliers, and does not require the number of clusters to be specified beforehand.
+
+There are 2 parameters required,
+
+- **Epsilon**: The radius of the neighbouring circle to be created around each data point to check for density.
+- **Min Points**: The minimum number of data points required inside the neighbouring circle to be classified as a core point.
+
+### Algorithmic description
+
+<img src="https://miro.medium.com/max/5480/1*zbm_3K647rvNDmgL6HWUNQ.png" width="400" height="auto" />
+
+(Source: [Evan Lutins, 2017](https://elutins.medium.com/dbscan-what-is-it-when-to-use-it-how-to-use-it-8bd506293818))
+
+#### Classifying the type of Points
+
+It starts with every data point and creates a neighbouring circle of epsilon radius around it. These points are then classified into:
+
+- **Core point** (`>= min points`): The data point is classified as such if it contains at least the number of min points in its neighbouring circle.
+- **Border point** (`< min points` and `> 0`): If it has data points in its neighbouring circle but less than the required number of min points in its neighbouring circle.
+- **Noise point** (`= 0`): If there are no data points in its neighbouring circle.
+
+#### Reachability and Connectivity
+
+**Reachability** is when a data point can be accessed from another data point directly or indirectly. **Connectivity** is when 2 data points belong to the same cluster or not.
+
+<img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2020/03/db10.png" width="200" height="auto" />
+
+(Source: [Abhishek Sharma, 2020](https://www.analyticsvidhya.com/blog/2020/09/how-dbscan-clustering-works/))
+
+Point `X` is directly density-reachable from point `Y` if `Y` is a core point and if `X` belongs to and is within the neighbourhood of `Y`. In the example above, `X` is directly density-reachable from `Y`, but it is not true for the inverse.
+
+<img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2020/03/db11.png" width="330" height="auto" />
+
+(Source: [Abhishek Sharma, 2020](https://www.analyticsvidhya.com/blog/2020/09/how-dbscan-clustering-works/))
+
+Point `X` is density-reachable from point `Y` if there is a chain of points `Y > P1 > ... > Pn  > X` such that it is directly density-reachable from a core point in the chain (e.g. `P2 > X`). In the example above, `X` is density-reachable from `Y` from `Y > P3 > P2 > X`, but it is not true for the inverse.
+
+<img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2020/03/db12.png" width="330" height="auto" />
+
+(Source: [Abhishek Sharma, 2020](https://www.analyticsvidhya.com/blog/2020/09/how-dbscan-clustering-works/))
+
+Point `X` is density-connected from point `Y` if there exists a point `O` such that both `X` and `Y` are density-reachable from `O`. In the example above, both `X` and `Y` are density-reachable from `O` (from core points `A`, `B`, `O`) hence we can say `X` is density-connected from `Y`.
+
+Clusters are formed when data points are density-connected to each other.
