@@ -234,7 +234,7 @@ There are 2 parameters required,
 
 It starts with every data point and creates a neighbouring circle of epsilon radius around it. These points are then classified into:
 
-- **Core point** (`>= min points`): The data point is classified as such if it contains at least the number of min points in its neighbouring circle.
+- **Core point** (`>= min points`): The data point is classified as such if it contains at least the number of min points in its neighbouring circle (note that distance is calculated generally using [Euclidean distance](https://en.wikipedia.org/wiki/Euclidean_distance)).
 - **Border point** (`< min points` and `> 0`): If it has data points in its neighbouring circle but less than the required number of min points in its neighbouring circle.
 - **Noise point** (`= 0`): If there are no data points in its neighbouring circle.
 
