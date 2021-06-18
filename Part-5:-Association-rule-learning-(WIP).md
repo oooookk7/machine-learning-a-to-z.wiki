@@ -96,3 +96,5 @@ It is an algorithm that identifies the frequent individual items in the database
 ## F-P Growth Algorithm
 
 ...
+
+https://www.slideshare.net/wanaezwani/apriori-and-eclat-algorithm-in-association-rule-mining
