@@ -133,7 +133,7 @@ Hierarchical clustering algorithm groups similar objects into clusters, where it
 
 (Source: [Pulkit Sharma, 2019](https://www.analyticsvidhya.com/blog/2019/05/beginners-guide-hierarchical-clustering/))
 
-Considered as the bottom-up approach, by assigning each point to an individual cluster in this technique. Suppose there are 4 data points, then each data points are assigned to an individual clusters. Then at each iteration, the closest pair of clusters are merged, and this step is repeated until a single cluster is left.
+Considered as the bottom-up approach, by assigning each point to an individual cluster in this technique. Suppose there are 4 data points, then each data points are assigned to individual clusters. Then at each iteration, the closest pair of clusters are merged, and this step is repeated until a single cluster is left.
 
 This process of merging (or adding) clusters at each step is known as **additive hierarchical clustering**.
 
@@ -148,7 +148,7 @@ Considered as the bottom-up approach, it works in the opposite way of the agglom
 
 ### Algorithmic description
 
-In this description, we will be using the agglomerative approach. For an example of a data set with `5` data points,
+In this description, we will be using the agglomerative approach (and single link merging). For an example of a data set with `5` data points,
 
 <img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2019/05/Screenshot-from-2019-05-17-16-12-33.png" height="150" width="auto" />
 <img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2019/05/Screenshot-from-2019-05-15-14-46-36.png" height="150" width="auto" />
@@ -170,19 +170,44 @@ In this description, we will be using the agglomerative approach. For an example
 
 (Source: [Pulkit Sharma, 2019](https://www.analyticsvidhya.com/blog/2019/05/beginners-guide-hierarchical-clustering/) - _Step 4 progressing of merging clusters into a single cluster_)
 
+For Euclidean distance,
+
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}d(\mathbf{x}_i, \mathbf{x}_j) = \sqrt[2]{\sum_{k=1}^{K} (x_{(i,k)} - x_{(j,k)})^2}" /><br>
 
-1. Create the [proximity matrix](https://en.wikipedia.org/wiki/Distance_matrix) for data set for all data points in the data set <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{x}_i, \mathbf{x}_j \subseteq \mathbf{T}" />. This can be calculated using the [Euclidean distance](https://en.wikipedia.org/wiki/Euclidean_distance), where for 2 data points <img src="https://latex.codecogs.com/svg.latex?\large\color{White}d(\mathbf{x}_i, \mathbf{x}_j)" /> for <img src="https://latex.codecogs.com/svg.latex?\large\color{White}K" /> features.
+In summary,
+
+1. Create the [proximity matrix](https://en.wikipedia.org/wiki/Distance_matrix) for data set for all data points in the data set <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{x}_i, \mathbf{x}_j \subseteq \mathbf{T}" />. This can be calculated using the [Euclidean distance](https://en.wikipedia.org/wiki/Euclidean_distance) (or [Manhattan distance](https://en.wikipedia.org/wiki/Taxicab_geometry)), where for 2 data points <img src="https://latex.codecogs.com/svg.latex?\large\color{White}d(\mathbf{x}_i, \mathbf{x}_j)" /> for <img src="https://latex.codecogs.com/svg.latex?\large\color{White}K" /> features.
 2. Assign every data points to an individual cluster.
 3. Find the smallest distance in the proximity matrix and merge the data points. Then update the proximity matrix.
 4. Repeat step 3 until only a single cluster is left.
 
-From step 4, we can construct a [dendrogram](https://en.wikipedia.org/wiki/Dendrogram) to find the optimal number of clusters to choose,
+From step 4, we can construct a [dendrogram](https://en.wikipedia.org/wiki/Dendrogram) to find the **optimal number of clusters to choose**,
 
 <img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2019/05/Screenshot-from-2019-05-16-18-06-37.png" width="200" height="auto" />
 <img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2019/05/Screenshot-from-2019-05-16-18-10-06.png" width="200" height="auto" />
 <img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2019/05/Screenshot-from-2019-05-16-18-12-55.png" width="200" height="auto" />
 
-From this we can visualize the steps of the hierarchical clustering clearly, where the more the distance of the vertical lines in the dendrogram, the wider the distance between the clusters.
+From this, we can visualize the steps of the hierarchical clustering clearly, where the more the distance of the vertical lines in the dendrogram, the wider the distance between the clusters.
 
-Choosing the number of clusters will be the number of vertical lines intersected by the line draw using the threshold. In the example, since the red dotted line intersects `2` vertical lines, we will use `2` clusters instead.
+Choosing the number of clusters will be the number of vertical lines intersected by the line drawing using the threshold. In the example, since the red dotted line intersects `2` vertical lines, we will use `2` clusters instead.
+
+### Types of Linkage criteria
+
+<img src="https://miro.medium.com/max/1400/1*es5FXhkbEGXzYJbljM3kwA.png" width="200" height="auto" />
+<img src="https://miro.medium.com/max/1400/1*_MtnDQmsLh54vlRdo0BkcA.png" width="200" height="auto" />
+<img src="https://miro.medium.com/max/1400/1*3xyaBTEqkF7EH8I_0tqfXw.png" width="200" height="auto" />
+<img src="https://miro.medium.com/max/1028/1*oAKli0U57Z20-GNpcqy6AA.png" width="200" height="auto" />
+
+(Source: [Cory Maklin, 2019](https://towardsdatascience.com/machine-learning-algorithms-part-12-hierarchical-agglomerative-clustering-example-in-python-1e18e0075019) - _From left to right, Single linkage, Complete linkage, Average linkage, and Ward linkage_)
+
+The linkage criteria refer to how the distance between clusters is calculated during its merging process.
+
+- **Single linkage**: Find the minimum between each data point to make them into a cluster where<br><br><img src="https://latex.codecogs.com/svg.latex?\large\color{White}L(\mathbf{R}, \mathbf{S}) = min_{(\mathbf{r} \subset \mathbf{R}, \mathbf{s} \subset \mathbf{S})}\{d(\mathbf{r}, \mathbf{s})\}" /><br>
+
+- **Complete linkage**: Find the maximum between each data point to make them into a cluster where<br><br><img src="https://latex.codecogs.com/svg.latex?\large\color{White}L(\mathbf{R}, \mathbf{S}) = max_{(\mathbf{r} \subset \mathbf{R}, \mathbf{s} \subset \mathbf{S})}\{d(\mathbf{r}, \mathbf{s})\}" /><br>
+
+- **Average linkage**: Find the average for all data point in each cluster to make them into a cluster where<br><br><img src="https://latex.codecogs.com/svg.latex?\large\color{White}L(\mathbf{R}, \mathbf{S}) = \frac{1}{N_{\mathbf{R}} \times N_{\mathbf{S}}} \sum_{\mathbf{r} \subset \mathbf{R}} \sum_{\mathbf{s} \subset \mathbf{S}} d(\mathbf{r}, \mathbf{s})" /><br>
+
+- **Ward linkage**: Find the sum of squared differences for all data point in each cluster to make them into a cluster where<br><br><img src="https://latex.codecogs.com/svg.latex?\large\color{White}L(\mathbf{R}, \mathbf{S}) = \sum_{\mathbf{x} \subset (\mathbf{R} \cup \mathbf{S})} (\mathbf{x} - \mathbf{\mu}_{\mathbf{R}} )^2 + (\mathbf{x} - \mathbf{\mu}_{\mathbf{S}} )^2" /><br>
+
+
