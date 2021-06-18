@@ -324,7 +324,7 @@ Similar to the [Decision Tree Regression](https://github.com/oooookk7/machine-le
 
 ### CART Algorithm
 
-For the CART algorithm, it uses the [Gini's Impurity](https://victorzhou.com/blog/gini-impurity/) metric to determine the split and its branches.
+For the CART algorithm, it uses the [Gini's Impurity](https://victorzhou.com/blog/gini-impurity/) metric to determine the split and its branches (uses [Eucleadian distance](https://en.wikipedia.org/wiki/Euclidean_distance) to calculuate distance).
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}min_{(S_L,S_R \subset B)}\{1 - \left [ w_{S_L} \left( \sum_{i=1}^{N_{S_L}} \sum_{c_k \in S_L} P(c_k | S_L)(1-P(c_k | S_L)) \right ) + w_{S_R} \left (\sum_{j=(N_{S_L} + 1)}^{N_{B}}  \sum_{c_k \in S_R} P(c_k | S_R)(1-P(c_k | S_R))\right) \right ]\}" /><br>
 
@@ -337,7 +337,7 @@ In summary, it attempts to find the minimum Gini impurity, where the lesser the 
 
 ### [ID3 algorithm](https://en.wikipedia.org/wiki/ID3_algorithm) 
 
-For the ID3 algorithm, it uses [Information Gain (IG)](https://victorzhou.com/blog/information-gain/) (by applying the entropy metric) to determine the split and its branches. The one with the highest IG would be chosen to become the next branch to split from.
+For the ID3 algorithm, it uses [Information Gain (IG)](https://victorzhou.com/blog/information-gain/) (by applying the entropy metric) to determine the split and its branches (uses [Eucleadian distance](https://en.wikipedia.org/wiki/Euclidean_distance) to calculate distance). The one with the highest IG would be chosen to become the next branch to split from.
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}max_{(S_L,S_R \subset B)}\{ \sum_{k \subset B} P(c_k | B)log_2(P(c_k| B)) - \left [ \sum_{k \subset S_L} P(c_k|S_L)log_2(P(c_k|S_L)) + \sum_{k \subset S_R} P(c_k|S_R)log_2(P(c_k|S_R)) \right ] \}" /><br>
 
