@@ -53,7 +53,7 @@ Clustering is the task of dividing the data points into a number of groups (or c
     - Examples include [k-means](https://en.wikipedia.org/wiki/K-means_clustering) and [CLARANS (Clustering Large Applications based upon Randomized Search)](https://medium.com/analytics-vidhya/partitional-clustering-using-clarans-method-with-python-example-545dd84e58b4).
 
 - **Grid-based Methods**: Data space is formulated into a finite number of cells to form a grid-like structure, and clustering operations are done on these grids ar fast and independent of the number of data points.
-    - Examples include [STING (Statistical Information Grid)](https://www.coursera.org/lecture/cluster-analysis/5-5-sting-a-statistical-information-grid-approach-vuf0F) and [CLIQUE (CLustering In Quest)](https://www.coursera.org/lecture/cluster-analysis/5-6-clique-grid-based-subspace-clustering-AAHTA).
+    - Examples include [STING (Statistical Information Grid)](https://www.coursera.org/lecture/cluster-analysis/5-5-sting-a-statistical-information-grid-approach-vuf0F) and [CLIQUE (CLustering In Quest)](https://www.coursera.org/lecture/cluster-analysis/5-6-clique-grid-based-subspace-clustering-AAHTA) (for its implementation in python [read here](https://www.programmersought.com/article/54505340232/)).
 
 ## [K-Means Clustering](https://en.wikipedia.org/wiki/K-means_clustering)
 
