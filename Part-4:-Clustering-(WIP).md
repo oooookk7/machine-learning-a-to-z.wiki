@@ -86,6 +86,18 @@ In summary, the algorithm works like this,
 3. Repeat step 2 until all data points are assigned.
 4. Repeat step 1 and 3 for several iterations and choose the assigned clusters with the least variance within each cluster.
 
+### Choosing the right K
+
+As the number of clusters we choose for a given dataset is not random, we would need to find out the right number of clusters that we should choose. Since each cluster is formed by calculating and comparing the distances of data points within its cluster centroid, we can use the Within-Cluster-Sum-of-Squares (WCSS) to find the right number of clusters.
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}WCSS = \sum_{C_k \subseteq T} (\sum_{x \subseteq C_k} (x - x_k)^2 )" />
+
+Where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}T" /> is the set of all clusters, and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}x_k" /> the centroid data point of the cluster <img src="https://latex.codecogs.com/svg.latex?\large\color{White}C_k" />.
+
+The idea is to minimize the sum and to find the right threshold value, the Elbow point graph can be used to find the optimum value for <img src="https://latex.codecogs.com/svg.latex?\large\color{White}K" />, by randomly initialising the k-means algorithm for a range of <img src="https://latex.codecogs.com/svg.latex?\large\color{White}K" /> values which we will plot it against the WCSS for each <img src="https://latex.codecogs.com/svg.latex?\large\color{White}K" /> value.
+
+Generally, the optimum value for <img src="https://latex.codecogs.com/svg.latex?\large\color{White}K" /> is `5`, as the drop is minimal starting from `5` for the WCSS. 
+
 ### [k-means++](https://en.wikipedia.org/wiki/K-means%2B%2B)
 
 <img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2019/08/Screenshot-from-2019-08-09-12-21-431.png" width="150" height="auto" />
@@ -99,9 +111,9 @@ In summary, the algorithm works like this,
 
 As an extension of the original k-means algorithm, it does not choose the centroid randomly but rather uniformly,
 
-1. Choose the first cluster centroid <img src="https://latex.codecogs.com/svg.latex?\large\color{White}x_c"/> at random from the data points that we want to cluster.
-2. Compute the distance <img src="https://latex.codecogs.com/svg.latex?\large\color{White}d(x_c)"/> of each data point <img src="https://latex.codecogs.com/svg.latex?\large\color{White}x"/> from first cluster center.
-3. Choose the new cluster centroid from the data points that has the probability of <img src="https://latex.codecogs.com/svg.latex?\large\color{White}x"/> being proportional to the distance <img src="https://latex.codecogs.com/svg.latex?\large\color{White}d(x_c)^2"/>.
+1. Choose the first cluster centroid <img src="https://latex.codecogs.com/svg.latex?\large\color{White}x_k"/> at random from the data points that we want to cluster.
+2. Compute the distance <img src="https://latex.codecogs.com/svg.latex?\large\color{White}d(x_k)"/> of each data point <img src="https://latex.codecogs.com/svg.latex?\large\color{White}x"/> from first cluster center.
+3. Choose the new cluster centroid from the data points that has the probability of <img src="https://latex.codecogs.com/svg.latex?\large\color{White}x"/> being proportional to the distance <img src="https://latex.codecogs.com/svg.latex?\large\color{White}d(x_k)^2"/>.
 3. Repeat steps 2 and 3 until all <img src="https://latex.codecogs.com/svg.latex?\large\color{White}K"/> clusters have been choosen.
 
 ## Agglomerative (Hierarchial) Clustering
