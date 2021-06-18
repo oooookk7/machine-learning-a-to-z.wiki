@@ -371,7 +371,7 @@ For classification trees, it seeks to minimize using the [Gini Impurity](https:/
 
 (Source: [James Le, 2018](https://www.datacamp.com/community/tutorials/decision-trees-R))
 
-The algorithm for each branch can be described as,
+The algorithm for each branch can be described as (uses [Eucleadian distance](https://en.wikipedia.org/wiki/Euclidean_distance) to calculuate distance),
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}min_{(S_L, S_R \subset B)}\{\sum_{x \subset S_L} (x - {\mu}_{S_L})^2 \ + \sum_{x \subset S_R} (x - {\mu}_{S_R})^2 \}" /><br>
 
