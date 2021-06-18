@@ -195,8 +195,8 @@ Choosing the number of clusters will be the number of vertical lines intersected
 
 <img src="https://miro.medium.com/max/1400/1*es5FXhkbEGXzYJbljM3kwA.png" width="200" height="auto" />
 <img src="https://miro.medium.com/max/1400/1*_MtnDQmsLh54vlRdo0BkcA.png" width="200" height="auto" />
-<img src="https://miro.medium.com/max/1400/1*3xyaBTEqkF7EH8I_0tqfXw.png" width="200" height="auto" />
-<img src="https://miro.medium.com/max/1028/1*oAKli0U57Z20-GNpcqy6AA.png" width="200" height="auto" />
+<img src="https://miro.medium.com/max/1400/1*3xyaBTEqkF7EH8I_0tqfXw.png" width="215" height="auto" />
+<img src="https://miro.medium.com/max/1028/1*oAKli0U57Z20-GNpcqy6AA.png" width="250" height="auto" />
 
 (Source: [Cory Maklin, 2019](https://towardsdatascience.com/machine-learning-algorithms-part-12-hierarchical-agglomerative-clustering-example-in-python-1e18e0075019) - _From left to right, Single linkage, Complete linkage, Average linkage, and Ward linkage_)
 
