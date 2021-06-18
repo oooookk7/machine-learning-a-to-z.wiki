@@ -88,7 +88,7 @@ In summary, the algorithm works like this,
 
 ### Choosing the right K
 
-As the number of clusters we choose for a given dataset is not random, we would need to find out the right number of clusters that we should choose. Since each cluster is formed by calculating and comparing the distances of data points within its cluster centroid, we can use the Within-Cluster-Sum-of-Squares (WCSS) to find the right number of clusters.
+As the number of clusters we choose for a given dataset is not random, we would need to find out the right number of clusters that we should choose. Since each cluster is formed by calculating and comparing the distances of data points within its cluster centroid, we can use the [Within-Cluster-Sum-of-Squares (WCSS)](https://analyticsindiamag.com/beginners-guide-to-k-means-clustering/) to find the right number of clusters.
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}WCSS = \sum_{C_k \subseteq T} (\sum_{x \subseteq C_k} (x - x_k)^2 )" />
 
