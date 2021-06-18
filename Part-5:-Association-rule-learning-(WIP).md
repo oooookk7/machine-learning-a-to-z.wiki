@@ -91,3 +91,8 @@ It is an algorithm that identifies the frequent individual items in the database
 
 ## [ECLAT Algorithm](https://www.geeksforgeeks.org/ml-eclat-algorithm)
 
+...
+
+## F-P Growth Algorithm
+
+...
