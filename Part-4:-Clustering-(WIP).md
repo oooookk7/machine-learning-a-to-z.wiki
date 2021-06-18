@@ -116,6 +116,73 @@ As an extension of the original k-means algorithm, it does not choose the centro
 3. Choose the new cluster centroid from the data points that has the probability of <img src="https://latex.codecogs.com/svg.latex?\large\color{White}x"/> being proportional to the distance <img src="https://latex.codecogs.com/svg.latex?\large\color{White}d(x_k)^2"/>.
 3. Repeat steps 2 and 3 until all <img src="https://latex.codecogs.com/svg.latex?\large\color{White}K"/> clusters have been choosen.
 
-## Agglomerative (Hierarchial) Clustering
+## [Hierarchical Clustering](https://en.wikipedia.org/wiki/Hierarchical_clustering)
 
-...
+<img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2019/05/Screenshot-from-2019-05-15-13-10-32.png" width="150" height="auto" />
+<img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2019/05/Screenshot-from-2019-05-15-13-11-28.png" width="150" height="auto" />
+<img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2019/05/Screenshot-from-2019-05-15-13-12-35.png" width="150" height="auto" />
+
+(Source: [Pulkit Sharma, 2019](https://www.analyticsvidhya.com/blog/2019/05/beginners-guide-hierarchical-clustering/))
+
+Hierarchical clustering algorithm groups similar objects into clusters, where it builds a hierarchy of clusters, and each cluster is distinct from each other and data points within each cluster are broadly similar to each other.
+
+### Agglomerative approach
+
+<img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2019/05/Screenshot-from-2019-05-15-13-11-28.png" width="150" height="auto" />
+<img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2019/05/Screenshot-from-2019-05-15-13-31-06.png" width="150" height="auto" />
+
+(Source: [Pulkit Sharma, 2019](https://www.analyticsvidhya.com/blog/2019/05/beginners-guide-hierarchical-clustering/))
+
+Considered as the bottom-up approach, by assigning each point to an individual cluster in this technique. Suppose there are 4 data points, then each data points are assigned to an individual clusters. Then at each iteration, the closest pair of clusters are merged, and this step is repeated until a single cluster is left.
+
+This process of merging (or adding) clusters at each step is known as **additive hierarchical clustering**.
+
+### Divisive approach
+
+<img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2019/05/Screenshot-from-2019-05-15-13-12-35.png" width="150" height="auto" />
+<img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2019/05/Screenshot-from-2019-05-15-13-11-28.png" width="150" height="auto" />
+
+(Source: [Pulkit Sharma, 2019](https://www.analyticsvidhya.com/blog/2019/05/beginners-guide-hierarchical-clustering/))
+
+Considered as the bottom-up approach, it works in the opposite way of the agglomerative approach. It starts with a single cluster and assigns all points to the cluster. At each iteration, we split the farthest point in the cluster and repeat this process until each cluster contains a single data point.
+
+### Algorithmic description
+
+In this description, we will be using the agglomerative approach. For an example of a data set with `5` data points,
+
+<img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2019/05/Screenshot-from-2019-05-17-16-12-33.png" height="150" width="auto" />
+<img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2019/05/Screenshot-from-2019-05-15-14-46-36.png" height="150" width="auto" />
+
+(Source: [Pulkit Sharma, 2019](https://www.analyticsvidhya.com/blog/2019/05/beginners-guide-hierarchical-clustering/) - _Step 1 of creating the proximity matrix_)
+
+<img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2019/05/Screenshot-from-2019-05-15-14-54-20.png" width="230" height="auto" />
+
+(Source: [Pulkit Sharma, 2019](https://www.analyticsvidhya.com/blog/2019/05/beginners-guide-hierarchical-clustering/) - _Step 2 assign each data point to an individual cluster_)
+
+<img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2019/05/Screenshot-from-2019-05-15-14-57-30.png" height="150" width="auto" />
+<img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2019/05/Screenshot-from-2019-05-15-14-58-11.png" width="230" height="auto" />
+<img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2019/05/Screenshot-from-2019-05-15-14-59-19.png" height="150" width="auto" />
+<img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2019/05/Screenshot-from-2019-05-15-15-01-11.png" height="150" width="auto" />
+
+(Source: [Pulkit Sharma, 2019](https://www.analyticsvidhya.com/blog/2019/05/beginners-guide-hierarchical-clustering/) - _Step 3 of merging individual clusters from the proximity matrix_)
+
+<img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2019/05/Screenshot-from-2019-05-15-15-03-17.png" width="230" height="auto" />
+
+(Source: [Pulkit Sharma, 2019](https://www.analyticsvidhya.com/blog/2019/05/beginners-guide-hierarchical-clustering/) - _Step 4 progressing of merging clusters into a single cluster_)
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}d(\mathbf{x}_i, \mathbf{x}_j) = \sqrt[2]{\sum_{k=1}^{K} (x_{(i,k)} - x_{(j,k)})^2}" /><br>
+
+1. Create the [proximity matrix](https://en.wikipedia.org/wiki/Distance_matrix) for data set for all data points in the data set <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{x}_i, \mathbf{x}_j \subseteq \mathbf{T}" />. This can be calculated using the [Euclidean distance](https://en.wikipedia.org/wiki/Euclidean_distance), where for 2 data points <img src="https://latex.codecogs.com/svg.latex?\large\color{White}d(\mathbf{x}_i, \mathbf{x}_j)" /> for <img src="https://latex.codecogs.com/svg.latex?\large\color{White}K" /> features.
+2. Assign every data points to an individual cluster.
+3. Find the smallest distance in the proximity matrix and merge the data points. Then update the proximity matrix.
+4. Repeat step 3 until only a single cluster is left.
+
+From step 4, we can construct a [dendrogram](https://en.wikipedia.org/wiki/Dendrogram) to find the optimal number of clusters to choose,
+
+<img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2019/05/Screenshot-from-2019-05-16-18-06-37.png" width="200" height="auto" />
+<img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2019/05/Screenshot-from-2019-05-16-18-10-06.png" width="200" height="auto" />
+<img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2019/05/Screenshot-from-2019-05-16-18-12-55.png" width="200" height="auto" />
+
+From this we can visualize the steps of the hierarchical clustering clearly, where the more the distance of the vertical lines in the dendrogram, the wider the distance between the clusters.
+
+Choosing the number of clusters will be the number of vertical lines intersected by the line draw using the threshold. In the example, since the red dotted line intersects `2` vertical lines, we will use `2` clusters instead.
