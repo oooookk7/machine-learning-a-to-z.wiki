@@ -260,4 +260,8 @@ Point `X` is density-reachable from point `Y` if there is a chain of points `Y >
 
 Point `X` is density-connected from point `Y` if there exists a point `O` such that both `X` and `Y` are density-reachable from `O`. In the example above, both `X` and `Y` are density-reachable from `O` (from core points `A`, `B`, `O`) hence we can say `X` is density-connected from `Y`.
 
-Clusters are formed when data points are density-connected to each other.
+<img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2020/03/db26.png" width="330" height="auto" />
+
+(Source: [Abhishek Sharma, 2020](https://www.analyticsvidhya.com/blog/2020/09/how-dbscan-clustering-works/))
+
+Clusters are formed when data points are density-connected to each other. Notice that noise points are ignored and aren't part of the cluster.
