@@ -31,13 +31,13 @@ By definition,
 
 #### Support
 
-Support is an indication of how frequently an item set appears in the database.
+Support is an indication of how frequently an itemset appears in the database.
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}supp(X) = \frac{|\{X \subseteq T\}|}{|T|}" /><br>
 
 To interpret it, we are finding the number of transactions <img src="https://latex.codecogs.com/svg.latex?\large\color{White}t_m" /> that contains all items of <img src="https://latex.codecogs.com/svg.latex?\large\color{White}X" />.
 
-Based on the example data set, the item set <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\{beer,diapers\}" /> has a support of `1/5 = 0.2` since it occurs in `20%` of all transactions.
+Based on the example data set, the itemset <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\{beer,diapers\}" /> has a support of `1/5 = 0.2` since it occurs in `20%` of all transactions.
 
 #### Confidence
 
@@ -71,10 +71,23 @@ Based on the example data set, the rule <img src="https://latex.codecogs.com/svg
 
 ### Types of Algorithms
 
-- **Apriori Algorithm**: Uses frequent data sets to generate association rules, and designed to work on databases that contains transactions. This algorithm uses [breadth-first search (BFS)](https://en.wikipedia.org/wiki/Breadth-first_search) and hash tree to calculate the item set efficiently.
+- **Apriori Algorithm**: Uses frequent data sets to generate association rules, and designed to work on databases that contain transactions. This algorithm uses [breadth-first search (BFS)](https://en.wikipedia.org/wiki/Breadth-first_search) and hash tree to calculate the itemset efficiently.
    - Mainly used for market basket analysis to understand products that can be bought together, or healthcare field to find drug reactions for patients.
 
-- **Eclat Algorithm**: Stands for Equivalence Class Transformation, it uses a [Depth-first search (DFS)](https://en.wikipedia.org/wiki/Depth-first_search) to find frequent item sets in a transaction database.
+- **Eclat Algorithm**: Stands for Equivalence Class Transformation, it uses a [Depth-first search (DFS)](https://en.wikipedia.org/wiki/Depth-first_search) to find frequent itemsets in a transaction database.
    - Performs faster execution than Apriori algorithm.
 
 - **F-P Growth Algorithm**: Stands for Frequent Pattern, it is the improved version of the Apriori algorithm, and represents the database in the form of a tree structure known as a frequent pattern or tree, which purpose is to extract the most frequent patterns.
+
+## [Apriori Algorithm](https://en.wikipedia.org/wiki/Apriori_algorithm)
+
+It is an algorithm that identifies the frequent individual items in the database and extends them to larger item sets as long as these itemsets appear sufficiently often in the database. The frequent itemsets can be used to determine association rules which highlight general trends in the database (e.g. market basket analysis).
+
+### Algorithmic description
+
+<img src="https://slidetodoc.com/presentation_image_h/27a207aa7aa6e34fc47202a00291c1cc/image-4.jpg" width="450" height="auto" />
+
+(Source: ["Apriori Algorithm Apriori A Candidate Generation Test Approach", n.d.](https://slidetodoc.com/apriori-algorithm-apriori-a-candidate-generation-test-approach/))
+
+## [ECLAT Algorithm](https://www.geeksforgeeks.org/ml-eclat-algorithm)
+
