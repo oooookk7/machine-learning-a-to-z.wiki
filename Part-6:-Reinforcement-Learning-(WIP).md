@@ -14,22 +14,71 @@ Now let's formalize the above example, where the **problem statement** is to wal
 
 ### Why does it differ from Supervised and Unsupervised learning?
 
+<img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2017/01/12040633/ml_types.png" width="350" height="auto" />
+
+(Source: [Faizan Shaikh, 2017](https://www.analyticsvidhya.com/blog/2017/01/introduction-to-reinforcement-learning-implementation/))
+
 In supervised learning, there is an external "supervisor" who shares with the agent on who to complete the task, but for reinforcement learning, there are problems which are combinations of subtasks that the agent can perform to achieve the objective. Although there is a mapping between input and output, it differs as reinforcement learning provides a reward function that acts as feedback as opposed to supervised learning.
 
 In unsupervised learning, there isn't a mapping from input to output, and the unsupervised learning algorithm objective is to find patterns in the data set, whereas reinforcement learning is about building a "knowledge graph" based on the constant feedback received from the reward function (positive or negative).
 
-### Terms in Reinforcement learning
+### Key Terms and Elements
+
+<img src="https://www.researchgate.net/profile/Tobias-Sommer-2/publication/261441730/figure/fig4/AS:756978028646401@1557489034768/Illustration-of-risk-sensitive-Q-learning-cf-Algorithm-1-The-value-function-Qs-a.png" width="330" height="auto" />
+
+(Source: [Tobias Sommer et., 2014](https://www.researchgate.net/figure/Illustration-of-risk-sensitive-Q-learning-cf-Algorithm-1-The-value-function-Qs-a_fig4_261441730))
+
+These are the key terms,
 
 - **Agent**: Entity that perceives and explores the environment and acts upon it.
+
 - **Environment**: Situation in which the agent is present or surrounded by and learns from. It is assumed as a stochastic environment which means it is random in nature.
+
 - **Action**: Actions that are moves taken by the agent within the environment.
+
 - **State**: Situation returned by the environment after each action taken by the agent.
-- **Reward**: Feedback returned to the agent from the environment to evaluate the action of the agent.
-- **Policy**: Strategy applied by the agent for the next action based on the current state.
-- **Value**: Expected long-term return with discount factor opposed to the short-term reward.
+
+- **Reward**: Feedback returned to the agent from the environment to evaluate the action of the agent. 
+
+- **Policy**: Strategy applied by the agent for the next action based on the current state. It alone defines the behavior of the agent and can be a simple function, or a lookup table, or general computation as a search process.
+
+- **Value**: Expected long-term return with discount factor opposed to the short-term reward. 
+
+- **Value function**: Gives information about how good the situation and action are and how much reward an agent can expect. It is based on the remembered rewarded states taken and specifies the good state and action for the future. The value function depends on the reward, as without it there would be no value. The goal of estimating values is to achieve more rewards.
+
 - **Q-Value**: Similar to Value but takes an additional parameter (e.g. current action).
-- *Discount**: Extra factor to reduce long-term reward (e.g. if the agent is a robot, there could be a probability the robot is switched off, so the robot would be short-sighted and would not be able to optimize the sum reward but the discounted sum reward).
+
+- **Discount**: Extra factor to reduce long-term reward (e.g. if the agent is a robot, there could be a probability the robot is switched off, so the robot would be short-sighted and would not be able to optimize the sum reward but the discounted sum reward).
+
+- **Model**: Mimics the behavior of the environment. Inferences can be made on how the environment will behave with the help of the model. If a state and an action are given, the model can predict the next state and reward. It is used for planning, to provide a way to take a course of action by considering all future situations before actually experiencing those situations. Note that all learnings do not necessarily approach with a model.
+
+
+### Approaches in Implementation
+
+There are mainly three ways to implement reinforcement-learning in ML, which are:
+
+1. **Value-based**: The approach is to find the optimal value function that gives the maximum value at a state under any policy, which the agent expects the long-term return at any state(s) under its policy.
+
+2. **Policy-based**: The approach is to find the optimal policy that gives the maximum future rewards without using the value function. The agent tries to apply such a policy that the action performed in each step helps to maximize the future reward. There are mainly two types of policy,
+
+    - Deterministic (Determined): The same action is produced by the policy at any state.
+    - Stochastic (Random): Probability determines the produced action.
+
+3. **Model-based**: The approach is to use a virtual model created for the environment, and let the agent explore the environment to learn it.
+
+
+### [Multi-Armed Bandit](https://en.wikipedia.org/wiki/Multi-armed_bandit)
 
 
 
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}k" />
 
+
+## Upper-Confidence Bound
+
+...
+
+
+## Thompson Sampling
+
+...
