@@ -102,7 +102,7 @@ Let's use an example data set,
 | 5 | 1 | 1 | 1 | 0 | 1 |
 | 6 | 1 | 1 | 1 | 1 | 0 |
 
-Suppose we set the support threshold to `50%` and maximum length (or combination) to `3` (_**Note** that in this example, we are demonstrating using the support threshold, where in reality, confidence and lift thresholds are also considered during the removal process_),
+Suppose we set the support threshold to `50%` and maximum length (or combination) to `3` and minimum length to `2`  (_**Note** that in this example, we are demonstrating using the support threshold, where in reality, confidence and lift thresholds are also considered during the removal process_),
 
 For **Step 1**, create a frequency table of all the items that occur in all the transactions.
 
@@ -209,7 +209,7 @@ Using the same data set from the Apriori description, we restructure the matrix 
 | 5 | O, P, B, Be |
 | 6 | O, P, B, M |
 
-We generate the following combinations, suppose we have a minimum combination of `3`,
+We generate the following combinations, suppose we have a maximum combination of `3` and a minimum combination of `2`,
 
 | Itemset | Transaction IDs |
 | -- | -- |
@@ -230,7 +230,7 @@ We generate the following combinations, suppose we have a minimum combination of
 | {O,B,Be} | 5 |
 | {P,B,Be} | 5 |
 
-Then using the same threshold level of `50%` (_Note that ECLAT only uses support threshold unlike Apriori which uses several threshold during the removal process_), we get,
+Then using the same support threshold level of `50%` (_Note that ECLAT only uses support threshold unlike Apriori which uses several thresholds during the removal process_), we get,
 
 | Itemset | Transaction IDs |
 | -- | -- |
@@ -240,7 +240,7 @@ Then using the same threshold level of `50%` (_Note that ECLAT only uses support
 | {P,M} | 2, 4, 6 |
 | {O,P,B} | 1, 5, 6 |
 
-The general idea of the algorithm is similar to the Apriori algorithm, except the structure of how the search works is different.
+The general idea of the algorithm is similar to the Apriori algorithm, except the structure of how the search works are different.
 
 ### Hash Trees
 
