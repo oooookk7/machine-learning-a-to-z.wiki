@@ -262,6 +262,13 @@ Amongst all three of the algorithms, it is considered the most computationally e
 
 ### Algorithmic description
 
+<img src="https://miro.medium.com/max/1400/1*Khll__rOcuyvXhOU-QXtOA.png" width="400" height="auto" />
+<img src="https://miro.medium.com/max/1400/1*8eZrEEkQyf4oVkdHkXZz5w.gif" width="400" height="auto" />
+<img src="https://miro.medium.com/max/1400/1*vyKteK2XPKY01KOfqmqGOQ.gif" width="400" height="auto" />
+<img src="https://miro.medium.com/max/4800/1*yXj_QuECyqdblrLoUO2gIg.png" width="400" height="auto" />
+
+(Source: [Andrewngai, 2020](https://towardsdatascience.com/understand-and-build-fp-growth-algorithm-in-python-d8b989bab342))
+
 Using the same data set from the Apriori description, we re-order the matrix frequency table in descending order,
 
 | Item | Frequency (No. of transactions) |
