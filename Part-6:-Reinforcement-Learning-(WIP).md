@@ -69,7 +69,7 @@ There are mainly three ways to implement reinforcement-learning in ML, which are
 3. **[Model-based](https://jonathan-hui.medium.com/rl-model-based-reinforcement-learning-3c2b6f0aa323)**: The approach is to use a virtual model created for the environment, and let the agent explore the environment to learn it.
     - Examples are the [AlphaGo model](https://deepmind.com/research/case-studies/alphago-the-story-so-far) and [Dyna-Q algorithm](https://ranko-mosic.medium.com/online-planning-agent-dyna-q-algorithm-and-dyna-maze-example-sutton-and-barto-2016-7ad84a6dc52b).
 
-## Markov decision process (MDP)
+## [Markov decision process (MDP)](https://en.wikipedia.org/wiki/Markov_decision_process)
 
 <img src="https://miro.medium.com/max/1502/1*ioi8f7jSzmpWzkSu-XwsJw.png" width="400" height="auto" />
 
