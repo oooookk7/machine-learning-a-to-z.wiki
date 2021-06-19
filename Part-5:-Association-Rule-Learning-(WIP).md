@@ -155,7 +155,9 @@ Then finding the frequency for these two itemsets gives,
 | {O,P,B} | 3 |
 | {P,B,M} | 2 |
 
-Then applying the threshold again, we should derive {O,P,B} as a significant itemset, which means that this set of 3 items was purchased most frequently. The end result should look like this,
+Then applying the threshold again, we should derive {O,P,B} as a significant itemset, which means that this set of 3 items was purchased most frequently. 
+
+Combined with the set items of length 2, the end result should look like this,
 
 | Itemset | Frequency (No. of transactions) |
 | -- | -- |
@@ -188,7 +190,7 @@ The associated rules are stored in a [Hash Tree](https://en.wikipedia.org/wiki/T
 (Source: [Blake Matheny, 2007](https://en.wikipedia.org/wiki/Breadth-first_search))
 
 
-## [ECLAT Algorithm](https://www.i2tutorials.com/machine-learning-tutorial/eclat-algorithm/)
+## [ECLAT Algorithm](https://medium.com/analytics-vidhya/eclat-association-rule-is-very-easy-you-know-71c8a992b36b)
 
 Abbreviated as Equivalence Class clustering and bottom-up LAttice Transversal (ECLAT) algorithm, it finds frequent itemsets in a transaction or database and is known to be one of the best methods of ARL. It uses Depth-First Search (DFS) compared to Apriori which uses Breadth-First Search (BFS), and represents data in a vertical manner, unlike Apriori which represents in a horizontal pattern.
 
@@ -200,14 +202,12 @@ Abbreviated as Equivalence Class clustering and bottom-up LAttice Transversal (E
 
 Using the same data set from the Apriori description, we restructure the matrix like this for easier reference,
 
-| Transaction ID | Items |
-| -- | -- |
-| 1 | O, P, B |
-| 2 | P, B, M |
-| 3 | M, Be |
-| 4 | O, P, M |
-| 5 | O, P, B, Be |
-| 6 | O, P, B, M |
+| Item | Transaction IDs |
+| O | 1, 4, 5, 6 |
+| P | 1, 2, 4, 5, 6 |
+| B | 1, 2, 5, 6 |
+| M | 2, 3, 4, 6 |
+| Be | 3, 5 |
 
 We generate the following combinations, suppose we have a maximum combination of `3` and a minimum combination of `2`,
 
@@ -230,7 +230,7 @@ We generate the following combinations, suppose we have a maximum combination of
 | {O,B,Be} | 5 |
 | {P,B,Be} | 5 |
 
-Then using the same support threshold level of `50%` (_Note that ECLAT only uses support threshold unlike Apriori which uses several thresholds during the removal process_), we get,
+Then using the same support threshold level of `50%` (_Note that ECLAT only uses support threshold unlike Apriori which uses several thresholds during the removal process_), we get the end result,
 
 | Itemset | Transaction IDs |
 | -- | -- |
@@ -253,6 +253,8 @@ Similar to the Apriori algorithm, the associated rules are stored in a hash tree
 
 ## F-P Growth Algorithm
 
-...
+F-P growth algorithm uses data organized by horizontal layout.
 
-https://www.slideshare.net/wanaezwani/apriori-and-eclat-algorithm-in-association-rule-mining
+The first pass sorts all items in the order of their occurrence in the database (in all transactions). The second pass iterates line by line through the list of transactions and for each transaction it sorts the elements by order and introduces them as nodes of a tree grown in-depth. These nodes start with a count value of `1`, and continuing the iterations, new nodes could be added to the tree and the count values may increase. The tree can be pruned by removing nodes that have a count value inferior to the minimum threshold occurrence, and the final remaining tree becomes the end-result association rules.
+
+Amongst all three of the algorithms, it is considered the most computationally efficient.
