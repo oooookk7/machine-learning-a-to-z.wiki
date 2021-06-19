@@ -165,6 +165,8 @@ In summary, the algorithm would be,
 2. Use the self-join rule to find the frequent sets with <img src="https://latex.codecogs.com/svg.latex?\large\color{White}k + 1" /> items with the help of frequent <img src="https://latex.codecogs.com/svg.latex?\large\color{White}k" /> itemsets.
 3. Repeat this process from <img src="https://latex.codecogs.com/svg.latex?\large\color{White}k=1" /> to the point where the self-join ruel cannot be applied anymore.
 
+Note that Apriori also uses other thresholds during each removal process like confidence and lift.
+
 ### Hash Trees
 
 <img src="https://image.slidesharecdn.com/apriorieclatinppt-140429211426-phpapp01/95/apriori-and-eclat-algorithm-in-association-rule-mining-17-638.jpg?cb=1398806250" width="400" height="auto" />
@@ -239,6 +241,8 @@ Then in **Step 5**, likewise in the Apriori algorithm, we self-join the itemset.
 This would leave us ultimately with {O,P,B}, which is similar to the Apriori algorithm which we worked out earlier.
 
 The general idea of the algorithm is similar to the Apriori algorithm, except the structure of how the search works is different.
+
+Note that ECLAT only considers support threshold.
 
 ### Hash Trees
 
