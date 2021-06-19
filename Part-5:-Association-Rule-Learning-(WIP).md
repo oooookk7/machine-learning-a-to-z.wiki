@@ -102,7 +102,7 @@ Let's use an example data set,
 | 5 | 1 | 1 | 1 | 0 | 1 |
 | 6 | 1 | 1 | 1 | 1 | 0 |
 
-Suppose we set the support threshold to `50%` (_**Note** that in this example, we are demonstrating using the support threshold, where in reality, confidence and lift thresholds are also considered during the removal process_),
+Suppose we set the support threshold to `50%` and maximum length (or combination) to `3` (_**Note** that in this example, we are demonstrating using the support threshold, where in reality, confidence and lift thresholds are also considered during the removal process_),
 
 For **Step 1**, create a frequency table of all the items that occur in all the transactions.
 
@@ -112,9 +112,9 @@ For **Step 1**, create a frequency table of all the items that occur in all the 
 | P | 5 |
 | B | 4 |
 | M | 4 |
-| B | 2 |
+| Be | 2 |
 
-For **Step 2**, remove B since the support level is `>=50%`, which leaves us to,
+For **Step 2**, remove Be since the support level is `>=50%`, which leaves us to,
 
 | Item | Frequency (No. of transactions) |
 | -- | --- |
@@ -155,7 +155,15 @@ Then finding the frequency for these two itemsets gives,
 | {O,P,B} | 3 |
 | {P,B,M} | 2 |
 
-Then applying the threshold again, we should derive {O,P,B} as a significant itemset, which means that this set of 3 items was purchased most frequently.
+Then applying the threshold again, we should derive {O,P,B} as a significant itemset, which means that this set of 3 items was purchased most frequently. The end result should look like this,
+
+| Itemset | Frequency (No. of transactions) |
+| -- | -- |
+| {O,P} | 4 |
+| {O,B} | 3 |
+| {P,B} | 4 |
+| {P,M} | 3 |
+| {O,P,B} | 3 |
 
 #### General idea
 
@@ -198,31 +206,39 @@ Using the same data set from the Apriori description, we restructure the matrix 
 | 2 | P, B, M |
 | 3 | M, Be |
 | 4 | O, P, M |
-| 5 | O, P, B, M |
+| 5 | O, P, B, Be |
+| 6 | O, P, B, M |
 
 We generate the following combinations, suppose we have a minimum combination of `3`,
 
 | Itemset | Transaction IDs |
 | -- | -- |
-| {O,P} | 1, 4, 5 |
-| {O,B} | 1, 5 |
-| {P,B} | 1, 2, 5 |
-| {P,M} | 2, 4, 5 |
-| {B,M} | 2, 5 |
-| {O,M} | 4, 5 |
+| {O,P} | 1, 4, 5, 6 |
+| {O,B} | 1, 5, 6 |
+| {P,B} | 1, 2, 5, 6 |
+| {P,M} | 2, 4, 6 |
+| {B,M} | 2, 6 |
 | {M,Be} | 3 |
-| {O,P,B} | 1, 5 |
-| {P,B,M} | 1, 5 |
-| {O,P,M} | 4, 5 |
-| {O,B,M} | 5 |
+| {O,M} | 4, 6 |
+| {O,Be} | 5 |
+| {P,Be} | 5 |
+| {B,Be} | 5 |
+| {O,P,B} | 1, 5, 6 |
+| {P,B,M} | 2, 6 |
+| {O,P,M} | 4, 6 |
+| {O,P,Be} | 5 |
+| {O,B,Be} | 5 |
+| {P,B,Be} | 5 |
 
 Then using the same threshold level of `50%` (_Note that ECLAT only uses support threshold unlike Apriori which uses several threshold during the removal process_), we get,
 
 | Itemset | Transaction IDs |
 | -- | -- |
-| {O,P} | 1, 4, 5 |
-| {P,B} | 1, 2, 5 |
-| {P,M} | 2, 4, 5 |
+| {O,P} | 1, 4, 5, 6 |
+| {O,B} | 1, 5, 6 |
+| {P,B} | 1, 2, 5, 6 |
+| {P,M} | 2, 4, 6 |
+| {O,P,B} | 1, 5, 6 |
 
 The general idea of the algorithm is similar to the Apriori algorithm, except the structure of how the search works is different.
 
