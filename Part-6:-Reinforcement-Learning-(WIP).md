@@ -32,7 +32,7 @@ These are the key terms,
 
 - **Agent**: Entity that perceives and explores the environment and acts upon it.
 
-- **Environment**: Situation in which the agent is present or surrounded by and learns from. It is assumed as a stochastic environment which means it is random in nature.
+- **Environment**: Situation in which the agent is present or surrounded by and learns from.
 
 - **Action**: Actions that are moves taken by the agent within the environment.
 
