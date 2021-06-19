@@ -91,7 +91,7 @@ It is an algorithm that identifies the frequent individual items in the database
 
 A key concept in the Apriori algorithm is the anti-monotonicity of the support measure, and it assumes that (1) all subsets of a frequent itemset must be frequent, (2) and for any infrequent itemset, all its supersets must be infrequent too.
 
-Let's use an example data set
+Let's use an example data set,
 
 | Transaction ID | Onion (O) | Potato (P) | Burger (B) | Milk (M) | Beer (Be) |
 | -- | -- | -- | -- | -- | -- |
@@ -102,7 +102,7 @@ Let's use an example data set
 | 5 | 1 | 1 | 1 | 0 | 1 |
 | 6 | 1 | 1 | 1 | 1 | 0 |
 
-Suppose we set the support threshold to `50%`,
+Suppose we set the support threshold to `50%` (_**Note** that in this example, we are demonstrating using the support threshold, where in reality, confidence and lift thresholds are also considered during the removal process_),
 
 For **Step 1**, create a frequency table of all the items that occur in all the transactions.
 
