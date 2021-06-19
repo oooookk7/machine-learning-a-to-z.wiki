@@ -190,53 +190,39 @@ Abbreviated as Equivalence Class clustering and bottom-up LAttice Transversal (E
 
 (Source: [Temple University, 2004](https://www.slideshare.net/wanaezwani/apriori-and-eclat-algorithm-in-association-rule-mining))
 
-Using the same data set example from the Apriori description and the same threshold level of `50%` (_Note that ECLAT only uses support threshold unlike Apriori which uses several threshold during the removal process_), in the **Step 1**, we get,
+Using the same data set from the Apriori description, we restructure the matrix like this for easier reference,
 
-| Item | Transaction IDs |
-| -- | --- |
-| O | 1,4,5,6 |
-| P | 1,2,4,5,6 |
-| B | 1,2,5,6 |
-| M | 2,3,4,6 |
-| B | 3,5 |
+| Transaction ID | Items |
+| -- | -- |
+| 1 | O, P, B |
+| 2 | P, B, M |
+| 3 | M, Be |
+| 4 | O, P, M |
+| 5 | O, P, B, M |
 
-Then in **Step 2**, we remove items below the threshold, which gives,
-
-| Item | Transaction IDs |
-| -- | --- |
-| O | 1,4,5,6 |
-| P | 1,2,4,5,6 |
-| B | 1,2,5,6 |
-| M | 2,3,4,6 |
-
-Then in **Step 3**, we make the combinations,
+We generate the following combinations, suppose we have a minimum combination of `3`,
 
 | Itemset | Transaction IDs |
-| -- | --- |
-| {O,P} | 1,4,5,6 |
-| {O,B} | 1,5,6 |
-| {O,M} | 4,6 |
-| {P,B} | 1,2,5,6 |
-| {P,M} | 2,4,6 |
-| {B,M} | 2,6 |
+| -- | -- |
+| {O,P} | 1, 4, 5 |
+| {O,B} | 1, 5 |
+| {P,B} | 1, 2, 5 |
+| {P,M} | 2, 4, 5 |
+| {B,M} | 2, 5 |
+| {O,M} | 4, 5 |
+| {M,Be} | 3 |
+| {O,P,B} | 1, 5 |
+| {P,B,M} | 1, 5 |
+| {O,P,M} | 4, 5 |
+| {O,B,M} | 5 |
 
-Then in **Step 4**, we remove itemsets below the threshold, which gives,
-
-| Itemset | Transaction IDs |
-| -- | --- |
-| {O,P} | 1,4,5,6 |
-| {O,B} | 1,5,6 |
-| {P,B} | 1,2,5,6 |
-| {P,M} | 2,4,6 |
-
-Then in **Step 5**, likewise in the Apriori algorithm, we self-join the itemset.
+Then using the same threshold level of `50%` (_Note that ECLAT only uses support threshold unlike Apriori which uses several threshold during the removal process_), we get,
 
 | Itemset | Transaction IDs |
-| -- | --- |
-| {O,P,B} | 1,5,6 |
-| {P,B,M} | 2,6 |
-
-This would leave us ultimately with {O,P,B}, which is similar to the Apriori algorithm which we worked out earlier.
+| -- | -- |
+| {O,P} | 1, 4, 5 |
+| {P,B} | 1, 2, 5 |
+| {P,M} | 2, 4, 5 |
 
 The general idea of the algorithm is similar to the Apriori algorithm, except the structure of how the search works is different.
 
