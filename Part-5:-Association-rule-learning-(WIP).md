@@ -79,9 +79,9 @@ Based on the example data set, the rule <img src="https://latex.codecogs.com/svg
 
 - **F-P Growth Algorithm**: Stands for Frequent Pattern, it is the improved version of the Apriori algorithm, and represents the database in the form of a tree structure known as a frequent pattern or tree, which purpose is to extract the most frequent patterns.
 
-## [Apriori Algorithm](https://en.wikipedia.org/wiki/Apriori_algorithm)
+## [Apriori Algorithm](https://www.hackerearth.com/blog/developers/beginners-tutorial-apriori-algorithm-data-mining-r-implementation/)
 
-It is an algorithm that identifies the frequent individual items in the database and extends them to larger item sets as long as these itemsets appear sufficiently often in the database. The frequent itemsets can be used to determine association rules which highlight general trends in the database (e.g. market basket analysis).
+It is an algorithm that identifies the frequent individual items in the database and extends them to larger item sets as long as these itemsets appear sufficiently often in the database. The frequent itemsets can be used to determine association rules which highlight general trends in the database (e.g. market basket analysis). For the
 
 ### Algorithmic description
 
@@ -89,9 +89,165 @@ It is an algorithm that identifies the frequent individual items in the database
 
 (Source: ["Apriori Algorithm Apriori A Candidate Generation Test Approach", n.d.](https://slidetodoc.com/apriori-algorithm-apriori-a-candidate-generation-test-approach/))
 
-## [ECLAT Algorithm](https://www.geeksforgeeks.org/ml-eclat-algorithm)
+A key concept in the Apriori algorithm is the anti-monotonicity of the support measure, and it assumes that (1) all subsets of a frequent itemset must be frequent, (2) and for any infrequent itemset, all its supersets must be infrequent too.
 
-...
+Let's use an example data set
+
+| Transaction ID | Onion (O) | Potato (P) | Burger (B) | Milk (M) | Beer (Be) |
+| -- | -- | -- | -- | -- | -- |
+| 1 | 1	| 1 | 1 | 0 | 0 |
+| 2 | 0 | 1 | 1 | 1 | 0 |
+| 3 | 0 | 0 | 0 | 1 | 1 |
+| 4 | 1 | 1 | 0 | 1 | 0 |
+| 5 | 1 | 1 | 1 | 0 | 1 |
+| 6 | 1 | 1 | 1 | 1 | 0 |
+
+Suppose we set the support threshold to `50%`,
+
+For **Step 1**, create a frequency table of all the items that occur in all the transactions.
+
+| Item | Frequency (No. of transactions) |
+| -- | --- |
+| O | 4 |
+| P | 5 |
+| B | 4 |
+| M | 4 |
+| B | 2 |
+
+For **Step 2**, remove B since the support level is `>=50%`, which leaves us to,
+
+| Item | Frequency (No. of transactions) |
+| -- | --- |
+| O | 4 |
+| P | 5 |
+| B | 4 |
+| M | 4 |
+
+For **Step 3**, make a combination of possible pairs without order in mind and duplicates (e.g. {A,B} is the same as {B,A}),
+
+| Itemset | Frequency (No. of transactions) |
+| -- | -- |
+| {O,P} | 4 |
+| {O,B} | 3 |
+| {O,M} | 2 |
+| {P,B} | 4 |
+| {P,M} | 3 |
+| {B,M} | 2 |
+
+For **Step 4**, remove {O,M} and {B,M} since the support level is `>=50%`, which leaves us with,
+
+| Itemset | Frequency (No. of transactions) |
+| -- | -- |
+| {O,P} | 4 |
+| {O,B} | 3 |
+| {P,B} | 4 |
+| {P,M} | 3 |
+
+For **Step 5**, use the itemsets found in the prior step to finding a set of three items purchased together by using another rule (called self-join) to pair the itemsets,
+
+- {O,P} and {O,B} gives {O,P,B}
+- {P,B} and {P,M} gives {P,B,M}
+
+Then finding the frequency for these two itemsets gives,
+
+| Itemset | Frequency (No. of transactions) |
+| -- | -- |
+| {O,P,B} | 3 |
+| {P,B,M} | 2 |
+
+Then applying the threshold again, we should derive {O,P,B} as a significant itemset, which means that this set of 3 items was purchased most frequently.
+
+#### General idea
+
+In summary, the algorithm would be,
+
+1. Apply minimum support to find all the frequent sets with <img src="https://latex.codecogs.com/svg.latex?\large\color{White}k" />items.
+2. Use the self-join rule to find the frequent sets with <img src="https://latex.codecogs.com/svg.latex?\large\color{White}k + 1" /> items with the help of frequent <img src="https://latex.codecogs.com/svg.latex?\large\color{White}k" /> itemsets.
+3. Repeat this process from <img src="https://latex.codecogs.com/svg.latex?\large\color{White}k=1" /> to the point where the self-join ruel cannot be applied anymore.
+
+### Hash Trees
+
+<img src="https://image.slidesharecdn.com/apriorieclatinppt-140429211426-phpapp01/95/apriori-and-eclat-algorithm-in-association-rule-mining-17-638.jpg?cb=1398806250" width="400" height="auto" />
+
+<img src="https://image.slidesharecdn.com/apriorieclatinppt-140429211426-phpapp01/95/apriori-and-eclat-algorithm-in-association-rule-mining-18-638.jpg?cb=1398806250" width="400" height="auto" />
+
+(Source: [Temple University, 2004](https://www.slideshare.net/wanaezwani/apriori-and-eclat-algorithm-in-association-rule-mining))
+
+The associated rules are stored in a [Hash Tree](https://en.wikipedia.org/wiki/Tree_(data_structure)), and Apriori uses [Breadth-First Search (BFS)](https://en.wikipedia.org/wiki/Breadth-first_search). Below is an example of a transversal for BFS,
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/4/46/Animated_BFS.gif" width="300" height="auto" />
+
+(Source: [Blake Matheny, 2007](https://en.wikipedia.org/wiki/Breadth-first_search))
+
+
+## [ECLAT Algorithm](https://www.i2tutorials.com/machine-learning-tutorial/eclat-algorithm/)
+
+Abbreviated as Equivalence Class clustering and bottom-up LAttice Transversal (ECLAT) algorithm, it finds frequent itemsets in a transaction or database and is known to be one of the best methods of ARL. It uses Depth-First Search (DFS) compared to Apriori which uses Breadth-First Search (BFS), and represents data in a vertical manner, unlike Apriori which represents in a horizontal pattern.
+
+### Algorithmic description
+
+<img src="https://image.slidesharecdn.com/apriorieclatinppt-140429211426-phpapp01/95/apriori-and-eclat-algorithm-in-association-rule-mining-23-638.jpg?cb=1398806250" width="400" height="auto" />
+
+(Source: [Temple University, 2004](https://www.slideshare.net/wanaezwani/apriori-and-eclat-algorithm-in-association-rule-mining))
+
+Using the same data set example from the Apriori description and the same threshold level of `50%`, in the **Step 1**, we get,
+
+| Item | Transaction IDs |
+| -- | --- |
+| O | 1,4,5,6 |
+| P | 1,2,4,5,6 |
+| B | 1,2,5,6 |
+| M | 2,3,4,6 |
+| B | 3,5 |
+
+Then in **Step 2**, we remove items below the threshold, which gives,
+
+| Item | Transaction IDs |
+| -- | --- |
+| O | 1,4,5,6 |
+| P | 1,2,4,5,6 |
+| B | 1,2,5,6 |
+| M | 2,3,4,6 |
+
+Then in **Step 3**, we make the combinations,
+
+| Itemset | Transaction IDs |
+| -- | --- |
+| {O,P} | 1,4,5,6 |
+| {O,B} | 1,5,6 |
+| {O,M} | 4,6 |
+| {P,B} | 1,2,5,6 |
+| {P,M} | 2,4,6 |
+| {B,M} | 2,6 |
+
+Then in **Step 4**, we remove itemsets below the threshold, which gives,
+
+| Itemset | Transaction IDs |
+| -- | --- |
+| {O,P} | 1,4,5,6 |
+| {O,B} | 1,5,6 |
+| {P,B} | 1,2,5,6 |
+| {P,M} | 2,4,6 |
+
+Then in **Step 5**, likewise in the Apriori algorithm, we self-join the itemset.
+
+| Itemset | Transaction IDs |
+| -- | --- |
+| {O,P,B} | 1,5,6 |
+| {P,B,M} | 2,6 |
+
+This would leave us ultimately with {O,P,B}, which is similar to the Apriori algorithm which we worked out earlier.
+
+The general idea of the algorithm is similar to the Apriori algorithm, except the structure of how the search works is different.
+
+### Hash Trees
+
+Similar to the Apriori algorithm, the associated rules are stored in a hash tree. However, unlike the Apriori algorithm, it uses the [Depth-First Search (DFS)](https://en.wikipedia.org/wiki/Depth-first_search), which consumes less memory than the Apriori algorithm. Below is an example of a transversal for DFS,
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/7/7f/Depth-First-Search.gif" width="300" height="auto" />
+
+(Source: [Mre, 2009](https://en.wikipedia.org/wiki/Depth-first_search))
+
 
 ## F-P Growth Algorithm
 
