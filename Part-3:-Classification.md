@@ -337,11 +337,24 @@ In summary, it attempts to find the minimum Gini impurity, where the lesser the 
 
 ### [ID3 algorithm](https://en.wikipedia.org/wiki/ID3_algorithm) 
 
-For the ID3 algorithm, it uses [Information Gain (IG)](https://victorzhou.com/blog/information-gain/) (by applying the entropy metric) to determine the split and its branches (uses [Eucleadian distance](https://en.wikipedia.org/wiki/Euclidean_distance) to calculate distance). The one with the highest IG would be chosen to become the next branch to split from.
+<img src="https://miro.medium.com/max/1400/1*i7cfMirN2WpaJhYZa1a1Mg.png" width="400" height="auto" />
+
+<img src="https://miro.medium.com/max/1400/1*DsjX_bHYWn21Z0VIPjxnbw.png" width="400" height="auto" />
+
+(Source: [Andre Ye, 2020](https://medium.com/analytics-vidhya/understanding-entropy-the-golden-measurement-of-machine-learning-4ea97c663dc3))
+
+Entropy is the measure of disorder or uncertainty, for decision trees, the goal is to reduce entropy when determining branches in its split so that a more accurate prediction can be done. Information gain is the reduction in entropy or surprise by transforming a dataset.
+
+<img src="https://miro.medium.com/max/1400/1*QHlNup_aBx81z1w6vcY9oQ.png" width="400" height="auto" />
+<img src="https://miro.medium.com/max/1400/1*05UYaWGd-uTAX2DWJCVZZA.png" width="400" height="auto" />
+
+(Source: [Andre Ye, 2020](https://medium.com/analytics-vidhya/understanding-entropy-the-golden-measurement-of-machine-learning-4ea97c663dc3))
+
+For the ID3 algorithm, it uses [Information Gain (IG)](https://victorzhou.com/blog/information-gain/) to determine the split and its branches (uses [Eucleadian distance](https://en.wikipedia.org/wiki/Euclidean_distance) to calculate distance). The one with the highest IG would be chosen to become the next branch to split from. 
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}max_{(S_L,S_R \subset B)}\{ \sum_{k \subset B} P(c_k | B)log_2(P(c_k| B)) - \left [ \sum_{k \subset S_L} P(c_k|S_L)log_2(P(c_k|S_L)) + \sum_{k \subset S_R} P(c_k|S_R)log_2(P(c_k|S_R)) \right ] \}" /><br>
 
-This calculates how much entropy has been removed. Similarly, the final (or terminal) node should be the class label to which the new data point would be classified.
+This calculates how much entropy has been removed by using IG (which is the result in the set). Similarly, the final (or terminal) node should be the class label to which the new data point would be classified.
 
 ### [Feature importance](https://towardsdatascience.com/the-mathematics-of-decision-trees-random-forest-and-feature-importance-in-scikit-learn-and-spark-f2861df67e3)
 
