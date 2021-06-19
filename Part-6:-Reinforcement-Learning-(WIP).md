@@ -66,8 +66,14 @@ There are mainly three ways to implement reinforcement-learning in ML, which are
 
 3. **Model-based**: The approach is to use a virtual model created for the environment, and let the agent explore the environment to learn it.
 
+## Markov decision process (MDP)
 
-### [Multi-Armed Bandit](https://en.wikipedia.org/wiki/Multi-armed_bandit)
+<img src="https://miro.medium.com/max/1502/1*ioi8f7jSzmpWzkSu-XwsJw.png" width="400" height="auto" />
+
+(Source: [Bibek Chaudhary, 2018](https://medium.com/@bibekchaudhary/markov-decision-process-mdp-simplified-1ae44cf53cc1)) 
+
+
+## [Multi-Armed Bandit](https://en.wikipedia.org/wiki/Multi-armed_bandit)
 
 
 
