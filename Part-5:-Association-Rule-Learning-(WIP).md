@@ -242,7 +242,7 @@ This would leave us ultimately with {O,P,B}, which is similar to the Apriori alg
 
 The general idea of the algorithm is similar to the Apriori algorithm, except the structure of how the search works is different.
 
-Note that ECLAT only considers support threshold.
+Note that ECLAT only considers the support thresholds during each removal process.
 
 ### Hash Trees
 
