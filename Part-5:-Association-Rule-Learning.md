@@ -295,5 +295,4 @@ Starting building the FP tree, starting from the first transaction (omitting the
 - Item M: `3` (1)
    - Item Be: `3` (1)
 
-Applying the minimum threshold of `50%` gives the following result: {P,O}, {P,B}, {P,M}, {P,O,B}, {O,B}. The results are similar to the Apriori algorithm.
-
+Applying the minimum threshold of `50%` gives the following result: {P,O}, {P,B}, {P,M}, {P,O,B}, {O,B}. The results are similar to the Apriori algorithm. Like ECLAT, it uses Depth-First Search (DFS).
