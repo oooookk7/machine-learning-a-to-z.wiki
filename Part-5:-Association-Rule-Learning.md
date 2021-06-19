@@ -183,7 +183,7 @@ In summary, the algorithm would be,
 
 (Source: [Temple University, 2004](https://www.slideshare.net/wanaezwani/apriori-and-eclat-algorithm-in-association-rule-mining))
 
-The associated rules are stored in a [Hash Tree](https://en.wikipedia.org/wiki/Tree_(data_structure)), and Apriori uses [Breadth-First Search (BFS)](https://en.wikipedia.org/wiki/Breadth-first_search). Below is an example of a transversal for BFS,
+The associated rules are stored in a [Hash Tree](https://en.wikipedia.org/wiki/Tree_(data_structure)), and Apriori uses [Breadth-First Search (BFS)](https://en.wikipedia.org/wiki/Breadth-first_search) to mine for the rules. Below is an example of a transversal for BFS,
 
 <img src="https://upload.wikimedia.org/wikipedia/commons/4/46/Animated_BFS.gif" width="300" height="auto" />
 
@@ -245,7 +245,7 @@ The general idea of the algorithm is similar to the Apriori algorithm, except th
 
 ### Hash Trees
 
-Similar to the Apriori algorithm, the associated rules are stored in a hash tree. However, unlike the Apriori algorithm, it uses the [Depth-First Search (DFS)](https://en.wikipedia.org/wiki/Depth-first_search), which consumes less memory than the Apriori algorithm. Below is an example of a transversal for DFS,
+Similar to the Apriori algorithm, the associated rules are stored in a hash tree. However, unlike the Apriori algorithm, it uses the [Depth-First Search (DFS)](https://en.wikipedia.org/wiki/Depth-first_search) to mine for the rules, which consumes less memory than the Apriori algorithm. Below is an example of a transversal for DFS,
 
 <img src="https://upload.wikimedia.org/wikipedia/commons/7/7f/Depth-First-Search.gif" width="300" height="auto" />
 
@@ -295,4 +295,4 @@ Starting building the FP tree, starting from the first transaction (omitting the
 - Item M: `3` (1)
    - Item Be: `3` (1)
 
-Applying the minimum threshold of `50%` gives the following result: {P,O}, {P,B}, {P,M}, {P,O,B}, {O,B}. The results are similar to the Apriori algorithm. Like ECLAT, it uses Depth-First Search (DFS).
+Applying the minimum threshold of `50%` gives the following result: {P,O}, {P,B}, {P,M}, {P,O,B}, {O,B}. The results are similar to the Apriori algorithm. Like ECLAT, it uses Depth-First Search (DFS) for transversal to mine the rules.
