@@ -26,7 +26,7 @@ In unsupervised learning, there isn't a mapping from input to output, and the un
 
 <img src="https://www.researchgate.net/profile/Tobias-Sommer-2/publication/261441730/figure/fig4/AS:756978028646401@1557489034768/Illustration-of-risk-sensitive-Q-learning-cf-Algorithm-1-The-value-function-Qs-a.png" width="330" height="auto" />
 
-(Source: [Tobias Sommer et., 2014](https://www.researchgate.net/figure/Illustration-of-risk-sensitive-Q-learning-cf-Algorithm-1-The-value-function-Qs-a_fig4_261441730))
+(Source: [Tobias Sommer et., 2014](https://www.researchgate.net/figure/Illustration-of-risk-sensitive-Q-learning-cf-Algorithm-1-The-value-function-Qs-a_fig4_261441730) - _Example of TD learning_)
 
 These are the key terms,
 
@@ -57,14 +57,17 @@ These are the key terms,
 
 There are mainly three ways to implement reinforcement-learning in ML, which are:
 
-1. **Value-based**: The approach is to find the optimal value function that gives the maximum value at a state under any policy, which the agent expects the long-term return at any state(s) under its policy.
+1. **[Value-based](https://jonathan-hui.medium.com/rl-value-learning-24f52b49c36d)**: The approach is to find the optimal value function that gives the maximum value at a state under any policy, which the agent expects the long-term return at any state(s) under its policy.
+    - Examples are [Temporal difference (TD) learning](https://en.wikipedia.org/wiki/Temporal_difference_learning), [State–action–reward–state–action (SARSA)](https://en.wikipedia.org/wiki/State%E2%80%93action%E2%80%93reward%E2%80%93state%E2%80%93action), [Q-learning](https://en.wikipedia.org/wiki/Q-learning).
 
-2. **Policy-based**: The approach is to find the optimal policy that gives the maximum future rewards without using the value function. The agent tries to apply such a policy that the action performed in each step helps to maximize the future reward. There are mainly two types of policy,
+2. **[Policy-based](https://jonathan-hui.medium.com/rl-policy-gradients-explained-9b13b688b146)**: The approach is to find the optimal policy that gives the maximum future rewards without using the value function. The agent tries to apply such a policy that the action performed in each step helps to maximize the future reward. Learning algorithms that are not policy-based are called off-policy (the converse is on-policy).
+    - There are mainly two types of policy:
+        - Deterministic (Determined): The same action is produced by the policy at any state.
+        - Stochastic (Random): Probability determines the produced action.
+    - Examples are [Stochastic Policy Gradients algorithm](https://towardsdatascience.com/self-learning-ai-agents-iv-stochastic-policy-gradients-b53f088fce20) and [REINFORCE algorithm](https://www.analyticsvidhya.com/blog/2020/11/reinforce-algorithm-taking-baby-steps-in-reinforcement-learning/)
 
-    - Deterministic (Determined): The same action is produced by the policy at any state.
-    - Stochastic (Random): Probability determines the produced action.
-
-3. **Model-based**: The approach is to use a virtual model created for the environment, and let the agent explore the environment to learn it.
+3. **[Model-based](https://jonathan-hui.medium.com/rl-model-based-reinforcement-learning-3c2b6f0aa323)**: The approach is to use a virtual model created for the environment, and let the agent explore the environment to learn it.
+    - Examples are the [AlphaGo model](https://deepmind.com/research/case-studies/alphago-the-story-so-far) and [Dyna-Q algorithm](https://ranko-mosic.medium.com/online-planning-agent-dyna-q-algorithm-and-dyna-maze-example-sutton-and-barto-2016-7ad84a6dc52b).
 
 ## Markov decision process (MDP)
 
