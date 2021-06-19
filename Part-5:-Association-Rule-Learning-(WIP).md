@@ -203,6 +203,7 @@ Abbreviated as Equivalence Class clustering and bottom-up LAttice Transversal (E
 Using the same data set from the Apriori description, we restructure the matrix like this for easier reference,
 
 | Item | Transaction IDs |
+| -- | -- |
 | O | 1, 4, 5, 6 |
 | P | 1, 2, 4, 5, 6 |
 | B | 1, 2, 5, 6 |
@@ -251,10 +252,48 @@ Similar to the Apriori algorithm, the associated rules are stored in a hash tree
 (Source: [Mre, 2009](https://en.wikipedia.org/wiki/Depth-first_search))
 
 
-## F-P Growth Algorithm
+## [F-P Growth Algorithm](https://www.softwaretestinghelp.com/fp-growth-algorithm-data-mining/)
 
 F-P growth algorithm uses data organized by horizontal layout.
 
 The first pass sorts all items in the order of their occurrence in the database (in all transactions). The second pass iterates line by line through the list of transactions and for each transaction it sorts the elements by order and introduces them as nodes of a tree grown in-depth. These nodes start with a count value of `1`, and continuing the iterations, new nodes could be added to the tree and the count values may increase. The tree can be pruned by removing nodes that have a count value inferior to the minimum threshold occurrence, and the final remaining tree becomes the end-result association rules.
 
 Amongst all three of the algorithms, it is considered the most computationally efficient.
+
+### Algorithmic description
+
+Using the same data set from the Apriori description, we re-order the matrix frequency table in descending order,
+
+| Item | Frequency (No. of transactions) |
+| -- | --- |
+| P | 5 |
+| O | 4 |
+| B | 4 |
+| M | 4 |
+| Be | 2 |
+
+Starting building the FP tree, starting from the first transaction (omitting the `null` node which links L1 leaves) with the first item based on the above table's order,
+
+- Item P: `1, 4, 5, 6` (4)
+   - Item O: `1, 4, 5, 6` (4)
+     - Item B: `1, 5, 6` (3)
+     - Item M: `4, 6` (2)
+     - Item Be: `5` (1)
+   - Item B: `1, 2, 5, 6` (4)
+     - Item M: `2, 6` (2)
+     - Item Be: `5` (1)
+   - Item M: `2, 4, 6` (3)
+   - Item Be: `5` (1)
+- Item O: `1, 4, 5, 6` (4)
+   - Item B: `1, 5, 6` (3)
+      - Item Be: `5` (1)
+   - Item M: `4, 6` (2)
+   - Item Be: `5` (1)
+- Item B: `2, 5, 6` (3)
+   - Item M: `2, 6` (2)
+   - Item Be: `5` (1)
+- Item M: `3` (1)
+   - Item Be: `3` (1)
+
+Applying the minimum threshold of `50%` gives the following result: {P,O}, {P,B}, {P,M}, {P,O,B}, {O,B}. The results are similar to the Apriori algorithm.
+
