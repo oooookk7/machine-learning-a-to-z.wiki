@@ -315,7 +315,7 @@ Where finding for the <img src="https://latex.codecogs.com/svg.latex?\large\colo
 
 Unlike the hard margin, it modifies the former by extending the margin to prevent overfitting, but this process may result in underfitting,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}min_{(\mathbf{w}, b, \xi)}\{ \frac{1}{2} \left \| \mathbf{w} \right \|^2 + C \sum_{i=1}^{n} |{\xi}_i| \ |\ y_i(\mathbf{w} \cdot \mathbf{x}_i - b) \geq 1 - |{\xi}_i|, \forall\ i \in [1, n]\}" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}min_{(\mathbf{w}, b, \mathbf{\xi})}\{ \frac{1}{2} \left \| \mathbf{w} \right \|^2 + C \sum_{i=1}^{n} |{\xi}_i| \ |\ y_i(\mathbf{w} \cdot \mathbf{x}_i - b) \geq 1 - |{\xi}_i|, \forall\ i \in [1, n]\}" /><br>
 
 Because the algorithm may not work for all data points, we need to account for the possibility of errors larger than <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\epsilon" /> (the margin width) using the slack variables <img src="https://latex.codecogs.com/svg.latex?\large\color{White}{\xi}_i" />.
 
