@@ -1,26 +1,30 @@
 ## What is [Reinforcement Learning](https://en.wikipedia.org/wiki/Reinforcement_learning) in ML?
 
-<img src="https://miro.medium.com/max/1502/1*ioi8f7jSzmpWzkSu-XwsJw.png" width="400" height="auto" />
+<img src="https://1.bp.blogspot.com/-CUAUU0XgHZk/XpnZR0rV0rI/AAAAAAAAFuM/-F22rV2OV2sHhkNMB4DkMbfx0RHqA3x6QCLcBGAsYHQ/s1600/image2.png" width="350" height="auto" />
 
-(Source: [Bibek Chaudhary, 2018](https://medium.com/@bibekchaudhary/markov-decision-process-mdp-simplified-1ae44cf53cc1))
+(Source: [Ali Mousavi, 2020](https://ai.googleblog.com/2020/04/off-policy-estimation-for-infinite.html))
 
 Reinforcement learning is learning what to do and map situations to actions that lead to the maximized numerical reward signal. The learner is not given an idea of the actions to take but instead "learns" to discover which action to take that yields the maximum reward. 
 
-The basic reinforcement is modeled as a [Markov decision process (MDP)](https://en.wikipedia.org/wiki/Markov_decision_process) (which is a 4-tuple <img src="https://latex.codecogs.com/svg.latex?\large\color{White}(S, A, P_a, R_a)" />) where,
+Some of the key terms are,
 
-- <img src="https://latex.codecogs.com/svg.latex?\large\color{Orange}S\color{White} = \{ s_1, s_2, ..., s_n \}" /> is the set of environment and agent states.
-- <img src="https://latex.codecogs.com/svg.latex?\large\color{Orange}A\color{White} = \{ a_1, a_2, ...., a_m \}" /> is the set of actions of the agent.
-- <img src="https://latex.codecogs.com/svg.latex?\large\color{Orange}P_a(s_c, s_f)\color{White} = P[s_{t+1} = s_f | s_t = s_c, a_t = a]" /> is the probability that action <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a" /> at state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}s_c" /> at time <img src="https://latex.codecogs.com/svg.latex?\large\color{White}t" /> will lead to state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}s_f" /> at time <img src="https://latex.codecogs.com/svg.latex?\large\color{White}t+1" />.
-- <img src="https://latex.codecogs.com/svg.latex?\large\color{Orange}R_a(s_c, s_f)" /> is the immediate reward received after transitioning from state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}s_c" /> to state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}s_f" /> due to action <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a" />.
+- **Agent**: Entity that perceives and explores the environment and acts upon it.
 
-And other important terms such as,
+- **Environment**: Situation in which the agent is present or surrounded by and learns from.
 
-- <img src="https://latex.codecogs.com/svg.latex?\large\color{Orange}\pi(s_t) \color{White}" /> is the policy function that determines the action that the agent will choose at state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}s_t" />.
-- <img src="https://latex.codecogs.com/svg.latex?\large\color{Orange}\gamma" /> is the discount factor to reduce long-term reward (e.g. if the agent is a robot, there could be a probability the robot is switched off, so the robot would be short-sighted and would not be able to optimize the sum reward but the discounted sum reward).
+- **Action**: Actions that are moves taken by the agent within the environment.
 
-The objective is for the agent to learn an optimal (or nearly-optimal) policy that will maximize the "reward function" that accumulates from the immediate rewards, where we want to find an optimal policy <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\pi_{*}" /> such that (where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a_t = \pi_*(s_t)"/>),
+- **State**: Situation returned by the environment after each action taken by the agent.
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}V_{\pi_{*}}(s_t) = E\left[\sum_{t=0}^{\infty} {\gamma}^t R_{a_t(s_t)}(s_t, s_{t+1}) \right]" /><br>
+- **Reward**: Feedback returned to the agent from the environment to evaluate the action of the agent. 
+
+- **Policy**: Strategy applied by the agent for the next action based on the current state. It alone defines the behavior of the agent and can be a simple function, or a lookup table, or general computation as a search process.
+
+- **Value**: Expected long-term return with discount factor opposed to the short-term reward. 
+
+- **Discount**: Extra factor to reduce long-term reward  (e.g. if the agent is a robot, there could be a probability the robot is switched off, so the robot would be short-sighted and would not be able to optimize the sum reward but the discounted sum reward).
+
+- **Model**: Mimics the behavior of the environment. Inferences can be made on how the environment will behave with the help of the model. If a state and an action are given, the model can predict the next state and reward. It is used for planning, to provide a way to take a course of action by considering all future situations before actually experiencing those situations. Note that all learnings do not necessarily approach with a model.
 
 
 ### Approaches in Implementation
@@ -38,6 +42,69 @@ There are mainly three ways to implement reinforcement-learning in ML, which are
 
 3. **[Model-based](https://jonathan-hui.medium.com/rl-model-based-reinforcement-learning-3c2b6f0aa323)**: The approach is to use a virtual model created for the environment, and let the agent explore the environment to learn it.
     - Examples are the [AlphaGo model](https://deepmind.com/research/case-studies/alphago-the-story-so-far) and [Dyna-Q algorithm](https://ranko-mosic.medium.com/online-planning-agent-dyna-q-algorithm-and-dyna-maze-example-sutton-and-barto-2016-7ad84a6dc52b).
+
+
+### Mathematical description
+
+The basic reinforcement is modeled as a [Markov decision process (MDP)](https://en.wikipedia.org/wiki/Markov_decision_process) as tuple <img src="https://latex.codecogs.com/svg.latex?\large\color{White}(S, A, \rho, R, \gamma)" /> where,
+
+- <img src="https://latex.codecogs.com/svg.latex?\large\color{Orange}S\color{White} = \{ s_1, s_2, ..., s_t \}" /> is the set of environment and agent states.
+
+- <img src="https://latex.codecogs.com/svg.latex?\large\color{Orange}A\color{White} = \{ a_1, a_2, ...., a_t \}" /> is the set of actions of the agent.
+
+- <img src="https://latex.codecogs.com/svg.latex?\large\color{Orange}\rho" /> is the state transition probability matrix, where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\rho_{(s, s^{'})}^a\color{White} = P[s_{t+1} = s^{'} | s_t = s, a_t = a]" /> is the probability that action <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a" /> at state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}s" /> at time <img src="https://latex.codecogs.com/svg.latex?\large\color{White}t" /> will lead to state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}s^{'}" /> at time <img src="https://latex.codecogs.com/svg.latex?\large\color{White}t+1" />.
+
+- <img src="https://latex.codecogs.com/svg.latex?\large\color{Orange}R\color{White}: A \times S \rightarrow \mathbb{R}" /> is the function that returns the immediate reward received after transitioning from state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}s" /> to state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}s^{'}" /> due to action <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a" />, where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}r_t" /> represents the reward at time <img src="https://latex.codecogs.com/svg.latex?\large\color{White}t" />.
+
+- <img src="https://latex.codecogs.com/svg.latex?\large\color{Orange}\gamma\color{White} \in [0,1]" /> is the discount factor to reduce long-term reward (e.g. if the agent is a robot, there could be a probability the robot is switched off, so the robot would be short-sighted and would not be able to optimize the sum reward but the discounted sum reward).
+
+How this works is as follows, where we start at some state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}s_0" /> and choose some actions <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a_0 \in A" />. This would cause a random transition to some successor state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}s_1" /> drawn from <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\rho_{(s_0,s_1)}^{a_0}" />. Then from state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}s_1" />, it draws from <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\rho_{(s_1,s_2)}^{a_1}" /> to come to state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}s_2" />, which should give us the following process,
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}s_0 \xrightarrow[]{a_0} s_1 \xrightarrow[]{a_1} s_2 ... \xrightarrow[]{a_t} s_{t+1}" /><br>
+
+
+
+The objective is for the agent to learn an optimal (or nearly-optimal) policy that will maximize the "reward function" that accumulates from the immediate rewards. The policy is a probability distribution over actions given states (_note that it is time-independent_) where,
+
+
+
+
+
+The following describes the total discounted reward received for time <img src="https://latex.codecogs.com/svg.latex?\large\color{White}t" /> where,
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{Orange}G_t \color{White}= r_{t+1} + \gamma r_{t+2} + ... = \sum_{k=0}^{\infty}\gamma^{k} r_{t+k+1}" /><br>
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\pi(a, s) = P[a_t = a | s_t = s]" /><br>
+
+Let's define the state-value function <img src="https://latex.codecogs.com/svg.latex?\large\color{White}v_{\pi}(s)" /> and action-value function <img src="https://latex.codecogs.com/svg.latex?\large\color{White}q_{\pi}(s, a)" /> that helps to optimise the policy.
+
+For the state-value function <img src="https://latex.codecogs.com/svg.latex?\large\color{White}v_{\pi}(s)" />, it gives the long-term value of state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}s" /> when following policy <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\pi" />,
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}v_{\pi}(s) = E_{\pi}[G_t | s_t = s] = \color{Orange}\left(E_{\pi}[r_{t+1} | s_t = s]\right)\color{White} + \color{Green}\left(E_{\pi}[\gamma v_{\pi}(s_{t+1}) | s_t = s ]\right)" /><br>
+
+Where the orange highlighted segment is the immediate reward and the green highlighted segment the discounted value of the succeeding state.
+
+
+
+
+
+
+<img src="https://www.kdnuggets.com/images/reinforcement-learning-fig1-700.jpg" width="350" height="auto" />
+
+(Source: [Shweta Bhatt, 2018](https://www.kdnuggets.com/2018/03/5-things-reinforcement-learning.html))
+
+
+<img src="https://miro.medium.com/max/1502/1*ioi8f7jSzmpWzkSu-XwsJw.png" width="400" height="auto" />
+
+(Source: [Bibek Chaudhary, 2018](https://medium.com/@bibekchaudhary/markov-decision-process-mdp-simplified-1ae44cf53cc1))
+
+
+where we want to find an optimal policy <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\pi_{*}" /> such that (where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a_t = \pi_*(s_t)"/>),
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}V_{\pi_{*}}(s_t) = E\left[\sum_{t=0}^{\infty} {\gamma}^t R_{a_t(s_t)}(s_t, s_{t+1}) \right]" /><br>
+
+
+
 
 ## [Multi-Armed Bandit](https://en.wikipedia.org/wiki/Multi-armed_bandit)
 
