@@ -160,7 +160,9 @@ Using an example of Red, Blue, Green classes, this should create the following c
 
 To classify the data point to the class, the class with the highest vote (or probability) is chosen.
 
-Another is the **One-vs-One (OVO) method** where each class is compared against a combination. 
+Another is the **One-vs-One (OVO) method** where each class is compared against a combination.
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}P[Y_i = m | m, k] = q_m \times \frac{e^{-g_m(\mathbf{x}_i)}}{1 + e^{-g_m(\mathbf{x}_i)} + e^{-g_k(\mathbf{x}_i)}}" /><br> 
 
 Using an example of Red, Blue, Green and Yellow classes, this should create the following combinations,
 
