@@ -321,7 +321,7 @@ Because the algorithm may not work for all data points, we need to account for t
 
 The hyperparameter <img src="https://latex.codecogs.com/svg.latex?\large\color{White}C" /> can be configured such that as it increases, the tolerance for points outside <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\epsilon" /> increases. If <img src="https://latex.codecogs.com/svg.latex?\large\color{White}C" />, approaches `0`, the tolerance depletes until it becomes the classic hard-margin boundary (less room for errors).
 
-To know more about choosing the best <img src="https://latex.codecogs.com/svg.latex?\large\color{White}C" /> value, read more [here](https://towardsdatascience.com/an-introduction-to-support-vector-regression-svr-a3ebc1672c2).
+To know more about choosing the best <img src="https://latex.codecogs.com/svg.latex?\large\color{White}C" /> value, read more [here](https://towardsdatascience.com/an-introduction-to-support-vector-regression-svr-a3ebc1672c2). Read more [here](https://martin-thoma.com/svm-with-sklearn/) on the dual problem.
 
 #### Regression context
 
