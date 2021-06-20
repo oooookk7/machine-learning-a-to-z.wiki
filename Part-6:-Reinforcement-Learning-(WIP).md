@@ -73,7 +73,28 @@ There are mainly three ways to implement reinforcement-learning in ML, which are
 
 <img src="https://miro.medium.com/max/1502/1*ioi8f7jSzmpWzkSu-XwsJw.png" width="400" height="auto" />
 
-(Source: [Bibek Chaudhary, 2018](https://medium.com/@bibekchaudhary/markov-decision-process-mdp-simplified-1ae44cf53cc1)) 
+(Source: [Bibek Chaudhary, 2018](https://medium.com/@bibekchaudhary/markov-decision-process-mdp-simplified-1ae44cf53cc1))
+
+The formal definition is a 4-tuple <img src="https://latex.codecogs.com/svg.latex?\large\color{White}(S, A, P_a, R_a)" /> where,
+
+- <img src="https://latex.codecogs.com/svg.latex?\large\color{Orange}S\color{White} = \{ s_1, s_2, ..., s_n \}" /> is the set of states.
+- <img src="https://latex.codecogs.com/svg.latex?\large\color{Orange}A\color{White} = \{ a_1, a_2, ...., a_m \}" /> is the set of actions, where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}A_{s_1}" /> is the set of actions that can be taken on state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}s_1" />.
+- <img src="https://latex.codecogs.com/svg.latex?\large\color{Orange}P_a(s_c, s_f)\color{White} = P[s_{t+1} = s_f | s_t = s_c, a_t = a]" /> is the probability that action <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a" /> at state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}s_c" /> at time <img src="https://latex.codecogs.com/svg.latex?\large\color{White}t" /> will lead to state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}s_f" /> at time <img src="https://latex.codecogs.com/svg.latex?\large\color{White}t+1" />.
+- <img src="https://latex.codecogs.com/svg.latex?\large\color{Orange}R_a(s_c, s_f)" /> is the immediate reward received after transitioning from state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}s_c" /> to state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}s_f" /> due to action <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a" />.
+
+Other terms to understand,
+
+- <img src="https://latex.codecogs.com/svg.latex?\large\color{Orange}\gamma" /> is the discount factor.
+- <img src="https://latex.codecogs.com/svg.latex?\large\color{Orange}\pi(s_c)" /> is the function that returns the action to be taken by the decision maker at state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}s_c" />.
+
+
+
+The goal in a Markov decision process is to find a good "policy" for the decision maker: a function {\displaystyle \pi }\pi  that specifies the action {\displaystyle \pi (s)}\pi(s) that the decision maker will choose when in state {\displaystyle s}s. Once a Markov decision process is combined with a policy in this way, this fixes the action for each state and the resulting combination behaves like a Markov chain (since the action chosen in state {\displaystyle s}s is completely determined by {\displaystyle \pi (s)}\pi(s) and {\displaystyle \Pr(s_{t+1}=s'\mid s_{t}=s,a_{t}=a)}{\displaystyle \Pr(s_{t+1}=s'\mid s_{t}=s,a_{t}=a)} reduces to {\displaystyle \Pr(s_{t+1}=s'\mid s_{t}=s)}{\displaystyle \Pr(s_{t+1}=s'\mid s_{t}=s)}, a Markov transition matrix).
+
+The objective is to choose a policy {\displaystyle \pi }\pi  that will maximize some cumulative function of the random rewards, typically the expected discounted sum over a potentially infinite horizon:
+
+
+
 
 
 ## [Multi-Armed Bandit](https://en.wikipedia.org/wiki/Multi-armed_bandit)
