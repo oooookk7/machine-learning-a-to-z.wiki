@@ -317,7 +317,7 @@ Unlike the hard margin, it modifies the former by extending the margin to preven
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}min_{(\mathbf{w}, b, \xi)}\{ \frac{1}{2} \left \| \mathbf{w} \right \|^2 + C \sum_{i=1}^{n} |{\xi}_i| \ |\ y_i(\mathbf{w} \cdot \mathbf{x}_i - b) \geq 1 - |{\xi}_i|, \forall\ i \in [1, n]\}" /><br>
 
-Because the algorithm may not work for all data points, we need to account for the possibility of errors larger than <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\epsilon" /> (the margin width) using the slack variables <img src="https://latex.codecogs.com/svg.latex?\large\color{White}{\xi}_i" /> (value that falls outside of the margin or band).
+Because the algorithm may not work for all data points, we need to account for the possibility of errors larger than <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\epsilon" /> (the margin width) using the slack variables <img src="https://latex.codecogs.com/svg.latex?\large\color{White}{\xi}_i" />.
 
 The hyperparameter <img src="https://latex.codecogs.com/svg.latex?\large\color{White}C" /> can be configured such that as it increases, the tolerance for points outside <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\epsilon" /> increases. If <img src="https://latex.codecogs.com/svg.latex?\large\color{White}C" />, approaches `0`, the tolerance depletes until it becomes the classic hard-margin boundary (less room for errors).
 
