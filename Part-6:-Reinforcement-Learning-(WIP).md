@@ -26,29 +26,30 @@ Types of tasks,
 
 ### Approaches in Implementation
 
+<img src="https://lilianweng.github.io/lil-log/assets/images/RL_algorithm_categorization.png" width="400" height="auto" />
+
+(Source: [Lilian Weng, 2018](https://lilianweng.github.io/lil-log/2018/02/19/a-long-peek-into-reinforcement-learning.html))
+
 There are mainly three ways to implement,
 
 1. **[Value-based](https://jonathan-hui.medium.com/rl-value-learning-24f52b49c36d)**: The approach is to find the optimal value function that gives the maximum value at a state under any policy, which the agent expects the long-term return at any state(s) under its policy.
-    - Examples are [Temporal difference (TD) learning](https://en.wikipedia.org/wiki/Temporal_difference_learning), [State–action–reward–state–action (SARSA)](https://en.wikipedia.org/wiki/State%E2%80%93action%E2%80%93reward%E2%80%93state%E2%80%93action), [Q-learning](https://en.wikipedia.org/wiki/Q-learning).
 
 2. **[Policy-based](https://jonathan-hui.medium.com/rl-policy-gradients-explained-9b13b688b146)**: The approach is to find the optimal policy that gives the maximum future rewards without using the value function. The agent tries to apply such a policy that the action performed in each step helps to maximize the future reward.
     - Algorithms that are not policy-based are called off-policy (and the converse is called on-policy).
     - There are mainly two types of policy:
         - Deterministic (Determined): The same action is produced by the policy at any state.
         - Stochastic (Random): Probability determines the produced action.
-    - Examples are [Stochastic Policy Gradients algorithm](https://towardsdatascience.com/self-learning-ai-agents-iv-stochastic-policy-gradients-b53f088fce20) and [REINFORCE algorithm](https://www.analyticsvidhya.com/blog/2020/11/reinforce-algorithm-taking-baby-steps-in-reinforcement-learning/)
 
 3. **[Model-based](https://jonathan-hui.medium.com/rl-model-based-reinforcement-learning-3c2b6f0aa323)**: The approach is to use a virtual model created for the environment, and let the agent explore the environment to learn from it.
-    - Examples are the [AlphaGo model](https://deepmind.com/research/case-studies/alphago-the-story-so-far) and [Dyna-Q algorithm](https://ranko-mosic.medium.com/online-planning-agent-dyna-q-algorithm-and-dyna-maze-example-sutton-and-barto-2016-7ad84a6dc52b).
 
 
-### Mathematical description
+### [Markov decision process (MDP)](https://en.wikipedia.org/wiki/Markov_decision_process)
 
-<img src="https://miro.medium.com/max/860/1*MBcie302iU3qbQPbhU0psw.png" width="300" height="auto" />
+<img src="https://miro.medium.com/max/968/1*NoV4y5BxjGs5PZD3gZzgpw.gif" width="300" height="auto" />
 
-(Source: [blackburn, 2019](https://towardsdatascience.com/introduction-to-reinforcement-learning-markov-decision-process-44c533ebf8da?gi=37d229b02f05))
+(Source: [Steve Roberts, 2021](https://towardsdatascience.com/tagged/markov-decision-process))
 
-The basic idea of the entire task is modeled as a [Markov decision process (MDP)](https://en.wikipedia.org/wiki/Markov_decision_process) as tuple <img src="https://latex.codecogs.com/svg.latex?\large\color{White}(S, A, \rho, R, \gamma)" />.
+The basic idea of the entire task is modeled as a MDP as tuple <img src="https://latex.codecogs.com/svg.latex?\large\color{White}(S, A, \rho, R, \gamma)" />.
 
 This is the **set of environment and agent states**,
 
@@ -72,7 +73,7 @@ The Markov process is the memory-less random process (e.g. a sequence of random 
 
 The **reward function** that returns the immediate reward,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{Orange}R\color{White}: A \times S \rightarrow \mathbb{R}" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{Orange}R\color{White}(s, a, s^{'}) \rightarrow \mathbb{R}" /><br>
 
 It takes in account of the current action <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a" /> and current state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}s" /> and next state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}s^{'}" /> from the matrices provided to return the immediate reward. <img src="https://latex.codecogs.com/svg.latex?\large\color{White}r_t" /> represents the returned reward at time <img src="https://latex.codecogs.com/svg.latex?\large\color{White}t" />.
 
@@ -92,33 +93,157 @@ Where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}r_{t+1}"
 
 The discount factor is added for continuous tasks (think of geometric series) as it never ends, so a factor is needed for the agent to re-think about future rewards as it may sum to infinity.
 
-
 Now onto the **policy**, it is a probability distribution over action <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a \in A"/> for each state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}s \in S"/> where,
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{Orange}\pi(a|s) \color{White} = P[a_t = a | s_t = s]" /><br>
 
-This describes that if an agent at time <img src="https://latex.codecogs.com/svg.latex?\large\color{White}t" /> follows the policy then <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\pi(a|s)" /> is the probability that the agent is taking action <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a" /> at particular time step <img src="https://latex.codecogs.com/svg.latex?\large\color{White}t "/>.
+This describes that if an agent at time <img src="https://latex.codecogs.com/svg.latex?\large\color{White}t" /> follows the policy <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\pi" /> then <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\pi(a|s)" /> is the probability that the agent is taking action <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a" /> at particular time step <img src="https://latex.codecogs.com/svg.latex?\large\color{White}t "/>.
 
-The **value function** (also known as the **state-value** function) determines how good it is for an agent to stay at a particular state. When an agent is following the policy for the next states until it reaches the terminate state, it is denoted as this for all states,
+<img src="https://miro.medium.com/max/1400/1*FbAckmJ5lGMmK8QMolK65Q.png" width="500" height="auto" />
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{Orange}v_{\pi}(s) \color{White} = E_{\pi}[G_t | s_t = s] = E_{\pi}[\sum_{k=0}^{\infty} {\gamma}^t r_{t+k+1} | s_t = s]" /><br>
+(Source: [Jonathan Hui, 2018](https://jonathan-hui.medium.com/rl-value-learning-24f52b49c36d) - _Value function in representation of matrix for the reward at a point after several iterations_)
 
-This gives the expected returns starting from the initing state to the successor states based on the policy, and the value of a state is not stochastic even if the returns are stochastic as it is merely the expectation of returns. The terminal state will also return `0` always,
+The **value function** (also known as the **state-value function**) determines how good it is for an agent to stay at a particular state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}s"/>. When an agent is following the policy <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\pi" /> for the next states until it reaches the terminate state, it is denoted as this for any state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}s" />,
 
-<img src="https://miro.medium.com/max/1400/1*p5KQnP1rwTcXFooMF0n-TA.png" width="300" height="auto" />
+<img src="https://latex.codecogs.com/svg.latex?\large\color{Orange}v_{\pi}(s) \color{White} = E_{\pi}\left[G_t | s_t = s\right] = E_{\pi}\left[\sum_{k=0}^{\infty} {\gamma}^t r_{t+k+1} | s_t = s\right]" /><br>
 
-(Source: [blackburn, 2019](https://towardsdatascience.com/introduction-to-reinforcement-learning-markov-decision-process-44c533ebf8da?gi=37d229b02f05))
+This gives the expected returns starting from the initing state to the successor states based on the policy <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\pi" />, and the value of a state is not stochastic even if the returns are stochastic as it is merely the expectation of returns. The terminal state will also return `0` always.
 
-#### [Bellman Equation](https://en.wikipedia.org/wiki/Bellman_equation)
+<img src="https://www.baeldung.com/wp-content/uploads/sites/4/2020/12/q-learning-state-action.png" width="350" height="auto" />
 
-To find optimal policies and their value function, we use the Bellman equation. Policies changes with the agent's experience which will lead to a different value function. The optimal value function gives the maximum value compared to all other functions.
+(Source: [baeldung, 2021](https://www.baeldung.com/cs/epsilon-greedy-q-learning) - _The idea of an action transitioning to the next state and its relevant reward_)
 
-The Bellman equation states that the value function can be decomposed into two parts: (1 - _orange_) the immediate reward <img src="https://latex.codecogs.com/svg.latex?\large\color{White}r_{t+1}" />, and (2 - _green_) the discounted value of successor states.
+The **q-function** (also known as the **state-action value function**) determines how good it is for an agent to take any action in a state 
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{Orange}q_{\pi}(s, a) \color{White} = E_{\pi}\left[G_t | s_t=s, a_t=a\right] = E_{\pi}\left[\sum_{k=0}^{\infty} {\gamma}^t r_{t+k+1} | s_t = s, a_t = a\right]" /><br>
+
+This gives us the value of performing action <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a" /> in a state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}s"/> with policy <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\pi" />.
 
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}v_{\pi}(s) = \color{Orange}\left(E_{\pi}[r_{t+1} | s_t = s]\right)\color{White} + \color{Green}\left(E_{\pi}[\gamma v_{\pi}(s_{t+1}) | s_t = s ]\right)" /><br>
+### [Bellman Equation](https://www.cs.cmu.edu/~mgormley/courses/10601-s17/slides/lecture26-ri.pdf)
+
+<img src="https://storage.googleapis.com/algodailyrandomassets/curriculum/dynamic-programming/dp1.png" width="400" height="auto" />
+
+<img src="https://storage.googleapis.com/algodailyrandomassets/curriculum/dynamic-programming/dp3.png" width="400" height="auto" />
+
+(source: [algodaily.com, n.d.](https://algodaily.com/lessons/memoization-in-dynamic-programming))
+
+[Dynamic programming](https://en.wikipedia.org/wiki/Dynamic_programming) (DP) is an algorithmic technique for solving an optimization problem by breaking it down into simpler subproblems and then solving these sub-problems recursively (e.g. fibonacci where `fib(n) = fib(n-1) + fib(n-2), for n > 1`).
+
+The Bellman equation is a mathematical optimization method associated with DP that expresses a recursive relationship between the values of the states, that is the value of being in state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}s" /> in addition to being in the state we might transition into <img src="https://latex.codecogs.com/svg.latex?\large\color{White}s^{'}"/>. This relationship allows us to form updated rules to approximate the later state-value and state-action function of the MDP.
+
+<img src="https://s3-ap-south-1.amazonaws.com/av-blog-media/wp-content/uploads/2018/09/im_13.png" width="200" height="auto" />
+
+(Source: [Yash Bonde, 2019](https://yashbonde.github.io/blogs/bartosutton/chap3.html) - _State-value function representation_)
+
+The Bellman equation for the **state-value function** is represented as such,
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{Orange}v_{\pi}(s) \color{White} = \sum_{a \in A} \pi(a|s) \sum_{s^{'} \in S} \rho_{(s,s^{'})}^a \left[ R(s,a,s^{'}) + \gamma v_{\pi}(s^{'}) \right]" /><br>
+
+<img src="https://lilianweng.github.io/lil-log/assets/images/bellman_equation.png" width="300" height="auto" />
+
+(Source: [Lilian Weng, 2018](https://lilianweng.github.io/lil-log/2018/02/19/a-long-peek-into-reinforcement-learning.html) - _State-action function representation_)
+
+The Bellman equation for the **state-action function** is represented as such,
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{Orange}q_{\pi}(s,a) \color{White} = \sum_{s^{'} \in S} \rho_{(s,s^{'})}^a  \left[  R(s,a,s^{'}) + \gamma \sum_{a^{'} \in A} \pi(a^{'}|s) q_{\pi}(s^{'}, a^{'}) \right]" /><br>
+
+Seeing the above diagram, we can see the relations between <img src="https://latex.codecogs.com/svg.latex?\large\color{White}v_{\pi}(s)" /> and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}q_{\pi}(s,a)" />,
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{Orange}q_{\pi}(s,a) \color{White} = \sum_{s^{'} \in S} \rho_{(s,s^{'})}^a  \left[  R(s,a,s^{'}) + \gamma \color{Orange}v_{\pi}(s^{'}) \color{White}\right]" /><br>
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{Orange}v_{\pi}(s) \color{White} = \sum_{a \in A} \pi(a|s) \color{Orange}q_{\pi}(s,a)" /><br>
 
 
+#### Idea behind finding the Optimal Policy
+
+<img src="https://yashbonde.github.io/blogs/bartosutton/assets/modified_backup.png" width="400" height="auto" />
+
+(Source: [Yash Bonde, 2019](https://yashbonde.github.io/blogs/bartosutton/chap3.html) - _Backup diagrams. Left is state-value function, Right is the state-action function. With <img src="https://latex.codecogs.com/svg.latex?\large\color{White}r = R(s,a,s^{'})" />_)
+
+The goal is to find the optimal policy where ,
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}v_{*}(s) := max_{(\pi)}\{v_{\pi}(s)\} = v_{\pi_{*}}(s),\ \ \forall s \in S" /><br>
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}q_{*}(s,a) := max_{(\pi)}\{q_{\pi}(s,a)\} = q_{\pi_{*}}(s, a)\ \ \forall s \in S, \forall a \in A" /><br>
+
+The idea behind finding the optimal policy is in this iterative step where,
+
+<img src="https://raw.githubusercontent.com/oooookk7/machine-learning-a-to-z/master/optimal-policy-step1.png" width="500" height="auto" />
+
+<img src="https://raw.githubusercontent.com/oooookk7/machine-learning-a-to-z/master/optimal-policy-final-result.png" width="350" height="auto" />
+
+(Source: [Barnabás Póczos, Carnigie Mellon, 2017](https://www.cs.cmu.edu/~mgormley/courses/10601-s17/slides/lecture26-ri.pdf) _Scenario for 4 states (A,B,C,D) and 2 actions (1,2), where policies are to choose only action 1, 2 or mixed_)
+
+### Implementations and Approaches
+
+Here's the general overview of what each approaches aims to achieve,
+
+1. Given policy <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\pi" />, what are <img src="https://latex.codecogs.com/svg.latex?\large\color{White}v_{\pi}(s)" /> and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}q_{\pi}(s,a)" />?
+
+2. Given policy <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\pi" />, can we create another policy <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\pi^{'}" /> such that <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\pi^{'} \geq \pi" /> where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}v_{\pi^{'}}(s) \geq v_{\pi}(s)\ \forall s \in S" />?
+
+3. How can we find the optimal policy <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\pi_{*}" />?
+
+#### Types of policies
+
+<img src="https://machinelearningmastery.com/wp-content/uploads/2019/08/Histogram-Plots-of-Differently-Sized-Monte-Carlo-Samples-from-the-Target-Function.png" width="300" height="auto" />
+
+(Source: [Jason Brownlee, 2019](https://machinelearningmastery.com/monte-carlo-sampling-for-probability/) - _Example of Monte Carlo sampling for the value function probability distribution_)
+
+- **Deterministic**: For every state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}s" /> there is a clear action <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a" /> take the agent can take (e.g. we know for 100% that action <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a" /> will be taken from state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}s" />).
+- **Stochastic**: For every state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}s" />, there is no clear defined action <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a" />, and actions taken are in a form of probability distribution (e.g. 70% chance of action <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a_i" /> instead of 20% <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a_j" /> and 10% <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a_k" />.
+
+
+#### Types of approaches
+
+
+<img src="https://lilianweng.github.io/lil-log/assets/images/TD_MC_DP_backups.png" width="650" height="auto" />
+
+(Source: [Lilian Weng, 2018](https://lilianweng.github.io/lil-log/2018/02/19/a-long-peek-into-reinforcement-learning.html) - _Distinct differences between MC and TD approach where one needs to reach terminal to generate estimate_)
+
+- **Model-based** approaches, where parameters such as <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\rho" /> and reward function <img src="https://latex.codecogs.com/svg.latex?\large\color{White}R(s,a,s^{'})" /> are known (which means deterministic policy).
+
+   - **[Policy Iteration](https://medium.com/@pesupavish/policy-iteration-easy-example-d3fd1eb98c6c)**: Finds the optimal policy from given states and actions through iterations.
+      1. Starts with a random policy.
+      2. Find the value function of that policy (policy evaluation step), where the value function is obtained using the Bellman operator.
+      3. Find a new (improved) policy based on the previous value function.
+      4. Repeat step until converges to optimal function.
+
+   - **[Value iteration](https://towardsdatascience.com/the-value-iteration-algorithm-4714f113f7c5)**: Finds the optimal value function from given states and actions through iterations.
+      1. Starts with a random value function.
+      2. Find a new (improved) value function based on the previous value function.
+      3. Repeat step until converges to optimal value function.
+      4. Obtain optimal policy from value function using the Bellman operator.
+
+- **Model-free** approaches, where parameters unlike the model-based ought to be known (which means stochastic policy).
+
+   - **[Monte Carlo method (MC)](https://towardsdatascience.com/introduction-to-reinforcement-learning-rl-part-5-monte-carlo-methods-25067003bb0f)**: Estimates the value function (as a distribution) for a policy by sampling returns till <img src="https://latex.codecogs.com/svg.latex?\large\color{White}n" /> times (until terminal state) and averaging it by <img src="https://latex.codecogs.com/svg.latex?\large\color{White}n" />.
+
+   - **[Temporal Difference](https://medium.com/@violante.andre/simple-reinforcement-learning-temporal-difference-learning-e883ea0d65b0)**: Estimates the value function (as a distribution) for a policy by learning from past episodes of experience (is able to learn from incomplete episodes) and need not track the episode up to termination (e.g. estimating from short-term differences).
+
+
+
+
+
+
+
+
+
+#### Greedy Policy
+
+To create the greatest exploitation, the greedy policy can be implemented where the agent constantly performs the action that is believed to yield the highest expected reward but does not allow the agent to explore at all.
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\pi(s,a) = \begin{cases}1, & if\ a = argmax_{(a)}(q(s,a)) \\ 0,& else \end{cases}" /><br>
+
+
+
+
+
+Suppose there is some agent in state s and he moves this state to other state s'. How good is it for the robot to be in the state s
+
+
+Suppose, there is a robot in some state (s) and then he moves from this state to some other state (s’). Now, the question is how good it was for the robot to be in the state(s). Using the Bellman equation, we can that it is the expectation of reward it got on leaving the state(s) plus the value of the state (s’) he moved to.
 
 
 
