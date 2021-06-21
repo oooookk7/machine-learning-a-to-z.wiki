@@ -310,16 +310,24 @@ Where finding for the <img src="https://latex.codecogs.com/svg.latex?\large\colo
 (Source: [Nishant Nikhil, 2016](https://www.quora.com/What-are-the-objective-functions-of-hard-margin-and-soft-margin-SVM))
 
 <img src="https://i.ytimg.com/vi/7vSGI9FCCaY/maxresdefault.jpg" width="500" height="auto" />
+<img src="https://sandipanweb.files.wordpress.com/2018/04/svm_slack.png?w=676" width="450" height="auto" />
 
-(Source: [Pankaj Porwal, 2020](https://www.youtube.com/watch?v=7vSGI9FCCaY))
+(Source: [Pankaj Porwal, 2020](https://www.youtube.com/watch?v=7vSGI9FCCaY)) (Source: [Sandipan Dey, 2018](https://www.datasciencecentral.com/profiles/blogs/implementing-a-soft-margin-kernelized-support-vector-machine))
 
 Unlike the hard margin, it modifies the former by extending the margin to prevent overfitting, but this process may result in underfitting,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}min_{(\mathbf{w}, b, \mathbf{\xi})}\{ \frac{1}{2} \left \| \mathbf{w} \right \|^2 + C \sum_{i=1}^{n} |{\xi}_i| \ |\ y_i(\mathbf{w} \cdot \mathbf{x}_i - b) \geq 1 - |{\xi}_i|, \forall\ i \in [1, n]\}" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}min_{(\mathbf{w}, b, \mathbf{\xi})}\{ \frac{1}{2} \left \| \mathbf{w} \right \|^2 + C \sum_{i=1}^{n} |{\xi}_i| \ |\ y_i(\mathbf{w} \cdot \mathbf{x}_i - b) \geq 1 - |{\xi}_i|, \forall\ i \in [1, n] \}" /><br>
 
-Because the algorithm may not work for all data points, we need to account for the possibility of errors larger than <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\epsilon" /> (the margin width) using the slack variables <img src="https://latex.codecogs.com/svg.latex?\large\color{White}{\xi}_i" />, which are points that are incorrectly classified from the margin (or within the margin band).
+Because the algorithm may not work for all data points, we need to account for the possibility of errors larger than <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\epsilon" /> (the margin width) using the slack variables <img src="https://latex.codecogs.com/svg.latex?\large\color{White}{\xi}_i" />, which are points that are incorrectly classified from the margin (or within the margin band). 
 
-The hyperparameter <img src="https://latex.codecogs.com/svg.latex?\large\color{White}C" /> can be configured such that as it increases, the tolerance for points outside <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\epsilon" /> increases. If <img src="https://latex.codecogs.com/svg.latex?\large\color{White}C" />, approaches `0`, the tolerance depletes until it becomes the classic hard-margin boundary (less room for errors).
+Slack variables that are,
+
+- Within the margin are <img src="https://latex.codecogs.com/svg.latex?\large\color{White}0 < \xi < 1" />
+- Outside the margin (opposite side) are <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\xi > 1" />
+- On the hyperline is <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\xi=1" />.
+- Are the support (`0`) or classified correctly are <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\xi \leq 0" />
+
+The hyperparameter <img src="https://latex.codecogs.com/svg.latex?\large\color{White}C" /> can be configured such that as it increases, the tolerance for points outside <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\epsilon" /> increases. If <img src="https://latex.codecogs.com/svg.latex?\large\color{White}C" />, approaches `0`, the tolerance depletes until it has less room for errors.
 
 To know more about choosing the best <img src="https://latex.codecogs.com/svg.latex?\large\color{White}C" /> value, read more [here](https://towardsdatascience.com/an-introduction-to-support-vector-regression-svr-a3ebc1672c2). Read more [here](https://martin-thoma.com/svm-with-sklearn/) on the dual problem.
 
