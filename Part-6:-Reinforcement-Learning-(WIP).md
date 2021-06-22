@@ -190,6 +190,28 @@ The general idea is to find the optimal policy such that,
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}q_{*}(s,a) := max_{(\pi)}\{q_{\pi}(s,a)\} = q_{\pi_{*}}(s, a)\ \ \forall s \in S, \forall a \in A" /><br>
 
+### Implementations and Approaches
+
+Here's the general overview of what each approaches aims to achieve,
+
+1. Given policy <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\pi" />, what are <img src="https://latex.codecogs.com/svg.latex?\large\color{White}v_{\pi}(s)" /> and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}q_{\pi}(s,a)" />?
+
+2. Given policy <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\pi" />, can we create another policy <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\pi^{'}" /> such that <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\pi^{'} \geq \pi" /> where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}v_{\pi^{'}}(s) \geq v_{\pi}(s)\ \forall s \in S" />?
+
+3. How can we find the optimal policy <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\pi_{*}" />?
+
+#### Types of policies
+
+- **Deterministic**: For every state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}s" /> there is a clear action <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a" /> take the agent can take (e.g. we know for 100% that action <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a" /> will be taken from state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}s" />).
+- **Stochastic**: For every state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}s" />, there is no clear defined action <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a" />, and actions taken are in a form of probability distribution (e.g. 70% chance of action <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a_i" /> instead of 20% <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a_j" /> and 10% <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a_k" />.
+
+#### Types of approaches
+
+- **Model-based** approaches, where parameters such as <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\rho" /> and reward function <img src="https://latex.codecogs.com/svg.latex?\large\color{White}R(s,a,s^{'})" /> are known.
+   - Examples are Policy Iteration and Value Iteration.
+- **Model-free** approaches, where parameters unlike the model-based ought to be known.
+   - Examples are the Monte Carlo method and the Temporal Difference learning.
+
 ### [Policy Iteration](https://medium.com/@pesupavish/policy-iteration-easy-example-d3fd1eb98c6c)
 
 <img src="https://raw.githubusercontent.com/oooookk7/machine-learning-a-to-z/master/optimal-policy-step1.png" width="400" height="auto" />
@@ -220,7 +242,7 @@ The general idea can be summed up as,
 
 Notice it can be written as such too,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}v_{*}(s) = argmax_{(a \in A)}(q_{*}(s,a))" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}v_{*}(s) = argmax_{(a \in A)}(q_{*}(s,a)),\ \forall s \in S" /><br>
 
 <img src="https://miro.medium.com/max/1712/1*MsD6og8hCReDO24T8iZfNw.png" width="400" height="auto" />
 
@@ -238,52 +260,31 @@ The algorithm works as such,
 
 (Source: [Jason Brownlee, 2019](https://machinelearningmastery.com/monte-carlo-sampling-for-probability/) - _Example of Monte Carlo sampling for the value function probability distribution_)
 
+<img src="https://miro.medium.com/max/1400/1*lvKgrZWmJJx5hptGx-VghA.png" width="400" height="auto" />
 
+(Source: [Sagi Shaier, 2020](https://towardsdatascience.com/introduction-to-reinforcement-learning-rl-part-5-monte-carlo-methods-25067003bb0f) - _Example of a first-visit MC_)
 
+Estimates the value function for a policy by sampling returns till <img src="https://latex.codecogs.com/svg.latex?\large\color{White}n" /> times (until terminal state) and averaging it by <img src="https://latex.codecogs.com/svg.latex?\large\color{White}n" />.
 
-### Implementations and Approaches
-
-Here's the general overview of what each approaches aims to achieve,
-
-1. Given policy <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\pi" />, what are <img src="https://latex.codecogs.com/svg.latex?\large\color{White}v_{\pi}(s)" /> and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}q_{\pi}(s,a)" />?
-
-2. Given policy <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\pi" />, can we create another policy <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\pi^{'}" /> such that <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\pi^{'} \geq \pi" /> where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}v_{\pi^{'}}(s) \geq v_{\pi}(s)\ \forall s \in S" />?
-
-3. How can we find the optimal policy <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\pi_{*}" />?
-
-#### Types of policies
-
-- **Deterministic**: For every state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}s" /> there is a clear action <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a" /> take the agent can take (e.g. we know for 100% that action <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a" /> will be taken from state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}s" />).
-- **Stochastic**: For every state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}s" />, there is no clear defined action <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a" />, and actions taken are in a form of probability distribution (e.g. 70% chance of action <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a_i" /> instead of 20% <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a_j" /> and 10% <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a_k" />.
-
-
-#### Types of approaches
-
+### [Temporal Difference](https://towardsdatascience.com/intro-to-reinforcement-learning-temporal-difference-learning-sarsa-vs-q-learning-8b4184bb4978)
 
 <img src="https://lilianweng.github.io/lil-log/assets/images/TD_MC_DP_backups.png" width="650" height="auto" />
 
 (Source: [Lilian Weng, 2018](https://lilianweng.github.io/lil-log/2018/02/19/a-long-peek-into-reinforcement-learning.html) - _Distinct differences between MC and TD approach where one needs to reach terminal to generate estimate_)
 
+Estimates the value function for a policy by learning from past episodes of experience (is able to learn from incomplete episodes) and need not track the episode up to termination (e.g. estimating from short-term differences).
+
 <img src="https://i.stack.imgur.com/OMzXf.png" width="600" height="auto" />
 
 (Source: [Zhongyu Kuang, 2016](https://stackoverflow.com/questions/40121969/q-learning-updating-frequency) - _Formula of q-learning function_)
 
-- **Model-based** approaches, where parameters such as <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\rho" /> and reward function <img src="https://latex.codecogs.com/svg.latex?\large\color{White}R(s,a,s^{'})" /> are known.
+One example is [Q-learning](https://en.wikipedia.org/wiki/Q-learning), which is a form of TD learning except it seeks to find the state-action function instead of the state-value function.
 
-   - **[Policy Iteration](https://medium.com/@pesupavish/policy-iteration-easy-example-d3fd1eb98c6c)**: Finds the optimal policy from given states and actions through iterations.
+The parameters are,
 
-   - **[Value iteration](https://towardsdatascience.com/the-value-iteration-algorithm-4714f113f7c5)**: Finds the optimal value function from given states and actions through iterations.
-      
-
-- **Model-free** approaches, where parameters unlike the model-based ought to be known.
-
-   - **[Monte Carlo method (MC)](https://towardsdatascience.com/introduction-to-reinforcement-learning-rl-part-5-monte-carlo-methods-25067003bb0f)**: Estimates the value function for a policy by sampling returns till <img src="https://latex.codecogs.com/svg.latex?\large\color{White}n" /> times (until terminal state) and averaging it by <img src="https://latex.codecogs.com/svg.latex?\large\color{White}n" />.
-
-   - **[Temporal Difference](https://medium.com/@violante.andre/simple-reinforcement-learning-temporal-difference-learning-e883ea0d65b0)**: Estimates the value function for a policy by learning from past episodes of experience (is able to learn from incomplete episodes) and need not track the episode up to termination (e.g. estimating from short-term differences).
-     - Note that [Q-learning](https://en.wikipedia.org/wiki/Q-learning) is a form of TD learning except it seeks to find the state-action function instead of the state-value function.
-        - Learning Rate: Determines the extent to newly acquired information overrides old information. `0` means the agent learns nothing, and `1` makes the agent consider only the most recent information.
-        - Discount Factor: Determines the importance of future rewards. `0` makes the agent only consider current rewards (short-sighted), approaching `1` makes it strive for long-term high reward.
-        - Initial Conditions (`Q0`): Q-learning assumes an initial condition before the first update. High initial values can encourage exploration.
+- Learning Rate: Determines the extent to newly acquired information overrides old information. `0` means the agent learns nothing, and `1` makes the agent consider only the most recent information.
+- Discount Factor: Determines the importance of future rewards. `0` makes the agent only consider current rewards (short-sighted), approaching `1` makes it strive for long-term high reward.
+- Initial Conditions (`Q0`): Q-learning assumes an initial condition before the first update. High initial values can encourage exploration.
 
 
 ## Exploration-Exploitation Dilemma
