@@ -221,9 +221,9 @@ Here's the general overview of what each approaches aims to achieve,
 The problem is that we don't know what the the model parameters such as the <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\rho" /> and reward function <img src="https://latex.codecogs.com/svg.latex?\large\color{White}R(s,a,s^{'})" /> are, so the ways to approach it are,
 
 - **Model-based** approach where it attempts to learn the model parameters and understand the environment to estimate the value function by iterating every state and action.
-   - Examples are Policy Iteration and Value Iteration. It's like an
+   - Examples are Policy Iteration and Value Iteration.
 
-- **Model-free** approach where it attempts to estimate the best value function through experienced based on rewards received for each state and action.
+- **Model-free** approach where it attempts to estimate the best value function through experience based on rewards received for each state and action.
    - Examples are the Monte Carlo method and the Temporal Difference learning.
 
 ### [Policy Iteration](https://medium.com/@pesupavish/policy-iteration-easy-example-d3fd1eb98c6c)
@@ -240,8 +240,10 @@ The general idea can be summed up as,
 
 The algorithm works as such,
 
-1. Start with a random policy.
-2. Find the optimal policy function by ensuring it converges with the state-action function, where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\pi_n(s) \geq \pi_{n+1}(s)" />, and the state-action function converges to the same value as the policy value for each state.
+1. Start with a policy.
+2. At the policy evaluation stage, find the optimal policy function.
+3. At the policy improvement stage, ensure that policy converges with the state-action function, where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\pi_n(s) \geq \pi_{n+1}(s)" />.
+4. Optimal policy and state-value function are obtained.
 
 
 ### [Value iteration](https://towardsdatascience.com/the-value-iteration-algorithm-4714f113f7c5)
@@ -256,9 +258,9 @@ Notice it can be written as such too,
 
 The algorithm works as such,
 
-1. Initialise the state-value function.
-2. Find the optimal action for each state.
-3. Repeat step 2 until it converges to optimal function.
+1. Start with a state-value function.
+2. Find the optimal state-value function by finding the optimal action for each state.
+3. Optimal policy is obtained from the optimal state-value function.
 
 
 ### [Monte Carlo method (MC)](https://towardsdatascience.com/introduction-to-reinforcement-learning-rl-part-5-monte-carlo-methods-25067003bb0f)
