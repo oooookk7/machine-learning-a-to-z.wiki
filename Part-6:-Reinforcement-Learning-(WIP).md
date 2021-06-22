@@ -240,30 +240,6 @@ The general idea can be summed up as,
 
 The algorithm works as such,
 
-1. Initialise the policy function.
-2. 
-
-1. Set Θ
-2. Start with π(s|a) = [[1, .., 1], .., [1, ..]]
-3. Find V(s),
-    a. Set Δ = 0
-    b. For each s ∈ S,
-        1. Find max{V(s)}
-        2. Set Δ = max(Δ, |V_max - V[s]|)
-        3. V[s] = V_max
-    c. If Θ < Δ, repeat b
-4. Check if convergent,
-    a. For s ∈ S,
-        1. Find max{Q(s, a ∈ A)}
-        2. If Q_max != V[s], not CONVERGENT
-    b. If not CONVERGENT, repeat a 
-5. Return π(s|a) and v(s)
-
-Useful equations,
-Q*(s, a) = ρ(s,s')^a * [R(s, a, s') + γ * V*(s')]
-V*(s) = π(s|a) * (Q*(s, a))
-
-
 1. Start with a random policy.
 2. Find the optimal policy function by ensuring it converges with the state-action function, where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\pi_n(s) \geq \pi_{n+1}(s)" />, and the state-action function converges to the same value as the policy value for each state.
 
