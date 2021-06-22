@@ -4,7 +4,7 @@
 
 (Source: [Ali Mousavi, 2020](https://ai.googleblog.com/2020/04/off-policy-estimation-for-infinite.html))
 
-Reinforcement learning is learning what to do and map situations to actions that lead to the maximized numerical reward signal with a given task or problem statement in mind. The learner is not given an idea of the actions to take but instead "learns" to discover which action to take that yields the maximum reward. 
+Reinforcement learning is learning what to do and map situations to actions that lead to the maximized numerical reward signal with a given task or problem statement in mind. The learner is not given an idea of the actions to take but instead "learns" to discover which action to take that yields the maximum reward.
 
 Some of the key terms are,
 
@@ -12,16 +12,16 @@ Some of the key terms are,
 - **Environment**: Situation in which the agent is present or surrounded by and learns from.
 - **Action**: Actions that are moves taken by the agent within the environment.
 - **State**: Situation returned by the environment after each action taken by the agent.
-- **Reward**: Feedback returned to the agent from the environment to evaluate the action of the agent. 
+- **Reward**: Feedback returned to the agent from the environment to evaluate the action of the agent.
 - **Policy**: Strategy applied by the agent for the next action based on the current state, and it can be a simple function or a lookup table.
-- **Value**: Expected long-term return with discount factor opposed to the short-term reward. 
+- **Value**: Expected long-term return with discount factor opposed to the short-term reward.
 - **Discount**: Factor to reduce the long-term reward for adjustment (e.g. adjustment for a short-sighted robot that cannot optimize sum reward with uncertainty when it would be powered off).
-- **Model**: Mimics the behavior of the environment so that inferences can be made on how the environment will behave with the help of the model, which is useful for planning in consideration of all future situations before implementation. 
+- **Model**: Mimics the behavior of the environment so that inferences can be made on how the environment will behave with the help of the model, which is useful for planning in consideration of all future situations before implementation.
 
 Types of tasks,
 
 - **Episodic**: Have a terminal state and each episode is independent (e.g. racing game).
-- **Continuous**: Does not have a terminate state and task goes on and on (e.g. improving to code well). 
+- **Continuous**: Does not have a terminate state and task goes on and on (e.g. improving to code well).
 
 
 ### Approaches in Implementation
@@ -132,7 +132,7 @@ This gives the expected returns starting from the initing state to the successor
 
 (Source: [baeldung, 2021](https://www.baeldung.com/cs/epsilon-greedy-q-learning) - _The idea of an action transitioning to the next state and its relevant reward_)
 
-The **q-function** (also known as the **state-action value function**) determines how good it is for an agent to take any action in a state 
+The **q-function** (also known as the **state-action value function**) determines how good it is for an agent to take any action in a state
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{Orange}q_{\pi}(s, a) \color{White} = E_{\pi}\left[G_t | s_t=s, a_t=a\right] = E_{\pi}\left[\sum_{k=0}^{\infty} {\gamma}^t r_{t+k+1} | s_t = s, a_t = a\right]" /><br>
 
@@ -203,13 +203,27 @@ Here's the general overview of what each approaches aims to achieve,
 #### Types of policies
 
 - **Deterministic**: For every state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}s" /> there is a clear action <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a" /> take the agent can take (e.g. we know for 100% that action <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a" /> will be taken from state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}s" />).
+    - One example is <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\pi(s) = a,\ s \in S, a \in A" />.
+
 - **Stochastic**: For every state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}s" />, there is no clear defined action <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a" />, and actions taken are in a form of probability distribution (e.g. 70% chance of action <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a_i" /> instead of 20% <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a_j" /> and 10% <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a_k" />.
+    - One example is <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\pi(s|a) = a,\ s \in S, a \in A" />.
 
 #### Types of approaches
 
-- **Model-based** approaches, where parameters such as <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\rho" /> and reward function <img src="https://latex.codecogs.com/svg.latex?\large\color{White}R(s,a,s^{'})" /> are known.
-   - Examples are Policy Iteration and Value Iteration.
-- **Model-free** approaches, where parameters unlike the model-based ought to be known.
+<img src="https://www.researchgate.net/publication/295192403/figure/fig1/AS:339916694278146@1458053863909/Model-free-and-model-based-learning.png" width="500" height="auto" />
+
+(Source: [George Christopoulos et., 2017](https://www.researchgate.net/publication/295192403_Toward_an_Understanding_of_Dynamic_Moral_Decision_Making_Model-Free_and_Model-Based_Learning))
+
+<img src="https://qph.fs.quoracdn.net/main-qimg-8391ec908048aceeefcce6dd07bf3d81" width="300" height="auto">
+
+(Source: [Sadid Hasan, 2018](https://www.quora.com/What-is-the-difference-between-model-based-and-model-free-reinforcement-learning))
+
+The problem is that we don't know what the the model parameters such as the <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\rho" /> and reward function <img src="https://latex.codecogs.com/svg.latex?\large\color{White}R(s,a,s^{'})" /> are, so the ways to approach it are,
+
+- **Model-based** approach where it attempts to learn the model parameters and understand the environment to estimate the value function by iterating every state and action.
+   - Examples are Policy Iteration and Value Iteration. It's like an
+
+- **Model-free** approach where it attempts to estimate the best value function through experienced based on rewards received for each state and action.
    - Examples are the Monte Carlo method and the Temporal Difference learning.
 
 ### [Policy Iteration](https://medium.com/@pesupavish/policy-iteration-easy-example-d3fd1eb98c6c)
@@ -270,7 +284,7 @@ Estimates the value function for a policy by sampling returns till <img src="htt
 
 <img src="https://lilianweng.github.io/lil-log/assets/images/TD_MC_DP_backups.png" width="650" height="auto" />
 
-(Source: [Lilian Weng, 2018](https://lilianweng.github.io/lil-log/2018/02/19/a-long-peek-into-reinforcement-learning.html) - _Distinct differences between MC and TD approach where one needs to reach terminal to generate estimate_)
+(Source: [Lilian Weng, 2018](https://lilianweng.github.io/lil-log/2018/02/19/a-long-peek-into-reinforcement-learning.html) - _Distinct differences between MC and TD approach where one needs to reach terminal to generate an estimate, and the dynamic programming a show of a model-based approach_)
 
 Estimates the value function for a policy by learning from past episodes of experience (is able to learn from incomplete episodes) and need not track the episode up to termination (e.g. estimating from short-term differences).
 
@@ -305,7 +319,7 @@ One famous example is the multi-armed bandit problem.
 
 (Source: [Lilian Weng, 2018](https://lilianweng.github.io/lil-log/2018/01/23/the-multi-armed-bandit-problem-and-its-solutions.html))
 
-This is a classic problem that well demonstrates the exploration vs exploitation dilemma. Imagine you are in a casino facing multiple slot machines and each is configured with an unknown probability of how likely you can get a reward at one play. 
+This is a classic problem that well demonstrates the exploration vs exploitation dilemma. Imagine you are in a casino facing multiple slot machines and each is configured with an unknown probability of how likely you can get a reward at one play.
 
 Then, what is the best strategy to achieve the highest long-term rewards?
 
