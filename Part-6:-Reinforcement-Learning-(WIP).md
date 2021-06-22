@@ -157,7 +157,7 @@ The Bellman equation is a mathematical optimization method associated with DP th
 
 The Bellman equation for the **state-value function** is represented as such,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{Orange}v_{\pi}(s) \color{White} = \sum_{a \in A} \pi(a|s) \sum_{s^{'} \in S} \rho_{(s,s^{'})}^a \left[ R(s,a,s^{'}) + \gamma v_{\pi}(s^{'}) \right]" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{Orange}v_{\pi}(s) \color{White} := \sum_{a \in A} \pi(a|s) \sum_{s^{'} \in S} \rho_{(s,s^{'})}^a \left[ R(s,a,s^{'}) + \gamma v_{\pi}(s^{'}) \right]" /><br>
 
 <img src="https://lilianweng.github.io/lil-log/assets/images/bellman_equation.png" width="300" height="auto" />
 
@@ -165,34 +165,81 @@ The Bellman equation for the **state-value function** is represented as such,
 
 The Bellman equation for the **state-action function** is represented as such,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{Orange}q_{\pi}(s,a) \color{White} = \sum_{s^{'} \in S} \rho_{(s,s^{'})}^a  \left[  R(s,a,s^{'}) + \gamma \sum_{a^{'} \in A} \pi(a^{'}|s) q_{\pi}(s^{'}, a^{'}) \right]" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{Orange}q_{\pi}(s,a) \color{White} := \sum_{s^{'} \in S} \rho_{(s,s^{'})}^a  \left[  R(s,a,s^{'}) + \gamma \sum_{a^{'} \in A} \pi(a^{'}|s) q_{\pi}(s^{'}, a^{'}) \right]" /><br>
 
 Seeing the above diagram, we can see the relations between <img src="https://latex.codecogs.com/svg.latex?\large\color{White}v_{\pi}(s)" /> and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}q_{\pi}(s,a)" />,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{Orange}q_{\pi}(s,a) \color{White} = \sum_{s^{'} \in S} \rho_{(s,s^{'})}^a  \left[  R(s,a,s^{'}) + \gamma \color{Orange}v_{\pi}(s^{'}) \color{White}\right]" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{Orange}q_{\pi}(s,a) \color{White} := \sum_{s^{'} \in S} \rho_{(s,s^{'})}^a  \left[  R(s,a,s^{'}) + \gamma \color{Orange}v_{\pi}(s^{'}) \color{White}\right]" /><br>
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{Orange}v_{\pi}(s) \color{White} = \sum_{a \in A} \pi(a|s) \color{Orange}q_{\pi}(s,a)" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{Orange}v_{\pi}(s) \color{White} := \sum_{a \in A} \pi(a|s) \color{Orange}q_{\pi}(s,a)" /><br>
 
 
-#### Idea behind finding the Optimal Policy
+## Finding the Optimal Function
 
 <img src="https://yashbonde.github.io/blogs/bartosutton/assets/modified_backup.png" width="400" height="auto" />
 
 (Source: [Yash Bonde, 2019](https://yashbonde.github.io/blogs/bartosutton/chap3.html) - _Backup diagrams. Left is state-value function, Right is the state-action function. With <img src="https://latex.codecogs.com/svg.latex?\large\color{White}r = R(s,a,s^{'})" />_)
 
-The goal is to find the optimal policy where ,
+<img src="https://miro.medium.com/max/2624/1*udhphWhqjadT-osAQhL6AQ.png" width="400" height="auto" />
+
+(Source: [Aditya Rastogi, 2019](https://towardsdatascience.com/elucidating-policy-iteration-in-reinforcement-learning-jacks-car-rental-problem-d41b34c8aec7))
+
+The general idea is to find the optimal policy such that,
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}v_{*}(s) := max_{(\pi)}\{v_{\pi}(s)\} = v_{\pi_{*}}(s),\ \ \forall s \in S" /><br>
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}q_{*}(s,a) := max_{(\pi)}\{q_{\pi}(s,a)\} = q_{\pi_{*}}(s, a)\ \ \forall s \in S, \forall a \in A" /><br>
 
-The idea behind finding the optimal policy is in this iterative step where,
+### [Policy Iteration](https://medium.com/@pesupavish/policy-iteration-easy-example-d3fd1eb98c6c)
 
-<img src="https://raw.githubusercontent.com/oooookk7/machine-learning-a-to-z/master/optimal-policy-step1.png" width="500" height="auto" />
+<img src="https://raw.githubusercontent.com/oooookk7/machine-learning-a-to-z/master/optimal-policy-step1.png" width="400" height="auto" />
 
 <img src="https://raw.githubusercontent.com/oooookk7/machine-learning-a-to-z/master/optimal-policy-final-result.png" width="350" height="auto" />
 
 (Source: [Barnabás Póczos, Carnigie Mellon, 2017](https://www.cs.cmu.edu/~mgormley/courses/10601-s17/slides/lecture26-ri.pdf) _Scenario for 4 states (A,B,C,D) and 2 actions (1,2), where policies are to choose only action 1, 2 or mixed_)
+
+The general idea can be summed up as,
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\pi_n(s) := argmax_{(a \in A)}(E[R(s,a,s^{'}) + \gamma v(s^{'})]),\ \pi_n(s) \geq \pi_{n+1}(s),\ \forall s \in S" /><br>
+
+<img src="https://miro.medium.com/max/1948/1*WwOaLxFvDDgY0Uk92FO6Rw.png" width="400" height="auto" />
+
+(Source: [Moustafa Alzantot, 2017](https://medium.com/@m.alzantot/deep-reinforcement-learning-demysitifed-episode-2-policy-iteration-value-iteration-and-q-978f9e89ddaa))
+
+The algorithm works as such,
+
+1. Start with a random policy based on a set of actions that can be done to reach the terminal state.
+2. Find another new policy using another set of actions that can be done to reach the terminal state.
+3. Repeat step until it converges to optimal function, where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\pi_n(s) \geq \pi_{n+1}(s)" />.
+
+### [Value iteration](https://towardsdatascience.com/the-value-iteration-algorithm-4714f113f7c5)
+
+The general idea can be summed up as,
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}v_{*}(s) := argmax_{(a \in A)}\left(\sum_{s^{'} \in S} \rho_{(s,s^{'})}^a \left[ R(s,a,s^{'}) + \gamma v_{*}(s^{'}) \right]\right),\ \forall s \in S" /><br>
+
+Notice it can be written as such too,
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}v_{*}(s) = argmax_{(a \in A)}(q_{*}(s,a))" /><br>
+
+<img src="https://miro.medium.com/max/1712/1*MsD6og8hCReDO24T8iZfNw.png" width="400" height="auto" />
+
+(Source: [Moustafa Alzantot, 2017](https://medium.com/@m.alzantot/deep-reinforcement-learning-demysitifed-episode-2-policy-iteration-value-iteration-and-q-978f9e89ddaa))
+
+The algorithm works as such,
+
+1. Initialise the state-value function to arbitrary values (actions, states) for initial.
+2. Find the optimal set of actions from the maximum state-action function that highest the highest for each state.
+3. Repeat step until converges to optimal value function for the set of actions.
+
+### [Monte Carlo method (MC)](https://towardsdatascience.com/introduction-to-reinforcement-learning-rl-part-5-monte-carlo-methods-25067003bb0f)
+
+<img src="https://machinelearningmastery.com/wp-content/uploads/2019/08/Histogram-Plots-of-Differently-Sized-Monte-Carlo-Samples-from-the-Target-Function.png" width="300" height="auto" />
+
+(Source: [Jason Brownlee, 2019](https://machinelearningmastery.com/monte-carlo-sampling-for-probability/) - _Example of Monte Carlo sampling for the value function probability distribution_)
+
+
+
 
 ### Implementations and Approaches
 
@@ -205,10 +252,6 @@ Here's the general overview of what each approaches aims to achieve,
 3. How can we find the optimal policy <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\pi_{*}" />?
 
 #### Types of policies
-
-<img src="https://machinelearningmastery.com/wp-content/uploads/2019/08/Histogram-Plots-of-Differently-Sized-Monte-Carlo-Samples-from-the-Target-Function.png" width="300" height="auto" />
-
-(Source: [Jason Brownlee, 2019](https://machinelearningmastery.com/monte-carlo-sampling-for-probability/) - _Example of Monte Carlo sampling for the value function probability distribution_)
 
 - **Deterministic**: For every state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}s" /> there is a clear action <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a" /> take the agent can take (e.g. we know for 100% that action <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a" /> will be taken from state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}s" />).
 - **Stochastic**: For every state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}s" />, there is no clear defined action <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a" />, and actions taken are in a form of probability distribution (e.g. 70% chance of action <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a_i" /> instead of 20% <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a_j" /> and 10% <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a_k" />.
@@ -228,16 +271,9 @@ Here's the general overview of what each approaches aims to achieve,
 - **Model-based** approaches, where parameters such as <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\rho" /> and reward function <img src="https://latex.codecogs.com/svg.latex?\large\color{White}R(s,a,s^{'})" /> are known.
 
    - **[Policy Iteration](https://medium.com/@pesupavish/policy-iteration-easy-example-d3fd1eb98c6c)**: Finds the optimal policy from given states and actions through iterations.
-      1. Starts with a random policy.
-      2. Find the value function of that policy (policy evaluation step), where the value function is obtained using the Bellman operator.
-      3. Find a new (improved) policy based on the previous value function.
-      4. Repeat step until converges to optimal function.
 
    - **[Value iteration](https://towardsdatascience.com/the-value-iteration-algorithm-4714f113f7c5)**: Finds the optimal value function from given states and actions through iterations.
-      1. Starts with a random value function.
-      2. Find a new (improved) value function based on the previous value function.
-      3. Repeat step until converges to optimal value function.
-      4. Obtain optimal policy from value function using the Bellman operator.
+      
 
 - **Model-free** approaches, where parameters unlike the model-based ought to be known.
 
