@@ -238,15 +238,35 @@ The general idea can be summed up as,
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\pi_n(s) := argmax_{(a \in A)}(E[R(s,a,s^{'}) + \gamma v(s^{'})]),\ \pi_n(s) \geq \pi_{n+1}(s),\ \forall s \in S" /><br>
 
-<img src="https://miro.medium.com/max/1948/1*WwOaLxFvDDgY0Uk92FO6Rw.png" width="400" height="auto" />
-
-(Source: [Moustafa Alzantot, 2017](https://medium.com/@m.alzantot/deep-reinforcement-learning-demysitifed-episode-2-policy-iteration-value-iteration-and-q-978f9e89ddaa))
-
 The algorithm works as such,
 
-1. Start with a random policy based on a set of actions that can be done to reach the terminal state.
-2. Find another new policy using another set of actions that can be done to reach the terminal state.
-3. Repeat step until it converges to optimal function, where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\pi_n(s) \geq \pi_{n+1}(s)" />.
+1. Initialise the policy function.
+2. 
+
+1. Set Θ
+2. Start with π(s|a) = [[1, .., 1], .., [1, ..]]
+3. Find V(s),
+    a. Set Δ = 0
+    b. For each s ∈ S,
+        1. Find max{V(s)}
+        2. Set Δ = max(Δ, |V_max - V[s]|)
+        3. V[s] = V_max
+    c. If Θ < Δ, repeat b
+4. Check if convergent,
+    a. For s ∈ S,
+        1. Find max{Q(s, a ∈ A)}
+        2. If Q_max != V[s], not CONVERGENT
+    b. If not CONVERGENT, repeat a 
+5. Return π(s|a) and v(s)
+
+Useful equations,
+Q*(s, a) = ρ(s,s')^a * [R(s, a, s') + γ * V*(s')]
+V*(s) = π(s|a) * (Q*(s, a))
+
+
+1. Start with a random policy.
+2. Find the optimal policy function by ensuring it converges with the state-action function, where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\pi_n(s) \geq \pi_{n+1}(s)" />, and the state-action function converges to the same value as the policy value for each state.
+
 
 ### [Value iteration](https://towardsdatascience.com/the-value-iteration-algorithm-4714f113f7c5)
 
@@ -258,15 +278,12 @@ Notice it can be written as such too,
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}v_{*}(s) = argmax_{(a \in A)}(q_{*}(s,a)),\ \forall s \in S" /><br>
 
-<img src="https://miro.medium.com/max/1712/1*MsD6og8hCReDO24T8iZfNw.png" width="400" height="auto" />
-
-(Source: [Moustafa Alzantot, 2017](https://medium.com/@m.alzantot/deep-reinforcement-learning-demysitifed-episode-2-policy-iteration-value-iteration-and-q-978f9e89ddaa))
-
 The algorithm works as such,
 
-1. Initialise the state-value function to arbitrary values (actions, states) for initial.
-2. Find the optimal set of actions from the maximum state-action function that highest the highest for each state.
-3. Repeat step until converges to optimal value function for the set of actions.
+1. Initialise the state-value function.
+2. Find the optimal action for each state.
+3. Repeat step 2 until it converges to optimal function.
+
 
 ### [Monte Carlo method (MC)](https://towardsdatascience.com/introduction-to-reinforcement-learning-rl-part-5-monte-carlo-methods-25067003bb0f)
 
