@@ -305,7 +305,7 @@ Estimates the value function for a policy by learning from past <img src="https:
 
 #### [Q-learning](https://en.wikipedia.org/wiki/Q-learning)
 
-However the most commonly used version is Q-Learning, which seeks to optimise the state-action function <img src="https://latex.codecogs.com/svg.latex?\large\color{White}q(s, \forall a \in A)\ \forall s \in S"/> instead of the state-value function <img src="https://latex.codecogs.com/svg.latex?\large\color{White}v(s)\ \forall s \in S"/> though several experiential episodes.
+The most commonly used version is Q-Learning, which seeks to optimise the state-action function <img src="https://latex.codecogs.com/svg.latex?\large\color{White}q(s, \forall a \in A)\ \forall s \in S"/> instead of the state-value function <img src="https://latex.codecogs.com/svg.latex?\large\color{White}v(s)\ \forall s \in S"/> though several experiential episodes.
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}q(s,a) := (1 - \alpha) q(s, a) + \alpha (r + \gamma q_{max}(s^{'})),\ \exists s \in S, \exists a \in A" /><br>
 
@@ -355,12 +355,48 @@ There are several methods to create the balance,
 
 ## ε-Greedy Algorithm
 
-...
+<img src="https://www.oreilly.com/library/view/hands-on-reinforcement-learning/9781788836524/assets/9ae532cc-2655-4fd0-bcd2-545afc27a1df.png" width="250" height="auto" />
+
+(Source: [oreilly.com, n.d.](https://www.oreilly.com/library/view/hands-on-reinforcement-learning/9781788836524/0c14fb24-1926-4cc3-8bf6-818cae23bde2.xhtml))
+
+This algorithm takes the best action most of the time but does random exploration occasionally. 
+
+The action selection can be summarised as,
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}a^{'} = \begin{cases}argmax_{(a)}(Q(s,a)),& \tau^{*} \geq \epsilon\\a^{*}, & \tau^{*} < \epsilon\end{cases}" /><br>
+
+Where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}0 \geq \tau^{*} \geq 1" /> is a randomized value for each step taken, and 
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}a^{*}, a \in A,\ a^{*} \neq a" /> a randomized action.
+
+It can be summarised as well as in this setting where,
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}L_{(a,n)} = l(a) + L_{(a,n-1)}" /><br>
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}l(a) = \frac{1}{N(a) + 1} \times (r_a - l(a))" /><br>
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}a^{'} = argmax_{(a \in A)}\left(L_{(a,n)}\right)" /><br>
+
+### Softmax version
+
+For the softmax version, the selection is summarised as,
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}a^{'} = argmax_{(a \in A)}\left(\frac{e^{\frac{q(s, a)}{\tau}}}{\sum_{b \in A} e^{\frac{q(s, b)}{\tau}}}\right)" /><br>
+
+Where it iterates through all available actions <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a \in A" /> in the current state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}s" />. 
 
 
 ## Upper-Confidence Bound
 
-...
+self.t += 1
+
+        # Pick the best one with consideration of upper confidence bounds.
+        i = max(range(self.bandit.n), key=lambda x: self.estimates[x] + np.sqrt(
+            2 * np.log(self.t) / (1 + self.counts[x])))
+        r = self.bandit.generate_reward(i)
+
+        self.estimates[i] += 1. / (self.counts[i] + 1) * (r - self.estimates[i])
+
+
 
 
 ## Thompson Sampling
