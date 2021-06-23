@@ -240,10 +240,20 @@ The general idea can be summed up as,
 
 The algorithm works as such,
 
-1. Start with a policy.
-2. At the policy evaluation stage, find the optimal policy function.
-3. At the policy improvement stage, ensure that policy converges with the state-action function, where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\pi_n(s) \geq \pi_{n+1}(s)" />.
-4. Optimal policy and state-value function are obtained.
+1. Set the initial parameters (e.g. discount factor, convergent value).
+2. Start with a new policy matrix.
+3. For the policy evaluation step, based on the current policy matrix, find the optimal state-value matrix for each state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\forall s \in S"/>,
+    1. Obtain the maximum state-value matrix that can be derived from all actions taken <img src="https://latex.codecogs.com/svg.latex?\large\color{White}v_{max}(s) \leftarrow q_{max}(s, \forall a \in A)"/>.
+    2. Update the delta if the difference between the prior value (e.g. <img src="https://latex.codecogs.com/svg.latex?\large\color{White}|v_{max}(s) - v(s)|"/>) is greater than the existing delta.
+    3. Tabulate the state-value matrix for the particular state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}s"/>.
+4. Check if delta has converged to convergent value (e.g. `delta > convergent value`).
+    4. Check if delta has converged to convergent value (e.g. `delta > convergent value`).
+       - Repeat **Step 3** if not convergent.
+4. For the policy improvement step, refine the existing policy matrix, find the optimal state-action matrix for each state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\forall s \in S"/> to compare if similar,
+    1. Obtain the maximum state-action matrix that can be derived from all actions taken <img src="https://latex.codecogs.com/svg.latex?\large\color{White}q_{max}(s, \forall a \in A)"/>.
+    2. Check <img src="https://latex.codecogs.com/svg.latex?\large\color{White}q_{max}(s, \forall a \in A) = \pi(s)"/>,
+       - Repeat **Step 4** if it does not match.
+5. Return the policy and the state-value matrix.
 
 
 ### [Value iteration](https://towardsdatascience.com/the-value-iteration-algorithm-4714f113f7c5)
@@ -258,9 +268,15 @@ Notice it can be written as such too,
 
 The algorithm works as such,
 
-1. Start with a state-value function.
-2. Find the optimal state-value function by finding the optimal action for each state.
-3. Optimal policy is obtained from the optimal state-value function.
+1. Set the initial parameters (e.g. discount factor, convergent value).
+2. Start with a new state-value matrix.
+3. Find the optimal state-action matrix for each state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\forall s \in S"/>,
+    1. Obtain the maximum state-action matrix that can be derived from all actions taken <img src="https://latex.codecogs.com/svg.latex?\large\color{White}q_{max}(s, \forall a \in A)"/>.
+    2. Update the delta if the difference between the prior value (e.g. <img src="https://latex.codecogs.com/svg.latex?\large\color{White}|q_{max}(s, \forall a \in A) - v(s)|"/>) is greater than the existing delta.
+    3. Tabulate the state-value matrix for the particular state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}s"/>.
+4. Check if delta has converged to convergent value (e.g. `delta > convergent value`).
+    - Repeat **Step 3** if not convergent.
+5. Obtain the policy from the state-value matrix and return state-value matrix.
 
 
 ### [Monte Carlo method (MC)](https://towardsdatascience.com/introduction-to-reinforcement-learning-rl-part-5-monte-carlo-methods-25067003bb0f)
@@ -281,19 +297,25 @@ Estimates the value function for a policy by sampling returns till <img src="htt
 
 (Source: [Lilian Weng, 2018](https://lilianweng.github.io/lil-log/2018/02/19/a-long-peek-into-reinforcement-learning.html) - _Distinct differences between MC and TD approach where one needs to reach terminal to generate an estimate, and the dynamic programming a show of a model-based approach_)
 
-Estimates the value function for a policy by learning from past episodes of experience (is able to learn from incomplete episodes) and need not track the episode up to termination (e.g. estimating from short-term differences).
+The general idea can be summed up as,
 
-<img src="https://i.stack.imgur.com/OMzXf.png" width="600" height="auto" />
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}v(s) := v(s) + \alpha (r + \gamma v(s^{'}) - v(s)),\ \exists s \in S" /><br>
 
-(Source: [Zhongyu Kuang, 2016](https://stackoverflow.com/questions/40121969/q-learning-updating-frequency) - _Formula of q-learning function_)
+Estimates the value function for a policy by learning from past <img src="https://latex.codecogs.com/svg.latex?\large\color{White}n" /> episodes of experience (is able to learn from incomplete episodes) and need not track the episode up to termination (e.g. estimating from short-term differences). During each episode, it explores or exploits randomly through the environment until it reaches the terminal state.
 
-One example is [Q-learning](https://en.wikipedia.org/wiki/Q-learning), which is a form of TD learning except it seeks to find the state-action function instead of the state-value function.
+#### [Q-learning](https://en.wikipedia.org/wiki/Q-learning)
 
-The parameters are,
+However the most commonly used version is Q-Learning, which seeks to optimise the state-action function <img src="https://latex.codecogs.com/svg.latex?\large\color{White}q(s, \forall a \in A)\ \forall s \in S"/> instead of the state-value function <img src="https://latex.codecogs.com/svg.latex?\large\color{White}v(s)\ \forall s \in S"/> though several experiential episodes.
 
-- Learning Rate: Determines the extent to newly acquired information overrides old information. `0` means the agent learns nothing, and `1` makes the agent consider only the most recent information.
-- Discount Factor: Determines the importance of future rewards. `0` makes the agent only consider current rewards (short-sighted), approaching `1` makes it strive for long-term high reward.
-- Initial Conditions (`Q0`): Q-learning assumes an initial condition before the first update. High initial values can encourage exploration.
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}q(s,a) := (1 - \alpha) q(s, a) + \alpha (r + \gamma q_{max}(s^{'})),\ \exists s \in S, \exists a \in A" /><br>
+
+Once the algorithm reaches the terminal state, the episode ends. A new episode starts again until it completes all episodes. This allows the agent to learn the expected <img src="https://latex.codecogs.com/svg.latex?\large\color{White}q(s,a)" /> matrix.
+
+As for the parameters, they are affected by,
+
+- Learning Rate (<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\gamma" />): Determines the extent to newly acquired information overrides old information. `0` means the agent learns nothing, and `1` makes the agent consider only the most recent information.
+
+- Discount Factor (<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\alpha" />): Determines the importance of future rewards. `0` makes the agent only consider current rewards (short-sighted), approaching `1` makes it strive for long-term high reward.
 
 
 ## Exploration-Exploitation Dilemma
