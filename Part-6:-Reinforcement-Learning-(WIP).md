@@ -422,6 +422,6 @@ Thompon sampling starts with all actions having a distribution of the probabilit
 
 In summary,
 
-1. For each <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a \in A" />, create a distribution where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}X ~ Beta(N_t(R_1), N_t(R_0))" /> (<img src="https://latex.codecogs.com/svg.latex?\large\color{White}R_0" /> represents that there is no reward and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}R_1" /> represents there is.
+1. For each <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a \in A" />, create a distribution where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}X \sim Beta(N_t(R_1), N_t(R_0))" /> (<img src="https://latex.codecogs.com/svg.latex?\large\color{White}R_0" /> represents that there is no reward and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}R_1" /> represents there is.
 2. Take several random <img src="https://latex.codecogs.com/svg.latex?\large\color{White}n" /> sampling from each action <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a" />, and depending if it results in success or failure, update the distribution accordingly.
 3. The highest sample is the selected <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a" />.
