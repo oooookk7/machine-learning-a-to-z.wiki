@@ -242,17 +242,16 @@ The algorithm works as such,
 
 1. Set the initial parameters (e.g. discount factor, convergent value).
 2. Start with a new policy matrix.
-3. For the policy evaluation step, based on the current policy matrix, find the optimal state-value matrix for each state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\forall s \in S"/>,
-    1. Obtain the maximum state-value matrix that can be derived from all actions taken <img src="https://latex.codecogs.com/svg.latex?\large\color{White}v_{max}(s) \leftarrow q_{max}(s, \forall a \in A)"/>.
-    2. Update the delta if the difference between the prior value (e.g. <img src="https://latex.codecogs.com/svg.latex?\large\color{White}|v_{max}(s) - v(s)|"/>) is greater than the existing delta.
-    3. Tabulate the state-value matrix for the particular state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}s"/>.
-4. Check if delta has converged to convergent value (e.g. `delta > convergent value`).
+3. Find the optimal state-value matrix for each state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\forall s \in S"/>,
+    1. Obtain the state-value matrix that can be derived from all actions taken <img src="https://latex.codecogs.com/svg.latex?\large\color{White}v_c(s) = \sum_{a \in A} \pi(a|s) q(s,a)"/>.
+    2. Update the delta if the difference between the prior value (e.g. <img src="https://latex.codecogs.com/svg.latex?\large\color{White}|v_c(s) - v(s)|"/>) is greater than the existing delta.
+    3. Tabulate the state-value matrix for the particular state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}v(s) = v_c(s)"/>.
     4. Check if delta has converged to convergent value (e.g. `delta > convergent value`).
        - Repeat **Step 3** if not convergent.
-4. For the policy improvement step, refine the existing policy matrix, find the optimal state-action matrix for each state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\forall s \in S"/> to compare if similar,
+4. Find the optimal policy for each state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\forall s \in S"/> to compare if similar,
     1. Obtain the maximum state-action matrix that can be derived from all actions taken <img src="https://latex.codecogs.com/svg.latex?\large\color{White}q_{max}(s, \forall a \in A)"/>.
-    2. Check <img src="https://latex.codecogs.com/svg.latex?\large\color{White}q_{max}(s, \forall a \in A) = \pi(s)"/>,
-       - Repeat **Step 4** if it does not match.
+    2. Check <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\pi(s) = q_{max}(s, \forall a \in A)"/>,
+       - Repeat **Step 4** if not convergent (e.g. does not match the maximized state-action matrix for state and action).
 5. Return the policy and the state-value matrix.
 
 
@@ -289,7 +288,16 @@ The algorithm works as such,
 
 (Source: [Sagi Shaier, 2020](https://towardsdatascience.com/introduction-to-reinforcement-learning-rl-part-5-monte-carlo-methods-25067003bb0f) - _Example of a first-visit MC_)
 
-Estimates the value function for a policy by sampling returns till <img src="https://latex.codecogs.com/svg.latex?\large\color{White}n" /> times (until terminal state) and averaging it by <img src="https://latex.codecogs.com/svg.latex?\large\color{White}n" />.
+Monte-Carlo methods (or experiments) are algorithms that rely on repeated random sampling to obtain numerical results, which underlying concept is to use randomness to solve problems that might be deterministic in principle. It estimates the value function for a policy by sampling returns till <img src="https://latex.codecogs.com/svg.latex?\large\color{White}n" /> times (until terminal state) and averaging it by <img src="https://latex.codecogs.com/svg.latex?\large\color{White}n" />.
+
+The general idea can be summed up as,
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}q(s,a) := \frac{R_t(s,a)}{N_t(s,a)},\ \exists s \in, \exists a \in A"/><br>
+
+Where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}N_t(s,a)" /> is the bin count of steps for state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}s"/> and action <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a" /> at step <img src="https://latex.codecogs.com/svg.latex?\large\color{White}t" />.
+
+The reward function <img src="https://latex.codecogs.com/svg.latex?\large\color{White}R_t(s,a)" /> is the summation of <img src="https://latex.codecogs.com/svg.latex?\large\color{White}G_t" /> for state <img src="https://latex.codecogs.com/svg.latex?\large\color{White}s"/> and action <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a" /> at each step <img src="https://latex.codecogs.com/svg.latex?\large\color{White}t" />.
+
 
 ### [Temporal Difference](https://towardsdatascience.com/intro-to-reinforcement-learning-temporal-difference-learning-sarsa-vs-q-learning-8b4184bb4978)
 
@@ -297,11 +305,12 @@ Estimates the value function for a policy by sampling returns till <img src="htt
 
 (Source: [Lilian Weng, 2018](https://lilianweng.github.io/lil-log/2018/02/19/a-long-peek-into-reinforcement-learning.html) - _Distinct differences between MC and TD approach where one needs to reach terminal to generate an estimate, and the dynamic programming a show of a model-based approach_)
 
+Estimates the value function for a policy by learning from past <img src="https://latex.codecogs.com/svg.latex?\large\color{White}n" /> episodes of experience (is able to learn from incomplete episodes) and need not track the episode up to termination (e.g. estimating from short-term differences). During each episode, it explores or exploits randomly through the environment until it reaches the terminal state.
+
 The general idea can be summed up as,
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}v(s) := v(s) + \alpha (r + \gamma v(s^{'}) - v(s)),\ \exists s \in S" /><br>
 
-Estimates the value function for a policy by learning from past <img src="https://latex.codecogs.com/svg.latex?\large\color{White}n" /> episodes of experience (is able to learn from incomplete episodes) and need not track the episode up to termination (e.g. estimating from short-term differences). During each episode, it explores or exploits randomly through the environment until it reaches the terminal state.
 
 #### [Q-learning](https://en.wikipedia.org/wiki/Q-learning)
 
@@ -353,32 +362,29 @@ There are several methods to create the balance,
 - Thompson Sampling
 
 
-## ε-Greedy Algorithm
+## ε-Greedy
 
 <img src="https://www.oreilly.com/library/view/hands-on-reinforcement-learning/9781788836524/assets/9ae532cc-2655-4fd0-bcd2-545afc27a1df.png" width="250" height="auto" />
 
 (Source: [oreilly.com, n.d.](https://www.oreilly.com/library/view/hands-on-reinforcement-learning/9781788836524/0c14fb24-1926-4cc3-8bf6-818cae23bde2.xhtml))
 
-This algorithm takes the best action most of the time but does random exploration occasionally. 
+The action selection takes the best action most of the time.
 
-The action selection can be summarised as,
+During action selection, it can be summarised as,
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a^{'} = \begin{cases}argmax_{(a)}(Q(s,a)),& \tau^{*} \geq \epsilon\\a^{*}, & \tau^{*} < \epsilon\end{cases}" /><br>
 
 Where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}0 \geq \tau^{*} \geq 1" /> is a randomized value for each step taken, and 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a^{*}, a \in A,\ a^{*} \neq a" /> a randomized action.
 
-It can be summarised as well as in this setting where,
+When tabulating the policy it becomes,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}L_{(a,n)} = l(a) + L_{(a,n-1)}" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}a^{'} = \begin{cases}argmax_{(a)}(Q(s,a)),& \tau^{*} \geq \epsilon\\a^{*}, & \tau^{*} < \epsilon\end{cases}" /><br>
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}l(a) = \frac{1}{N(a) + 1} \times (r_a - l(a))" /><br>
-
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}a^{'} = argmax_{(a \in A)}\left(L_{(a,n)}\right)" /><br>
 
 ### Softmax version
 
-For the softmax version, the selection is summarised as,
+For the softmax version, the action selection process is,
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a^{'} = argmax_{(a \in A)}\left(\frac{e^{\frac{q(s, a)}{\tau}}}{\sum_{b \in A} e^{\frac{q(s, b)}{\tau}}}\right)" /><br>
 
@@ -387,14 +393,25 @@ Where it iterates through all available actions <img src="https://latex.codecogs
 
 ## Upper-Confidence Bound
 
-self.t += 1
+<img src="https://media.geeksforgeeks.org/wp-content/uploads/20200126022459/Screenshot-2020-01-26-at-2.24.37-AM.png" width="400" height="auto" />
 
-        # Pick the best one with consideration of upper confidence bounds.
-        i = max(range(self.bandit.n), key=lambda x: self.estimates[x] + np.sqrt(
-            2 * np.log(self.t) / (1 + self.counts[x])))
-        r = self.bandit.generate_reward(i)
+(Source: [samishawl, 2020](https://www.geeksforgeeks.org/upper-confidence-bound-algorithm-in-reinforcement-learning/))
 
-        self.estimates[i] += 1. / (self.counts[i] + 1) * (r - self.estimates[i])
+The action selection uses uncertainty in the state-action value estimates for balancing exploration and exploitation. The brackets in the above diagram represent the confidence interval which says how confident that the actual state-action value of action <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a"/> lies somewhere in that region.
+
+The lower bracket is the lower bound, and the upper bracket the upper bound. The region in-between these brackets is the confidence interval which represents the uncertainty in the estimates. If the region is small, it indicates higher certainty that the actual value of action <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a" /> is near the estimated value. If the region is large, it could create uncertainty that the value of action <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a"/> is near the estimated value.
+
+From the above diagram, the UCB picked <img src="https://latex.codecogs.com/svg.latex?\large\color{White}Q(a)" /> despite <img src="https://latex.codecogs.com/svg.latex?\large\color{White}Q(b)" />'s smaller region, as it has the highest upper bound. However, over time, the UCB explores to reduce uncertainty and eventually obtains greater reward on average than other algorithms.
+
+<img src="https://media.geeksforgeeks.org/wp-content/uploads/20200126015702/Screenshot-2020-01-26-at-1.56.32-AM.png" width="300" height="auto" />
+
+(Source: [samishawl, 2020](https://www.geeksforgeeks.org/upper-confidence-bound-algorithm-in-reinforcement-learning/))
+
+The action selection can be summarized like this,
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}a^{'} = argmax_{(a \in A)}\left(\frac{R_t(s,a)}{N_t(s,a)} + c\sqrt[2]{\frac{ln(t)}{N_t(s,a)}}\right)" /> 
+
+
 
 
 
