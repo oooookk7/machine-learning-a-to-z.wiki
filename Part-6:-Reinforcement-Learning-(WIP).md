@@ -379,7 +379,7 @@ Where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}0 \geq \
 
 When tabulating the policy it becomes,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}a^{'} = \begin{cases}argmax_{(a)}(Q(s,a)),& \tau^{*} \geq \epsilon\\a^{*}, & \tau^{*} < \epsilon\end{cases}" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\pi(a|s) = \begin{cases}1 - \epsilon + \frac{\epsilon}{|A|},& a = a^{*}\\ \frac{\epsilon}{|A|}, & a \neq a^{*} < \epsilon\end{cases}" /><br>
 
 
 ### Softmax version
@@ -403,7 +403,7 @@ The lower bracket is the lower bound, and the upper bracket the upper bound. The
 
 From the above diagram, the UCB picked <img src="https://latex.codecogs.com/svg.latex?\large\color{White}Q(a)" /> despite <img src="https://latex.codecogs.com/svg.latex?\large\color{White}Q(b)" />'s smaller region, as it has the highest upper bound. However, over time, the UCB explores to reduce uncertainty and eventually obtains greater reward on average than other algorithms.
 
-<img src="https://media.geeksforgeeks.org/wp-content/uploads/20200126015702/Screenshot-2020-01-26-at-1.56.32-AM.png" width="300" height="auto" />
+<img src="https://media.geeksforgeeks.org/wp-content/uploads/20200126015702/Screenshot-2020-01-26-at-1.56.32-AM.png" width="400" height="auto" />
 
 (Source: [samishawl, 2020](https://www.geeksforgeeks.org/upper-confidence-bound-algorithm-in-reinforcement-learning/))
 
@@ -412,10 +412,16 @@ The action selection can be summarized like this,
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a^{'} = argmax_{(a \in A)}\left(\frac{R_t(s,a)}{N_t(s,a)} + c\sqrt[2]{\frac{ln(t)}{N_t(s,a)}}\right)" /> 
 
 
-
-
-
-
 ## Thompson Sampling
 
-...
+<img src="https://miro.medium.com/max/1584/1*3RH_JSGiqdzbZiJq-4hBcQ.png" width="400" height="auto" />
+
+(Source: [Steve Roberts, 2020](https://towardsdatascience.com/thompson-sampling-fc28817eacb8?gi=7213f5ca8250))
+
+Thompon sampling starts with all actions having a distribution of the probability of success (e.g. [beta distribution](https://en.wikipedia.org/wiki/Beta_distribution)). Then an observation is obtained from each action and based on the reward obtain, a new distribution is generated with a probability of success for each slot machine. Further observations based on prior probabilities eventually make up a successful distribution associated with it.
+
+In summary,
+
+1. For each <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a \in A" />, create a distribution where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}X ~ Beta(N_t(R_1), N_t(R_0))" /> (<img src="https://latex.codecogs.com/svg.latex?\large\color{White}R_0" /> represents that there is no reward and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}R_1" /> represents there is.
+2. Take several random <img src="https://latex.codecogs.com/svg.latex?\large\color{White}n" /> sampling from each action <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a" />, and depending if it results in success or failure, update the distribution accordingly.
+3. The highest sample is the selected <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a" />.
