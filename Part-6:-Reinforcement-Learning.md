@@ -49,7 +49,8 @@ There are mainly three ways to implement,
 3. **[Model-based](https://jonathan-hui.medium.com/rl-model-based-reinforcement-learning-3c2b6f0aa323)**: The approach is to use a virtual model created for the environment, and let the agent explore the environment to learn from it.
     - Examples are the policy and value iterative methods.
 
-4. **[Actor-critic](https://towardsdatascience.com/understanding-actor-critic-methods-931b97b6df3f)**: The "critic" estimates the value function (q-function or v-function). The "actor" updates the policy distribution in the direction suggested by the critic (such as with [policy gradients](https://towardsdatascience.com/self-learning-ai-agents-iv-stochastic-policy-gradients-b53f088fce20)).
+A combined value and policy based is the **[Actor-critic algorithm](https://towardsdatascience.com/understanding-actor-critic-methods-931b97b6df3f)** (a [policy gradient](https://towardsdatascience.com/self-learning-ai-agents-iv-stochastic-policy-gradients-b53f088fce20) algorithm), where the algorithm use the policy (the actor) determines the action that must be taken in any state, and the state-action function (the critic) serves the purpose of "criticizing" the action fo the policy (the actor) by giving it a quality-value.
+
 
 ### Why does it differ from Supervised and Unsupervised learning?
 
