@@ -171,7 +171,7 @@ This leads us to the following formulas to derive the coefficients where,
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\hat{{\beta}_0} = \bar{y} - \hat{{\beta}_1} \bar{x}" /><br>
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\hat{{\beta}_1} = \sum_{i=1}^{n} \frac{(y_i - \bar{y})}{(x_i - \bar{x})}" />
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\hat{{\beta}_1} = \sum_{i=1}^{n} \frac{(x_i - \bar{x})(y_i - \bar{y})}{(x_i - \bar{x})^2}" />
 
 ## [Multiple linear regression](http://mezeylab.cb.bscb.cornell.edu/labmembers/documents/supplement%205%20-%20multiple%20regression.pdf)
 
