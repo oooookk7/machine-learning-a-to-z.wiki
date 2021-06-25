@@ -24,7 +24,12 @@ This would be an example of an NLP pipeline, for the following sentence received
    'San Pedro', 'is', 'a', 'town', ...
    ```
 
-3. Predicting Parts of Speech for each token
+3. **Step 3: Predicting Parts of Speech for each token** - Where it predicts if the word is a noun, verb, adjustive, adverb, pronoun etc. to get a sense what the sentence is talking about. This is achieved by feeding the tokens (and its subsequent words) to a pre-trained part-of-speech classification model so it can classify the sense of the word.
+   ```
+   
+   ```
+
+
 Predicting whether the word is a noun, verb, adjective, adverb, pronoun, etc. This will help to understand what the sentence is talking about. This can be achieved by feeding the tokens( and the words around it) to a pre-trained part-of-speech classification model. This model was fed a lot of English words with various parts of speech tagged to them so that it classifies the similar words it encounters in future in various parts of speech. Again, the models don’t really understand the ‘sense’ of the words, it just classifies them on the basis of its previous experience. It’s pure statistics.
 
 
