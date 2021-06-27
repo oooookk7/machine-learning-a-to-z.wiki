@@ -90,8 +90,119 @@ In general, anything involving parsing or intepreting using linguistics and ML i
 
 ## Text Preprocessing
 
+<img src="https://miro.medium.com/max/1400/1*b06OA4v3x3yhQiFNNzbzow.png" width="330" height="auto" />
 <img src="https://miro.medium.com/max/2048/1*pzjECYWP8WOWhwfCjebZVw.png" width="470" height="auto" />
 
+(Source: [Harshith, 2019](https://towardsdatascience.com/text-preprocessing-in-natural-language-processing-using-python-6113ff5decd8))
 (Source: [@pramodAIML, 2020](https://medium.com/predict/how-does-nlp-pre-processing-actually-work-8d097c179af1))
 
+Text-processing steps are widely used for dimensionality reduction. In the vector space model, each word/term is an axis/dimension, and the text/document/sentence is represented as a vector in the multi-dimensional space, where the number of unique words signifies the number of dimensions.
 
+### Step 1: [Normalization](https://subscription.packtpub.com/book/application_development/9781784391799/2/ch02lvl1sec20/understanding-normalization)
+
+<img src="https://cdn-images-1.medium.com/max/1600/1*e7Y-Rbxky5i2U6awCQILVQ.png" width="350" height="auto" />
+
+(Source: [Kavita Ganesan, 2019](https://www.kdnuggets.com/2019/04/text-preprocessing-nlp-machine-learning.html))
+
+Normalization transforms text into a canonical (standard) form. For example, the words "gooood", "goo-d" and "gud" can be transformed to "good" (or "stopwords", "stop words" to just "stop-words").
+
+This is an important step for noisy texts such as social media comments, text messages, comments or blog posts where abbreviations, misspellings and [out-of-vocabulary words (oov)](https://medium.com/analytics-vidhya/handling-out-of-vocabulary-words-in-natural-language-processing-based-on-context-4bbba16214d5) are prevalent (e.g. [normalization for Tweet were able to improve sentiment classifcation accuracy by ~4%](https://sentic.net/microtext-normalization.pdf)).
+
+### Step 2: [Tokenization](https://blog.floydhub.com/tokenization-nlp)
+
+<img src="https://blog.floydhub.com/content/images/2020/02/tokenization-1.png" width="400" height="auto" />
+
+(Source: [floydhub.com, 2020](https://blog.floydhub.com/tokenization-nlp/))
+
+Before processing a natural language, the algorithm needs to identify the words that constitute a string of characters, hence that's why tokenization is a needed step to proceed with NLP, as the meaning of the text could be easily interpreted by analyzing the words present in the text. It would need to **split the input into smaller chunks** since the model doesn't know anything about the structure of the language before feeding it into the model, and **Represent the input as a vector** to learn the relationship between the words in a sentence or sequence of text.
+
+#### [Tokenizing words](https://www.tensorflow.org/text/guide/tokenizers)
+
+<img src="https://blog.floydhub.com/content/images/2020/02/tokenize.png" width="400" height="auto" />
+
+(Source: [floydhub.com, 2020](https://blog.floydhub.com/tokenization-nlp/))
+
+This is the most simpliest and straightforward approach, where sentences are split into words or terms using spaces or punctuations. 
+
+However using this as a standard approach would run into problems, as you would need a **big vocabulary** when dealing with word tokens you can only learn which are in your training vocabulary, and unknown words are unidentified (the "`<UNK>`" token). You would also run into **combined words** which may cause confusion (e.g. "sunflower" and "flower"). There's also a need to handle **abbreviated words** or new lingos (e.g. "LOL", "TLDR") that may not be identified with a dictionary, and depending on your **type of language**, some doesn't work with spaces (e.g. Chinese).
+
+<img src="https://blog.floydhub.com/content/images/2020/02/chars-tokenization.png" width="400" height="auto" />
+
+(Source: [floydhub.com, 2020](https://blog.floydhub.com/tokenization-nlp/))
+
+Another approach is to split the words character-by-character, and this avoids running into unknown words (and may fit into other types of languages. That however, has it's own major drawbacks.
+
+Characters **lack meaning** unlike words, so there is no guarantee that the learnt result would have any meaning. This also **increases the input computation**, where a 7-word sentence becomes 7-input tokens (e.g. if there are `5` characters in each words, this grows up to `35` tokens), which increases the complexity of the scale of inputs you need to process. This also **limits network choices** as increasing the size of your input sequences at character level also limits the type of network models (e.g. neural networks) you can choose, and may make things more difficult tow work with (e.g. Parts of Speech (POS) tagger/classifier).
+
+#### [Subword Tokenization](https://www.tensorflow.org/text/guide/subwords_tokenizer)
+
+<img src="https://www.thoughtvector.io/blog/subword-tokenization/Subword%20Units.svg" width="300" height="auto" />
+
+(Source: [thoughtvector.io, 2019](https://www.thoughtvector.io/blog/subword-tokenization/))
+
+To resolve the problems raised earlier, we can reuse words and create larger words from smaller ones. For example, words like "any" and "place" which make "anyplace" or compound words like "anyhow" or "anybody". This can also be expanded to split words up like "unfortunately" to "un" + "for" + "tun" + "ate" + "ly" for example. All that is needed is to remember a few words and put them together to create the other words, which requires much less memory and effort.
+
+Depending on the size of the allowed vocabulary set, the larger the vocabulary, the more common words can be tokenize, and the smaller the vocabulary size, the more subword tokens that needs to avoid having to use the "`<UNK>`" token (unidentifable).
+
+The algorithms to achieve them are, [Byte Pair Encoding (BPE)](https://leimao.github.io/blog/Byte-Pair-Encoding), [WordPiece](https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/37842.pdf) and [Unigram](https://en.wikipedia.org/wiki/Language_model#Unigram).
+
+### Step 3: Removing [Stop Words](https://medium.com/@saitejaponugoti/stop-words-in-nlp-5b248dadad47)
+
+<img src="https://media.geeksforgeeks.org/wp-content/cdn-uploads/Stop-word-removal-using-NLTK.png" width="400" height="auto" />
+
+(Source: [geeksforgeeks.org, 2021](https://www.geeksforgeeks.org/removing-stop-words-nltk-python/))
+
+Stopwords are words that does not add much meaning to a sentence and can be safely ignored without sacrificing the meaning of the sentence. Some of the most common words are "is", "at", "which", "on" etc. In cases of text classification or sentiment analysis, removing stop words is useful as they do not provide any information to the model.
+
+Some of the **pros** of removing stop words are that stop words occur in abundance, hence it provides little to no unique information for classification/clustering, and hence decreases the dataset and the time to train the model, which potentially improves the performance. The **cons** of such is when such removal can change the meaning of the text (e.g. "This movie is not good" to "movie is good" - if "not" is removed in the pre-processing step), and cause wrong intepretations.
+
+Types of stopwords are,
+
+- [Determiners](https://en.wikipedia.org/wiki/Determiner): Tend to mark nouns where a determiner usually will be followed by a noun (e.g. "the", "a", "an", "another").
+- [Coordinating conjunctions](https://www.grammarly.com/blog/coordinating-conjunctions): Connect words, phrases and clauses (e.g. "for", "nor", "but", "or", "yet", "so").
+- [Prepositions](https://en.wikipedia.org/wiki/Preposition_and_postposition): Express temporal or spatial relations (e.g. "in", "under", "towards", "before", "after").
+
+The act of removing common phrases that adds not value are called stop phrases, which can be excluded too (e.g. if the phrase "adding to basket" appears frequently in the text with low discriminating power, removing such would be useful).
+
+### Step 4: Stemming and Lemmatization
+
+#### Stemming
+
+<img src="https://res.cloudinary.com/dyd911kmh/image/upload/f_auto,q_auto:best/v1539984207/stemminglemmatization_n8bmou.jpg" width="430" height="auto" />
+
+(Source: [Hafsa Jabeen,2018](https://www.datacamp.com/community/tutorials/stemming-lemmatization-python))
+
+> "In grammar, inflection is the modification of a word to express different grammatical categories such as tense, case, voice, aspect, person, number, gender, and mood. An inflection expresses one or more grammatical categories with a prefix, suffix or infix, or another internal modification such as a vowel change" - [Wikipedia](https://en.wikipedia.org/wiki/Inflection)
+
+Stemming (which meaning is "to remove the stems") is the process that reduces the inflectional forms in words to their root forms such as mapping a group of words to the same stem even if the stem is not a valid word in the language (e.g. chopping off the ends of words).
+
+<img src="https://www.filepicker.io/api/file/LGWKco0Qxib18SlQGaYX" width="400" height="auto" />
+
+(Source: [exploreai.org, n.d.](https://exploreai.org/p/machine-learning-analyzing-text-data))
+
+The three major stemming algorithms that are used are,
+
+- **Porter**: Least aggressive stemming algorithm and one of the commonly used algorithms.
+- **Snowball**: An improvement over Porter and has slightly faster computation time than Porter.
+- **Lancaster**: Most aggressive stemming algorithm, and unlike Porter and Snowball, it is least intuitive to a reader as the words are hugely reduced, but this is the fastest algorithm amongst the three and helps to reduce the working set of words hugely.
+
+#### Lemmatization
+
+<img src="https://www.baeldung.com/wp-content/uploads/sites/4/2020/06/stemvslemma.png" width="300" height="auto" />
+<img src="https://cdn-images-1.medium.com/max/1600/1*z4f7My5peI28lNpZdHk_Iw.png" width="400" height="auto" />
+
+(Source: [Francesco Elia, 2020](https://www.baeldung.com/cs/stemming-vs-lemmatization))
+(Source: [Kavita Ganesan, 2019](https://www.kdnuggets.com/2019/04/text-preprocessing-nlp-machine-learning.html))
+
+Lemmatization (which Lemma means the canonical form or dictionary form), unlike Stemming, reduces the inflected words properly to ensure that the root word belongs to the language. Think of a more sophisticated version of stemming where it reduces each word to its base word which can be found in the dictionary.
+
+To do so, it uses the [part-of-speech (POS) tagging](https://en.wikipedia.org/wiki/Part-of-speech_tagging) to achieve it, which below is an example of POS tagging from Dutch to English sentence,
+
+<img src="https://www.researchgate.net/publication/337460636/figure/fig1/AS:828223747284992@1574475337385/Example-of-part-of-speech-POS-tagging-and-lemmatization-for-two-example-sentences-The.ppm" width="600" height="auto" />
+
+(Source: [Klaassen et., 2019](https://www.researchgate.net/publication/337460636_Unpacking_the_Smart_Mobility_Concept_in_the_Dutch_Context_Based_on_a_Text_Mining_Approach))
+
+#### When to use Stemming or Lemmatization?
+
+1. Stemming follows an algorithm with steps to perform on the words which makes it faster, whereas in Lemmatization, it requires to do tagging which (e.g. using [WordNet](https://wordnet.princeton.edu/) corpus) which may make it slower than Stemming.
+2. Although both generate the root form of the inflected words, the word stem might not be an actual word whereas lemma is an actual word. The difference is that stem might not be an actual word whereas, lemma is an actual language word, which produces a more accurate result.
