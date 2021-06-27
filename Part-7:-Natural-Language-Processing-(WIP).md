@@ -206,3 +206,7 @@ To do so, it uses the [part-of-speech (POS) tagging](https://en.wikipedia.org/wi
 
 1. Stemming follows an algorithm with steps to perform on the words which makes it faster, whereas in Lemmatization, it requires to do tagging which (e.g. using [WordNet](https://wordnet.princeton.edu/) corpus) which may make it slower than Stemming.
 2. Although both generate the root form of the inflected words, the word stem might not be an actual word whereas lemma is an actual word. The difference is that stem might not be an actual word whereas, lemma is an actual language word, which produces a more accurate result.
+
+## Text Classification
+
+...
