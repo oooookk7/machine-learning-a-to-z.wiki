@@ -207,6 +207,50 @@ To do so, it uses the [part-of-speech (POS) tagging](https://en.wikipedia.org/wi
 1. Stemming follows an algorithm with steps to perform on the words which makes it faster, whereas in Lemmatization, it requires to do tagging which (e.g. using [WordNet](https://wordnet.princeton.edu/) corpus) which may make it slower than Stemming.
 2. Although both generate the root form of the inflected words, the word stem might not be an actual word whereas lemma is an actual word. The difference is that stem might not be an actual word whereas, lemma is an actual language word, which produces a more accurate result.
 
+## Text-to-Features
+
+<img src="https://res.infoq.com/presentations/nlp-ml-dl/en/slides/sl18-1565253975269.jpg" width="400" height="auto" />
+
+(Source: [Susan Li, 2019](https://www.infoq.com/presentations/nlp-ml-dl/))
+
+After pre-processing the text data, the corpus can be converted to useful features, which serves as inputs for algorithms (e.g. classification of words or prediction of next words).
+
+### Text Vectorization
+
+<img src="https://gdcoder.com/content/images/2019/06/Screen-Shot-2019-06-14-at-00.13.04.png" width="350" height="auto" />
+
+(Source: [GEORGIOS DRAKOS, 2019](https://gdcoder.com/nlp-transforming-tokens-into-features-tf-idf/))
+
+This technique turns text into vectors (or arrays for example) that can be fed to ML models. To do so, it utilises the One Hot Encoding, where for each feature is mapped to a new "column" and if the word/character/phrase exists in the sentence, it is set to `1` (else `0`).
+
+### [Bag of Words (BoW)](https://en.wikipedia.org/wiki/Bag-of-words_model)
+
+<img src="https://www.researchgate.net/profile/Mahidhar-Dwarampudi/publication/332750897/figure/fig1/AS:753228996149248@1556595195566/Bag-of-Words-representation-of-the-sentence-It-is-the-best-of-the-best-where-every.ppm" width="400" height="auto" />
+
+(Source: [Mahidhar Dwarampudi, 2019](https://www.researchgate.net/publication/332750897_Twitter_Sentiment_Analysis_using_Distributed_Word_and_Sentence_Representation))
+
+Unlike the default text vectorization where it displays `1` or `0` if the word is present, BoW displays the word/character/phrase frequencies (aka known as count vectorizer). Imagine a bag full of words, and you picking the word one by one and counting their frequencies. The **cons** are the ignored order of word/character/phrase (e.g. "No, I have money" becomes `{"I": 1, "have": 1, "No": 1, "money": 1}`) which removes context or meaning. It tends to be very high dimensional, where in cases if the corpus accounts only 90% of the most common English words that occurs only once, which according to the Oxford dictionary English Corpus, it may result in a vector of at least 7000 dimensions where most of them are zeros (sparse matrix). Regardless, it is simple and can bring quick results for simple problems.
+
+### [n-gram](https://en.wikipedia.org/wiki/N-gram)
+
+<img src="https://d33wubrfki0l68.cloudfront.net/d851cde48c4f2b7be4c1433aa1a5538cb77e2aee/232ee/images/introduction-n-gram-language-models_files/ngram-language-model-explained-with-examples.png" width="400" height="auto" />
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYLdL83RmYtb0GH9y2gedrwGVSS-RCRgrf0A2Dm1uKekQV2wCNZ3PFqbQGOrdeqpC6oyo&usqp=CAU" width="500" height="auto" />
+
+(Source: [Tobias Sterbak, 2019](https://www.depends-on-the-definition.com/introduction-n-gram-language-models/))
+(Source: [Dan Jurafsky, 2018](https://www.cs.brandeis.edu/~cs136a/CS136a_Slides/CS136a_Lect11_PerplexityAndSmoothing.pdf))
+
+This assign [probabilities to sequences](https://web.stanford.edu/~jurafsky/slp3/slides/LM_4.pdf) of <img src="https://latex.codecogs.com/svg.latex?\large\color{White}n" /> words (e.g. `"This is a great song"` becomes for 2-gram - `"This is", "is a", "a great", "great song"`, or for 3-gram - `"This is a", "a great song"`). Examples of such usage is DNA sequencing (e.g. AG, GC, CT, TT, TC, CG, GA).
+
+To illustrate the probabilities of encountering a sequence of words,
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}P[w_1 \times w_2 \times ... \times w_n] = \prod_{i} P[w_i | w_1 \times w_2 \times ... \times w_{i-1}]" /><br>
+
+This can be represented as,
+
+> P["its water is so transparent"] = P["its"] × P["water" | "its"] × P["is" | "its water"] × ...
+
+### 
+
 ## Text Classification
 
 ...
