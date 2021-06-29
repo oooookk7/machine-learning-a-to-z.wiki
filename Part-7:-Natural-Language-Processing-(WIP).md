@@ -217,6 +217,8 @@ After pre-processing the text data, the corpus can be converted to useful featur
 
 (Another approach is NER which is covered earlier, that extracts the text into features as entities)
 
+Once the features are extracted, they can be classified or run into models for further use of the data.
+
 ### Text Vectorization
 
 <img src="https://gdcoder.com/content/images/2019/06/Screen-Shot-2019-06-14-at-00.13.04.png" width="350" height="auto" />
