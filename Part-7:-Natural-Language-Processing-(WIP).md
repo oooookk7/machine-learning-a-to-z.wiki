@@ -207,7 +207,9 @@ To do so, it uses the [part-of-speech (POS) tagging](https://en.wikipedia.org/wi
 1. Stemming follows an algorithm with steps to perform on the words which makes it faster, whereas in Lemmatization, it requires to do tagging which (e.g. using [WordNet](https://wordnet.princeton.edu/) corpus) which may make it slower than Stemming.
 2. Although both generate the root form of the inflected words, the word stem might not be an actual word whereas lemma is an actual word. The difference is that stem might not be an actual word whereas, lemma is an actual language word, which produces a more accurate result.
 
-## Text-to-Features
+## Feature Extraction: Extracting features from Text
+
+> For other feature extraction, there exists [Word Embeddings](https://jalammar.github.io/illustrated-word2vec/) and 
 
 <img src="https://res.infoq.com/presentations/nlp-ml-dl/en/slides/sl18-1565253975269.jpg" width="400" height="auto" />
 
@@ -258,7 +260,7 @@ Text vectorization would represent it as a One-Hot Encoding like,
 
 (Source: [Mahidhar Dwarampudi, 2019](https://www.researchgate.net/publication/332750897_Twitter_Sentiment_Analysis_using_Distributed_Word_and_Sentence_Representation))
 
-Unlike the default text vectorization where it displays `1` or `0` if the word is present, BoW displays the word/character/phrase frequencies (aka known as count vectorizer). Imagine a bag full of words, and you picking the word one by one and counting their frequencies. The **cons** are the ignored order of word/character/phrase (e.g. "No, I have money" becomes `{"I": 1, "have": 1, "No": 1, "money": 1}`) which removes context or meaning. It tends to be very high dimensional, where in cases if the corpus accounts only 90% of the most common English words that occurs only once, which according to the Oxford dictionary English Corpus, it may result in a vector of at least 7000 dimensions where most of them are zeros (sparse matrix). Regardless, it is simple and can bring quick results for simple problems.
+Expanding from the default idea of text vectorization, it displays the word/character/phrase frequencies (aka known as count vectorizer). Imagine a bag full of words, and you picking the word one by one and counting their frequencies. The **cons** are the ignored order of word/character/phrase (e.g. "No, I have money" becomes `{"I": 1, "have": 1, "No": 1, "money": 1}`) which removes context or meaning. It tends to be very high dimensional, where in cases if the corpus accounts only 90% of the most common English words that occurs only once, which according to the Oxford dictionary English Corpus, it may result in a vector of at least 7000 dimensions where most of them are zeros (sparse matrix). Regardless, it is simple and can bring quick results for simple problems.
 
 For example, it becomes,
 
@@ -278,13 +280,27 @@ For example, it becomes,
 (Source: [Tobias Sterbak, 2019](https://www.depends-on-the-definition.com/introduction-n-gram-language-models/))
 (Source: [Dan Jurafsky, 2018](https://www.cs.brandeis.edu/~cs136a/CS136a_Slides/CS136a_Lect11_PerplexityAndSmoothing.pdf))
 
-This assign [probabilities to sequences](https://web.stanford.edu/~jurafsky/slp3/slides/LM_4.pdf) of <img src="https://latex.codecogs.com/svg.latex?\large\color{White}n" /> words (e.g. `"This is a great song"` becomes for 2-gram - `"This is", "is a", "a great", "great song"`, or for 3-gram - `"This is a", "a great song"`). Examples of such usage is DNA sequencing (e.g. AG, GC, CT, TT, TC, CG, GA).
+Again expanding from the default BoW model (which is unigram), it allows for `n`-gram types of features isntead. 
 
-To illustrate the probabilities of encountering a sequence of words,
+For example, 
+
+> "This is a great song"
+
+For `2`-gram it becomes,
+
+> "This is", "is a", "a great", "great song"
+
+For `3`-gram it becomes, 
+
+> `"This is a", "a great song"`. 
+
+Examples of such usage is DNA sequencing (e.g. AG, GC, CT, TT, TC, CG, GA).
+
+To obtain the [probability of a sentence sequence](https://web.stanford.edu/~jurafsky/slp3/slides/LM_4.pdf), the **mathematical description** of the probability can be presented as such,
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}P[w_1 \times w_2 \times ... \times w_n] = \prod_{i} P[w_i | w_1 \times w_2 \times ... \times w_{i-1}]" /><br>
 
-This can be represented as,
+Which for the example sentence `"its water is so transparent"`, it becomes,
 
 > P["its water is so transparent"] = P["its"] × P["water" | "its"] × P["is" | "its water"] × ...
 
