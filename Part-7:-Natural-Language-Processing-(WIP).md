@@ -207,9 +207,7 @@ To do so, it uses the [part-of-speech (POS) tagging](https://en.wikipedia.org/wi
 1. Stemming follows an algorithm with steps to perform on the words which makes it faster, whereas in Lemmatization, it requires to do tagging which (e.g. using [WordNet](https://wordnet.princeton.edu/) corpus) which may make it slower than Stemming.
 2. Although both generate the root form of the inflected words, the word stem might not be an actual word whereas lemma is an actual word. The difference is that stem might not be an actual word whereas, lemma is an actual language word, which produces a more accurate result.
 
-## Feature Extraction: Extracting features from Text
-
-> For other feature extraction, there exists [Word Embeddings](https://jalammar.github.io/illustrated-word2vec/) and 
+## Feature Extraction
 
 <img src="https://res.infoq.com/presentations/nlp-ml-dl/en/slides/sl18-1565253975269.jpg" width="400" height="auto" />
 
@@ -218,6 +216,104 @@ To do so, it uses the [part-of-speech (POS) tagging](https://en.wikipedia.org/wi
 After pre-processing the text data, the corpus can be converted to useful features, which serves as inputs for algorithms (e.g. classification of words or prediction of next words).
 
 Depending on the max features requested, the features can be selected based on highest weight/count from the extracted corpus, and can be classified or run into models for further use of the data.
+
+#### Types of Feature Extractions
+
+- **Syntactic Parsing**: Involves the analysis of words in the sentence for grammar and their arrangement in a manner that shows the relationships among the words.
+
+     - **[Dependency Trees](https://phitchuria.wordpress.com/2018/10/11/python-nltk-phrase-structure-parsing-and-dependency-parsing-using-stanford-parser-on-nltk/)**: Relationship among the words in a sentence is determined by basic dependency grammar, where it is a class of syntactic text analysis that deals with asymmetrical binary relations between the two lexical words.
+        - For example, for the following sentence,
+
+          > Bills on ports and immigration were submitted by Senator Brownback, Republican of Kansas.
+         
+          This results in the following,
+
+          <img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2017/01/11181146/image-2.png" width="350" height="auto" /><br>
+          (Source: [SHIVAM BANSAL, 2017](https://www.analyticsvidhya.com/blog/2017/01/ultimate-guide-to-understand-implement-natural-language-processing-codes-in-python/))
+
+        - Each relation is represented in a form of a triplet:
+            - **Relation**: The connection or relationship between the dependent (leaf node) and governor (parent node).
+            - **[Governor](https://en.wikipedia.org/wiki/Government_(linguistics))**: The parent node of the leaf (dependent).
+            - **[Dependent](https://en.wikipedia.org/wiki/Dependency_grammar)**: The leaf node of the parent (governor).
+
+     - **[Part-of-Speech (POS) tagging](https://www.nltk.org/book/ch05.html)**: Every word in a sentence is associated with a part of speech tag (nouns, verbs, adjectives, adverbs).
+        
+         - For example,
+           
+           <img src="https://cdn-media-1.freecodecamp.org/images/1*f6e0uf5PX17pTceYU4rbCA.jpeg" width="400" height="auto" /><br>
+           (Source: [Divya Godayal et., 2018](https://www.freecodecamp.org/news/an-introduction-to-part-of-speech-tagging-and-the-hidden-markov-model-953d45338f24/))
+
+          - **Advantage 1 - Word sense disambiguation**: Some languages have multiple meanings according to their usage.
+
+              - For example, in sentence 1,
+                > Please book my flight
+
+                And in sentence 2,
+                > I am going to read a book in the flight
+
+                In sentence 2, "book" is used with a different context, but in POS, sentence 1 is a verb but in sentence 2 it is a noun.
+
+          - **Advantage 2 - Improving word-based features**: Preseves context using POS which makes stronger features.
+
+              - For example, in this sentence,
+
+                > book my flight, I will read this book
+
+                Tokens (without POS): 
+
+                ```
+                (“book”, 2), (“my”, 1), (“flight”, 1), (“I”, 1), (“will”, 1), (“read”, 1), (“this”, 1)
+                ```
+                
+                Tokens (with POS): 
+
+                ```
+                (“book_VB”, 1), (“my_PRP$”, 1), (“flight_NN”, 1), (“I_PRP”, 1), (“will_MD”, 1), (“read_VB”, 1), (“this_DT”, 1), (“book_NN”, 1)
+                ```
+
+          - **Advantage 3 - Normalization and Lemmatization**: Tags are basis of lemmatization process for converting to a word to base form (Lemma).
+
+          - **Advantage 4 - Efficient Stop word removal**: For example, there are tags that always define the less important words of a language, like,
+
+            ```
+            (IN – “within”, “upon”, “except”), (CD – “one”,”two”, “hundred”), (MD – “may”, “mu st”)
+            ```
+
+- **Entity Extraction**: Entities are defined as important chunks of a sentence, such a noun phrase or a verb phrase. These algorithms are generally ensemble models of rule based parsing, dictionary lookups, POS tagging and dependency parsing. Examples are the **Named Entity Recognition (NER)** and **[Topic Modeling](https://www.analyticsvidhya.com/blog/2016/08/beginners-guide-to-topic-modeling-in-python/)**, where it identifies the topics present in text corpus (e.g. "health", "doctor", "patient", "hospital"). Examples are the [Latent Dirichlet Allocation (LDA)](https://towardsdatascience.com/latent-dirichlet-allocation-lda-9d1cd064ffa2) algorithm and **N-Grams** (Bag-of-Words).
+
+- **Statistical Features**: Text data is quantified into numbers. One example is the **TF-IDF** algorithm.
+
+- **[Word Embedding](https://jalammar.github.io/illustrated-word2vec/)**: Represents words as vector and redefines the high dimensional word features into low dimensional vectors by preserving contextual similarity in the corpus.
+
+    - Used in [Convolutional Neural Networks (CNN)](https://en.wikipedia.org/wiki/Convolutional_neural_network) and [Recurrent Neural Networks](https://en.wikipedia.org/wiki/Recurrent_neural_network).
+
+    - Examples are [Word2Vec](https://www.tensorflow.org/tutorials/text/word2vec) and [GloVe](https://nlp.stanford.edu/projects/glove/).
+
+    - For an intuition, take for example an personality traits with its range, 
+
+      <img src="https://jalammar.github.io/images/word2vec/big-five-personality-traits-score.png" width="300" height="auto" /><br>
+      (Source: [Jay Alammar, 2019](https://jalammar.github.io/illustrated-word2vec/))
+
+      Then for example person Jay, his personality traits can be plotted like this,
+
+      <img src="https://jalammar.github.io/images/word2vec/personality-two-persons.png" width="400" height="auto" /><br>
+      (Source: [Jay Alammar, 2019](https://jalammar.github.io/illustrated-word2vec/))
+
+      Suppose we want to find a person similar to Jay, we can compare via the matrix,
+
+      <img src="https://jalammar.github.io/images/word2vec/embeddings-cosine-personality.png" width="400" height="auto"/><br>
+      (Source: [Jay Alammar, 2019](https://jalammar.github.io/illustrated-word2vec/))
+
+      The similarity score using the [Cosine similarity](https://en.wikipedia.org/wiki/Cosine_similarity) tells us that Person 1 is the most similar.
+
+      So how does this works in words or corpus? Take for example words such as queen, king, man, woman, in a color-coded representation,
+
+      <img src="https://jalammar.github.io/images/word2vec/king-colored-embedding.png" width="600" height="auto" /><br>
+      <img src="https://jalammar.github.io/images/word2vec/king-man-woman-embedding.png" width="500" height="auto" /><br>
+      <img src="https://jalammar.github.io/images/word2vec/king-analogy-viz.png" width="500" height="auto"/><br>
+      (Source: [Jay Alammar, 2019](https://jalammar.github.io/illustrated-word2vec/))
+
+      For example, queen = king - man + woman. This is intuitive since a king that isn't a man but a women should relate closely to a queen.
 
 ### Text Vectorization
 
