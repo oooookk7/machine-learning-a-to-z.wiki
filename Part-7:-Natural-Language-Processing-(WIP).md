@@ -215,6 +215,8 @@ To do so, it uses the [part-of-speech (POS) tagging](https://en.wikipedia.org/wi
 
 After pre-processing the text data, the corpus can be converted to useful features, which serves as inputs for algorithms (e.g. classification of words or prediction of next words).
 
+(Another approach is NER which is covered earlier, that extracts the text into features as entities)
+
 ### Text Vectorization
 
 <img src="https://gdcoder.com/content/images/2019/06/Screen-Shot-2019-06-14-at-00.13.04.png" width="350" height="auto" />
@@ -223,6 +225,33 @@ After pre-processing the text data, the corpus can be converted to useful featur
 
 This technique turns text into vectors (or arrays for example) that can be fed to ML models. To do so, it utilises the One Hot Encoding, where for each feature is mapped to a new "column" and if the word/character/phrase exists in the sentence, it is set to `1` (else `0`).
 
+For example,
+
+| Document ID | Contents |
+| -- | -- |
+| <img src="https://latex.codecogs.com/svg.latex?\large\color{White}d_1" /> | "The sky is blue." |
+| <img src="https://latex.codecogs.com/svg.latex?\large\color{White}d_2" /> | "The sun is bright today." |
+| <img src="https://latex.codecogs.com/svg.latex?\large\color{White}d_3" /> | "The sun in the sky is bright." |
+| <img src="https://latex.codecogs.com/svg.latex?\large\color{White}d_4" /> | "We can see the shining sun, the bright sun."  |
+
+After the removal of stop words, it becomes,
+
+| Document ID | Contents |
+| -- | -- |
+| <img src="https://latex.codecogs.com/svg.latex?\large\color{White}d_1" /> | "sky blue" |
+| <img src="https://latex.codecogs.com/svg.latex?\large\color{White}d_2" /> | "sun bright today" |
+| <img src="https://latex.codecogs.com/svg.latex?\large\color{White}d_3" /> | "sun sky bright" |
+| <img src="https://latex.codecogs.com/svg.latex?\large\color{White}d_4" /> | "can see shining sun bright sun"  |
+
+Text vectorization would represent it as a One-Hot Encoding like,
+
+| Document ID | "sky" | "blue" | "sun" | "bright" | "today" | "can" | "see" | "shining" |
+| -- | -- | -- | -- | -- | -- | -- | -- | -- |
+| <img src="https://latex.codecogs.com/svg.latex?\large\color{White}d_1" /> | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| <img src="https://latex.codecogs.com/svg.latex?\large\color{White}d_2" /> | 0 | 0 | 1 | 1 | 1 | 0 | 0 | 0 |
+| <img src="https://latex.codecogs.com/svg.latex?\large\color{White}d_3" /> | 1 | 0 | 1 | 1 | 0 | 0 | 0 | 0 |
+| <img src="https://latex.codecogs.com/svg.latex?\large\color{White}d_4" /> | 0 | 0 | 1 | 1 | 0 | 1 | 1 | 1 |
+
 ### [Bag of Words (BoW)](https://en.wikipedia.org/wiki/Bag-of-words_model)
 
 <img src="https://www.researchgate.net/profile/Mahidhar-Dwarampudi/publication/332750897/figure/fig1/AS:753228996149248@1556595195566/Bag-of-Words-representation-of-the-sentence-It-is-the-best-of-the-best-where-every.ppm" width="400" height="auto" />
@@ -230,6 +259,16 @@ This technique turns text into vectors (or arrays for example) that can be fed t
 (Source: [Mahidhar Dwarampudi, 2019](https://www.researchgate.net/publication/332750897_Twitter_Sentiment_Analysis_using_Distributed_Word_and_Sentence_Representation))
 
 Unlike the default text vectorization where it displays `1` or `0` if the word is present, BoW displays the word/character/phrase frequencies (aka known as count vectorizer). Imagine a bag full of words, and you picking the word one by one and counting their frequencies. The **cons** are the ignored order of word/character/phrase (e.g. "No, I have money" becomes `{"I": 1, "have": 1, "No": 1, "money": 1}`) which removes context or meaning. It tends to be very high dimensional, where in cases if the corpus accounts only 90% of the most common English words that occurs only once, which according to the Oxford dictionary English Corpus, it may result in a vector of at least 7000 dimensions where most of them are zeros (sparse matrix). Regardless, it is simple and can bring quick results for simple problems.
+
+For example, it becomes,
+
+| Document ID | "sky" | "blue" | "sun" | "bright" | "today" | "can" | "see" | "shining" |
+| -- | -- | -- | -- | -- | -- | -- | -- | -- |
+| <img src="https://latex.codecogs.com/svg.latex?\large\color{White}d_1" /> | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| <img src="https://latex.codecogs.com/svg.latex?\large\color{White}d_2" /> | 0 | 0 | 1 | 1 | 1 | 0 | 0 | 0 |
+| <img src="https://latex.codecogs.com/svg.latex?\large\color{White}d_3" /> | 1 | 0 | 1 | 1 | 0 | 0 | 0 | 0 |
+| <img src="https://latex.codecogs.com/svg.latex?\large\color{White}d_4" /> | 0 | 0 | 2 | 1 | 0 | 1 | 1 | 1 |
+
 
 ### [n-gram](https://en.wikipedia.org/wiki/N-gram)
 
@@ -249,8 +288,26 @@ This can be represented as,
 
 > P["its water is so transparent"] = P["its"] × P["water" | "its"] × P["is" | "its water"] × ...
 
-### 
+### [Term Frequency-Inverse Document Frequency (TF-IDF)](https://en.wikipedia.org/wiki/Tf%E2%80%93idf)
 
-## Text Classification
+It is a statistical technique that quantifies the importance of a word/phase/character in a sentence/document based on how often in appears in that sentence/document given a collection of sentences/documents (corpus). The intuition is for example - if a word occurs too frequently in a sentence, it should be more important and relevant than other words (and it ought to have a higher score (TF)), but if a word appears too many times many sentences (or paragraphs), it's proabbly not a meaningful word and hence would be allocated to a lower score (IDF).
 
-...
+For example, after the removal of stop words,
+
+**Step 1: Compute TF, to find document-word matrix and then normalize the rows to sum to `1`**,
+
+<img src="https://sci2lab.github.io/ml_tutorial/images/tfidf_ex1.png" width="600" height="auto" />
+
+(Source: [sci2lab, n.d.](https://sci2lab.github.io/ml_tutorial/tfidf/))
+
+**Step 2: Compute IDF, to find the number of documents in which each word occurs, then compute the formula**,
+
+<img src="https://sci2lab.github.io/ml_tutorial/images/tfidf_ex2.png" width="600" height="auto" />
+
+(Source: [sci2lab, n.d.](https://sci2lab.github.io/ml_tutorial/tfidf/))
+
+**Step 3: Compute the TF-IDF by multiplying the TF and IDF scores**,
+
+<img src="https://sci2lab.github.io/ml_tutorial/images/tfidf_ex3.png" width="600" height="auto" />
+
+(Source: [sci2lab, n.d.](https://sci2lab.github.io/ml_tutorial/tfidf/))
