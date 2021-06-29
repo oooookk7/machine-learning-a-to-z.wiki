@@ -372,7 +372,7 @@ queen = king - man + woman
 
 This is intuitive since a king that isn't a man but a women should relate closely to a queen.
 
-### Text Vectorization
+## Text Vectorization
 
 <img src="https://gdcoder.com/content/images/2019/06/Screen-Shot-2019-06-14-at-00.13.04.png" width="350" height="auto" />
 
