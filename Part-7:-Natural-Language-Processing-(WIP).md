@@ -215,9 +215,7 @@ To do so, it uses the [part-of-speech (POS) tagging](https://en.wikipedia.org/wi
 
 After pre-processing the text data, the corpus can be converted to useful features, which serves as inputs for algorithms (e.g. classification of words or prediction of next words).
 
-(Another approach is NER which is covered earlier, that extracts the text into features as entities)
-
-Once the features are extracted, they can be classified or run into models for further use of the data.
+Depending on the max features requested, the features can be selected based on highest weight/count from the extracted corpus, and can be classified or run into models for further use of the data.
 
 ### Text Vectorization
 
@@ -272,7 +270,7 @@ For example, it becomes,
 | <img src="https://latex.codecogs.com/svg.latex?\large\color{White}d_4" /> | 0 | 0 | 2 | 1 | 0 | 1 | 1 | 1 |
 
 
-### [n-gram](https://en.wikipedia.org/wiki/N-gram)
+#### [n-gram](https://en.wikipedia.org/wiki/N-gram)
 
 <img src="https://d33wubrfki0l68.cloudfront.net/d851cde48c4f2b7be4c1433aa1a5538cb77e2aee/232ee/images/introduction-n-gram-language-models_files/ngram-language-model-explained-with-examples.png" width="400" height="auto" />
 <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYLdL83RmYtb0GH9y2gedrwGVSS-RCRgrf0A2Dm1uKekQV2wCNZ3PFqbQGOrdeqpC6oyo&usqp=CAU" width="500" height="auto" />
