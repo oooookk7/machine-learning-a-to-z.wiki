@@ -6,19 +6,16 @@
 
 (Source: [blog.bismart.com, n.d.](https://blog.bismart.com/en/difference-between-machine-learning-deep-learning)) (Source: [fashion99.top, n.d.](https://www.fashion99.top/ProductDetail.aspx?iid=113057877&pr=44.99))
 
-Deep learning is  
+Deep learning is a branch of ML that is implementing through large Artificial Neural Networks (ANN) of over 100 layers, and training such networks requires lots of labeled data and computational power. Its methods are based on learning data representations as opposed to task-specific algorithms, and learnings can be supervised, semi-supervised or unsupervised (and can be implemented in NLP or Reinforcement Learning).
 
-What is Deep learning?
-According to Wikipedia:
-“Deep learning (also known as deep structured learning or hierarchical learning) is part of a broader family of Machine learning methods based on learning data representations, as opposed to task-specific algorithms. Learning can be supervised, semi-supervised or unsupervised.”
-Deep learning is inspired by human brain and how it perceives information through interaction of neurons.
-It’s a branch of Machine Learning and is implemented through large Artificial Neural Networks (> 100 layers). Training ANNs for deep learning requires lots of labeled data as well as huge computing power.
-So why “deep” learning? For starters, it requires extensive learning through a large interconnected network. As said by Jurgen Schmidhuber in his paper Deep Learning in Neural Networks: An Overview :
-“At which problem depth does Shallow Learning end, and Deep Learning begin? Discussions with Deep learning experts have not yet yielded a conclusive response to this question. […], let me just define for the purposes of this overview: problems of depth > 10 require Very Deep Learning.”
-The “deep" also refers to the hundreds of hidden layers of Artificial Neural Networks (ANN) used in Deep learning.
+The need for deep learning comes when the volume of data increases, and ML techniques no matter how optimized becomes inefficient in terms of performance and accuracy. It is used in [image classification](https://www.analyticsvidhya.com/blog/2020/10/create-image-classification-model-python-keras/), [NLP](https://medium.com/dair-ai/deep-learning-for-nlp-an-overview-of-recent-trends-d0d8f40a776d), [speech recognition](https://www.analyticsvidhya.com/blog/2021/01/introduction-to-automatic-speech-recognition-and-natural-language-processing/) and [recommendation systems](https://towardsdatascience.com/deep-learning-based-recommender-systems-3d120201db7e) for example.
 
+<img src="https://3.bp.blogspot.com/-aJO1rNOyXSA/Whb4igsgG4I/AAAAAAAACdk/iI4sGpUX72UQfOS7dmD38U8kdgGz-km_wCLcBGAs/s1600/Neuron-Machine%2Blearning-Shivlu%2BJain.JPG" width="450" height="auto" />
 
-...
+(Source: [Shivlu Jain, 2017](http://www.mplsvpn.info/2017/11/what-is-neuron-and-artificial-neuron-in.html))
+
+What is a Neuron in Deep Learning? Neurons in deep learning models are nodes through which data and computations flow. Neurons work like this: They receive one or more input signals. These input signals can come from either the raw data set or from neurons positioned at a previous layer of the neural net.
+
 
 ## Artifical Neural Network (ANN)
 
