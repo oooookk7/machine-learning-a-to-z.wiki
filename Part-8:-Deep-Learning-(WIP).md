@@ -22,6 +22,10 @@ The need for deep learning comes when the volume of data increases, and ML techn
 
 What is a Neuron in Deep Learning? Neurons in deep learning models are nodes through which data and computations flow. Neurons work like this: They receive one or more input signals. These input signals can come from either the raw data set or from neurons positioned at a previous layer of the neural net.
 
+https://lilianweng.github.io/lil-log/2017/06/21/an-overview-of-deep-learning.html
+
+https://www.analyticsvidhya.com/blog/2021/05/a-comprehensive-tutorial-on-deep-learning-part-1/
+
 
 ## [Artifical Neural Network (ANN)](https://en.wikipedia.org/wiki/Artificial_neural_network)
 
