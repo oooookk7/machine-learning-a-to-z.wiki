@@ -27,6 +27,8 @@ The **distinct differences between ML** is that DL is that in ML, features are p
 
 (Source: [Facundo Bre et., 2017](https://www.researchgate.net/publication/321259051_Prediction_of_wind_pressure_coefficients_on_building_surfaces_using_Artificial_Neural_Networks))
 
+### Understanding the Network
+
 #### Neural Network
 
 It starts with the **Neural Network**, that forms the backbone of DL, and its goal is to find an approximation of the unknown function. It is formed by interconnected neurons. The Neural Network can be described by [DISHASHREE GUPTA in Analytics Vidhya](https://www.analyticsvidhya.com/blog/2017/05/25-must-know-terms-concepts-for-beginners-in-deep-learning/) as, 
