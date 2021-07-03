@@ -58,6 +58,19 @@ Where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}f" /> is
 
 > Recall the terminologies and concepts covered [here](https://github.com/oooookk7/machine-learning-a-to-z/wiki/Part-1:-Data-Preprocessing#training-validation-and-test-datasets), and remember the [gradient descent algorithm](https://github.com/oooookk7/machine-learning-a-to-z/wiki/Part-1:-Data-Preprocessing#gradient-descent-algorithm).
 
+
+
+Define Network structure ( # of input units, # of hidden units, etc).
+Initialise the model’s parameters
+Perform the below steps in loop until we get minimum cost/optimal parameters.
+Implement forward propagation
+Compute loss
+Implement backward propagation to get the gradients
+Update parameters
+Then merge all the above steps into one function we call `nn_model()`.
+Once we built `nn_model()` and learnt the right parameters,we can make predictions on new data.
+
+
 In simple terms: We will be randomly initializing the weights and the biases for the neurons in the hidden layers just because we do not know how important a feature is. During forward propagation the network computes the loss based on the initialized weights. And only during back propagation it tries to update the weights and biases based on the gradients it has computed against the loss (This is where the actual learning happens). You will be repeating these steps for multiple iterations for improving the accuracy of the network. This is the major difference between a Machine Learning model like SVM, Random Forest etc.., and a Neural Network.
 
 Forward and backward propagation are the basic processes by the means of which a Neural Network is able to predict/classify something.
