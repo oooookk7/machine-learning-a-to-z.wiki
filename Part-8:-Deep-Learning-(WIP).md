@@ -134,7 +134,7 @@ The gradient values as seen is significant for range `-3` to `3` and gets flatte
 
 #### [Sofmax Function](https://en.wikipedia.org/wiki/Softmax_function)
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}{\sigma}_j(\mathbf{z}) = \frac{e^{z_j}}{\sum_{k=1}^{K} e^{z_k}}\ \ j \in [0, K]" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}{\sigma}_j(\mathbf{z}) = \frac{e^{z_j}}{\sum_{k=1}^{K} e^{z_k}}\ \ \forall j \in [0, K]" /><br>
 
 The Softmax is a combination of multiple sigmoids, which each values return between `0` to `1`, expressing probabiltiies of a data point belonging to a particular class (hence used for binary classification problems). The Softmax function is used for multiclass classification problems which returns the probability for a datapoint belonging to each individual class.
 
@@ -220,6 +220,12 @@ Compared to the Parametric and Leaky ReLU, instead of a straight line, it uses a
 
 
 ## [Artifical Neural Network (ANN)](https://en.wikipedia.org/wiki/Artificial_neural_network)
+
+<img src="https://editor.analyticsvidhya.com/uploads/28366d2.png" width="400" height="auto" />
+
+(Source: [DISHASHREE GUPTA, 2020](https://www.analyticsvidhya.com/blog/2020/01/fundamentals-deep-learning-activation-functions-when-to-use-them/))
+
+
 
 ...
 
