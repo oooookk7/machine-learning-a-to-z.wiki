@@ -50,51 +50,38 @@ Each input gets multiplied by a **Weight**, which is initialized randomly and up
 
 In addition to the Weights, another linear component is applied to the input called the **Bias**, to change the range of weight multiplied input. The **Activation Function** then takes in the sum of the Weights applied to previous computed output (or initial input) and the bias to return its current Neuron output.
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}p(t) = f\left(\sum_{i=1}^{n} (w_{(i,j)} \times o_i(t)) + b\right)" /><br>
-
-Where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}f" /> is the Activation Function, <img src="https://latex.codecogs.com/svg.latex?\large\color{White}o_i(t)" /> the output for the previous computed output (or initial input), <img src="https://latex.codecogs.com/svg.latex?\large\color{White}w_i" /> the weight applied and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}b" /> the bias.
-
-### Putting it together
-
-> Recall the terminologies and concepts covered [here](https://github.com/oooookk7/machine-learning-a-to-z/wiki/Part-1:-Data-Preprocessing#training-validation-and-test-datasets), and remember the [gradient descent algorithm](https://github.com/oooookk7/machine-learning-a-to-z/wiki/Part-1:-Data-Preprocessing#gradient-descent-algorithm).
-
-
-
-Define Network structure ( # of input units, # of hidden units, etc).
-Initialise the model’s parameters
-Perform the below steps in loop until we get minimum cost/optimal parameters.
-Implement forward propagation
-Compute loss
-Implement backward propagation to get the gradients
-Update parameters
-Then merge all the above steps into one function we call `nn_model()`.
-Once we built `nn_model()` and learnt the right parameters,we can make predictions on new data.
-
-
-In simple terms: We will be randomly initializing the weights and the biases for the neurons in the hidden layers just because we do not know how important a feature is. During forward propagation the network computes the loss based on the initialized weights. And only during back propagation it tries to update the weights and biases based on the gradients it has computed against the loss (This is where the actual learning happens). You will be repeating these steps for multiple iterations for improving the accuracy of the network. This is the major difference between a Machine Learning model like SVM, Random Forest etc.., and a Neural Network.
-
-Forward and backward propagation are the basic processes by the means of which a Neural Network is able to predict/classify something.
-
-FORWARD PROPAGATION - This is the process by means of which a neural network takes input data and keeps on producing another value, which is fed into the subsequent layer of neural network. This implies that the network is 'Connected'.Finally, the output is put into a loss function and used to find the loss. Here, ends your forward propagation.
-Equations -
-
-Z_l = W_l * A_l-1 + b_l
-A_l = Activation_func (Z_l)
-Note:- Here 'l' stands for the lth layer in the deep neural network.
-BACKWARD PROPAGATION - This is the process wherein, gradients (derivative of loss computed wrt weights/parameters of neural network) are computed. First, the gradient of parameters of last layer is computed. Now, this computed gradient is used to compute the gradients of penultimate layer and so on. Basically in back prop, information flows from right to left (output layer to input layer) as against left to right (input to output layer) in forward prop.
-And, remember, as and when gradients of a particular layer are found, its weights are also simultaneously updated by the formula -
-parameter = parameter - learning_rate* parameter_gradient.
-
-Again, as the information(by backpropagating) reaches the 1st layer, weights of all layers have been updated by now, so again starts the process of forward prop. This, way the neural network keeps updating parameters and makes better and better predictions.
-
-<img src="https://ars.els-cdn.com/content/image/3-s2.0-B9780444528551500155-f14-14-9780444528551.jpg" width="400" height="auto" />
+<img src="https://ars.els-cdn.com/content/image/3-s2.0-B9780444528551500155-f14-14-9780444528551.jpg" width="300" height="auto" />
 
 (Source: [M. Kounelakis et., 2007](https://www.sciencedirect.com/topics/veterinary-science-and-veterinary-medicine/multilayer-perceptron))
 
+A [Multi-Layer Perceptron (MLP)](https://en.wikipedia.org/wiki/Multilayer_perceptron), is when stacks of Neurons generate generate desired output. In short, each layer has multiple Neurons and all Neurons in each layer are connected to all Neurons in the next layer (known as fully connected networks).
 
-### Types of Activation Functions
+### Putting it together
 
-#### Binary Step Function
+<img src="https://www.researchgate.net/publication/303744090/figure/fig3/AS:368958596239360@1464977992159/Feedforward-Backpropagation-Neural-Network-architecture.png" width="330" height="auto" />
+<img src="https://st11.ning.com/topology/rest/1.0/file/get/3388408048?profile=RESIZE_710x" width="450" height="auto" />
+
+(Source: [Jacinta Chan et., 2016](https://www.researchgate.net/publication/303744090_Forecasting_East_Asian_Indices_Futures_via_a_Novel_Hybrid_of_Wavelet-PCA_Denoising_and_Artificial_Neural_Network_Models)) (Source: [Ajit Jaokar, 2019](https://www.datasciencecentral.com/profiles/blogs/an-elegant-way-to-represent-forward-propagation-and-back))
+
+> Recall the terminologies and concepts covered [here](https://github.com/oooookk7/machine-learning-a-to-z/wiki/Part-1:-Data-Preprocessing#training-validation-and-test-datasets), and remember the [gradient descent algorithm](https://github.com/oooookk7/machine-learning-a-to-z/wiki/Part-1:-Data-Preprocessing#gradient-descent-algorithm).
+
+The steps to [making a Neural Networks starts with](https://towardsdatascience.com/neural-net-from-scratch-using-numpy-71a31f6e3675),
+
+1. Defining Network structure, such as the number of input, hidden and output layers, and neurons per layers.
+2. Initialise the model’s parameters, such as the weight and the biases randomly. _Do not set large initial weight as it will lead to slower learning._
+3. For each epoch,
+   1. Implement **Forward Propagation**, the process which a Neural Network takes input data and keeps producing another value through all the subsequent layers, which implies that the network is "connected". For each Forward Propagation in each Neuron <img src="https://latex.codecogs.com/svg.latex?\large\color{White}j" /> and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}n" /> prior outputs (or inputs),<br><br>
+      <img src="https://latex.codecogs.com/svg.latex?\large\color{White}p_j(t) = f_{act}\left(\sum_{i=1}^{n} (w_{(i,j)} \times o_i(t)) + b\right)" /><br>
+      Where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}f" /> is the Activation Function, <img src="https://latex.codecogs.com/svg.latex?\large\color{White}o_i(t)" /> the output for the previous computed output (or initial input), <img src="https://latex.codecogs.com/svg.latex?\large\color{White}w_i" /> the weight applied and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}b" /> the bias.
+   2. Compute the loss using the output into a loss function. For example, using the [Binary Cross-Entropy loss function](https://towardsdatascience.com/understanding-binary-cross-entropy-log-loss-a-visual-explanation-a3ac6025181a) (log-likelihood method for error estimate), where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}m" /> is the number of training examples,<br><br>
+      <img src="https://latex.codecogs.com/svg.latex?\large\color{White}J(\mathbf{w}, \mathbf{b}) = - \frac{1}{m} \left( \sum_{i=0}^{m} y_i \times log(p_i(t)) + (1- y_i) \times log(1 - p_i(t)) \right)" /><br><br>
+   3. Implement **Backward Propagation**, the process where the gradients - derivative of loss computed with regards to weights and parameters of the Neural Network are computed. It starts with computing the gradient of the parameters of the last layer, which computed gradient is used to compute the gradients of the prior layer and so on. In summary, the information flows from right to left, compared to the Forward Propogation which starts from left to right. As the gradients of the layer is found, the subsequent weight also gets updated by the gradient descent process. For each Backward Propagation, where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\alpha" /> is the learning rate (slope of descent),<br><br>
+      <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{w} := \mathbf{w} - \alpha \frac{\partial J(\mathbf{w}, \mathbf{b})}{\partial(\mathbf{w}, \mathbf{b})}" /><br>
+
+
+## Types of [Activation Functions](https://en.wikipedia.org/wiki/Activation_function)
+
+### [Binary Step Function](https://en.wikipedia.org/wiki/Heaviside_step_function)
 
 <img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2017/10/17153604/step2.png" width="300" height="auto" />
 <img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2017/10/17153723/step-derivative.png" width="300" height="auto" />
@@ -107,32 +94,139 @@ The mathematical function is,
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}f(x) = \begin{cases}0, & x < 0 \\1, & x \geq 0\end{cases}" /><br>
 
-During the back propagation 
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}f^{'}(x) = 0\ \ \forall x" /><br>
 
-Gradients are calculated to update the weights and biases during the backprop process. Since the gradient of the function is zero, the weights and biases don’t update.
+During the Backward Propagation, the weights and biases are not updated since the gradient of the function is `0` (which can be a hindrance in the Backward Propagation process because there are no adjustments and gradient descent won’t be able to make a progress in updating the weights). 
 
+### [Linear Function](https://en.wikipedia.org/wiki/Linear_function)
 
-Moreover, the gradient of the step function is zero which causes a hindrance in the back propagation process. That is, if you calculate the derivative of f(x) with respect to x, it comes out to be 0.
-
-
-
-
-#### Binary Step Function
-
-<img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2017/10/17153604/step2.png" width="300" height="auto" />
+<img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2017/10/17154239/linear.png" width="300" height="auto" />
+<img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2017/10/17154325/linear-derivative.png" width="300" height="auto" />
 
 (Source: [DISHASHREE GUPTA, 2020](https://www.analyticsvidhya.com/blog/2020/01/fundamentals-deep-learning-activation-functions-when-to-use-them/))
 
+The mathematical function is (where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a" /> is a constant value),
 
-https://lilianweng.github.io/lil-log/2017/06/21/an-overview-of-deep-learning.html
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}f(x) = ax" /><br>
 
-https://www.analyticsvidhya.com/blog/2021/05/a-comprehensive-tutorial-on-deep-learning-part-1/
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}f^{'}(x) = a\ \ \forall x" /><br>
+
+During the Backward Propagation process, the updating factor for all the weights and biases will be the same as the gradient is a constant which does not depend on the input value at all, hence the Neural Network will not really improve as the gradient is the same for every iteration and not be able to train well and capture complex patterns from the data. This would be ideal for simple tasks where [interpretability](https://en.wikipedia.org/wiki/Interpretability) is desired.
+
+### [Sigmoid Function](https://en.wikipedia.org/wiki/Sigmoid_function)
+
+<img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2017/10/17154935/sigmoid.png" width="300" height="auto" />
+<img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2017/10/17155643/sigmoid-derivative.png" width="300" height="auto" />
+
+(Source: [DISHASHREE GUPTA, 2020](https://www.analyticsvidhya.com/blog/2020/01/fundamentals-deep-learning-activation-functions-when-to-use-them/))
+
+This is one of the most widely used non-linear function, and it transforms the values between the range `0` to `1`.
+
+The mathematical function is,
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}sig(x) = \frac{1}{1 + e^{-x}}" /><br>
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}f(x) = sig(x)" /><br>
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}f^{'}(x) = sig(x) \times (1 - sig(x))\ \ \forall x" /><br>
+
+The gradient values as seen is significant for range `-3` to `3` and gets flatter in other regions, which implies that values greater than `3` or less than `-3`, we will have very small gradients, hence as the gradient values approaches `0`, the network isn't really learning.
+
+#### [Sofmax Function](https://en.wikipedia.org/wiki/Softmax_function)
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}{\sigma}_j(\mathbf{z}) = \frac{e^{z_j}}{\sum_{k=1}^{K} e^{z_k}}\ \ j \in [0, K]" /><br>
+
+The Softmax is a combination of multiple sigmoids, which each values return between `0` to `1`, expressing probabiltiies of a data point belonging to a particular class (hence used for binary classification problems). The Softmax function is used for multiclass classification problems which returns the probability for a datapoint belonging to each individual class.
+
+### [Tanh Function](https://en.wikipedia.org/wiki/Hyperbolic_functions)
+
+<img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2017/10/17160043/tanh1.png" width="300" height="auto" />
+<img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2017/10/17160351/tanh-derivative.png" width="300" height="auto" />
+
+(Source: [DISHASHREE GUPTA, 2020](https://www.analyticsvidhya.com/blog/2020/01/fundamentals-deep-learning-activation-functions-when-to-use-them/))
+
+The tanh function is similar to the sigmoid function except that it is symmetric around the origin, with range of values from `-1` to `1`.
+
+The mathematical function is, 
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}tanh(x) = 2 sig(2x) - 1" /><br>
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}f(x) = tanh(x)" /><br>
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}f^{'}(x) = 1 - tanh^{2}(x)\ \ \forall x" /><br>
+
+The gradient of the tanh function is steeper compared to the sigmoid function. Since it is centered around `0` (symmetrical from `-1` to `1`), it is preferred as it does not restrict the gradients to move in a certain direction (e.g. only positive).
+
+
+### [ReLU Function](https://en.wikipedia.org/wiki/Rectifier_(neural_networks))
+
+<img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2017/10/17160725/relu.png" width="300" height="auto" />
+<img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2017/10/17160955/relu-derivative.png" width="300" height="auto" />
+
+(Source: [DISHASHREE GUPTA, 2020](https://www.analyticsvidhya.com/blog/2020/01/fundamentals-deep-learning-activation-functions-when-to-use-them/))
+
+The Rectified Linear Unit (ReLU) function, unlike other Activation Functions, does not activate all Neurons at the same time, as the Neurons will only be deactivated if the output of the linear transformation is less than `0`. Since only a certain number of Neurons are activated, it makes the computation more efficient compared to the rest of the Activation Functions.
+
+During the Backward Propagation process, the weights and biases for some Neurons will not be updated.
+
+The mathematical function is, 
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}f(x) = \begin{cases}x, & x \geq 0 \\0, & x < 0\end{cases}" /><br>
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}f^{'}(x) = \begin{cases}1, & x \geq 0 \\0, & x < 0\end{cases}" /><br>
+
+#### Leaky ReLU Function
+
+<img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2017/10/17161552/leaky-relu.png" width="300" height="auto" />
+<img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2017/10/17161626/leaky-relu-derivative.png" width="300" height="auto" />
+
+(Source: [DISHASHREE GUPTA, 2020](https://www.analyticsvidhya.com/blog/2020/01/fundamentals-deep-learning-activation-functions-when-to-use-them/))
+
+The mathematical function is, 
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}f(x) = \begin{cases}x, & x \geq 0 \\0.01x, & x < 0\end{cases}" /><br>
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}f^{'}(x) = \begin{cases}1, & x \geq 0 \\0.01, & x < 0\end{cases}" /><br>
+
+Instead of defining `0` for negative values, it produces an extremely small linear component, which would no longer produce dead Neurons in that region (except less active).
+
+#### Parameterised ReLU Function
+
+<img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2017/10/prelu.png" width="300" height="auto" />
+
+(Source: [DISHASHREE GUPTA, 2020](https://www.analyticsvidhya.com/blog/2020/01/fundamentals-deep-learning-activation-functions-when-to-use-them/))
+
+The mathematical function is, 
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}f(x) = \begin{cases}x, & x \geq 0 \\ax, & x < 0\end{cases}" /><br>
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}f^{'}(x) = \begin{cases}1, & x \geq 0 \\a, & x < 0\end{cases}" /><br>
+
+The "constant" value <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a" /> is a "trainable" parameter that can be learnt for faster and more optimum convergence.
+
+#### Exponential ReLU Function
+
+<img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2017/10/elu-and-relu.png" width="300" height="auto" />
+
+(Source: [DISHASHREE GUPTA, 2020](https://www.analyticsvidhya.com/blog/2020/01/fundamentals-deep-learning-activation-functions-when-to-use-them/))
+
+The mathematical function is, 
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}f(x) = \begin{cases}x, & x \geq 0 \\a(e^{-x} - 1), & x < 0\end{cases}" /><br>
+
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}f^{'}(x) = \begin{cases}1, & x \geq 0 \\-ae^{-x}, & x < 0\end{cases}" /><br>
+
+Compared to the Parametric and Leaky ReLU, instead of a straight line, it uses a log curve for defining the negative values, and is shown to obtain higher classification accuracy than ReLU.
 
 
 ## [Artifical Neural Network (ANN)](https://en.wikipedia.org/wiki/Artificial_neural_network)
 
 ...
 
+
+https://lilianweng.github.io/lil-log/2017/06/21/an-overview-of-deep-learning.html
+
+https://www.analyticsvidhya.com/blog/2021/05/a-comprehensive-tutorial-on-deep-learning-part-1/
 
 
 ## Convolutional Neural Networks (CNN)
