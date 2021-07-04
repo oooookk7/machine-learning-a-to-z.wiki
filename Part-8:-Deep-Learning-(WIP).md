@@ -50,6 +50,10 @@ Each input gets multiplied by a **Weight**, which is initialized randomly and up
 
 In addition to the Weights, another linear component is applied to the input called the **Bias**, to change the range of weight multiplied input. The **Activation Function** then takes in the sum of the Weights applied to previous computed output (or initial input) and the bias to return its current Neuron output.
 
+Say for example, you want weight > 10, so you might want some bias to make it greater than 10 to be activated, so add a bias to deactivate. The bias tells how much the weighted sum needs to be, before meaningfully activated.
+
+Update the weight and biases to get the lowest cost.
+
 <img src="https://ars.els-cdn.com/content/image/3-s2.0-B9780444528551500155-f14-14-9780444528551.jpg" width="300" height="auto" />
 
 (Source: [M. Kounelakis et., 2007](https://www.sciencedirect.com/topics/veterinary-science-and-veterinary-medicine/multilayer-perceptron))
@@ -71,10 +75,10 @@ The steps to [making a Neural Networks starts with](https://towardsdatascience.c
 2. Initialise the model’s parameters, such as the weight and the biases randomly. _Do not set large initial weight as it will lead to slower learning._
 3. For each epoch,
    1. Implement **Forward Propagation**, the process which a Neural Network takes input data and keeps producing another value through all the subsequent layers, which implies that the network is "connected". For each Forward Propagation in each Neuron <img src="https://latex.codecogs.com/svg.latex?\large\color{White}j" /> and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}n" /> prior outputs (or inputs),<br><br>
-      <img src="https://latex.codecogs.com/svg.latex?\large\color{White}p_j(t) = f_{act}\left(\sum_{i=1}^{n} (w_{(i,j)} \times o_i(t)) + b\right)" /><br>
+      <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a_j(t) = f_{act}\left(\sum_{i=1}^{n} (w_{(i,j)} \times o_i(t)) + b\right)" /><br>
       Where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}f" /> is the Activation Function, <img src="https://latex.codecogs.com/svg.latex?\large\color{White}o_i(t)" /> the output for the previous computed output (or initial input), <img src="https://latex.codecogs.com/svg.latex?\large\color{White}w_i" /> the weight applied and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}b" /> the bias.
    2. Compute the loss using the output into a loss function. For example, using the [Binary Cross-Entropy loss function](https://towardsdatascience.com/understanding-binary-cross-entropy-log-loss-a-visual-explanation-a3ac6025181a) (log-likelihood method for error estimate), where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}m" /> is the number of training examples,<br><br>
-      <img src="https://latex.codecogs.com/svg.latex?\large\color{White}J(\mathbf{w}, \mathbf{b}) = - \frac{1}{m} \left( \sum_{i=0}^{m} y_i \times log(p_i(t)) + (1- y_i) \times log(1 - p_i(t)) \right)" /><br><br>
+      <img src="https://latex.codecogs.com/svg.latex?\large\color{White}J(\mathbf{w}, \mathbf{b}) = - \frac{1}{m} \left( \sum_{i=0}^{m} y_i \times log(a_i(t)) + (1- y_i) \times log(1 - a_i(t)) \right)" /><br><br>
    3. Implement **Backward Propagation**, the process where the gradients - derivative of loss computed with regards to weights and parameters of the Neural Network are computed. It starts with computing the gradient of the parameters of the last layer, which computed gradient is used to compute the gradients of the prior layer and so on. In summary, the information flows from right to left, compared to the Forward Propogation which starts from left to right. As the gradients of the layer is found, the subsequent weight also gets updated by the gradient descent process. For each Backward Propagation, where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\alpha" /> is the learning rate (slope of descent),<br><br>
       <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{w} := \mathbf{w} - \alpha \frac{\partial J(\mathbf{w}, \mathbf{b})}{\partial(\mathbf{w}, \mathbf{b})}" /><br>
 
