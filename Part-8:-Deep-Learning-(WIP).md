@@ -124,11 +124,11 @@ This is one of the most widely used non-linear function, and it transforms the v
 
 The mathematical function is,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}sig(x) = \frac{1}{1 + e^{-x}}" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\sigma(x) = \frac{1}{1 + e^{-x}}" /><br>
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}f(x) = sig(x)" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}f(x) = \sigma(x)" /><br>
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}f^{'}(x) = sig(x) \times (1 - sig(x))\ \ \forall x" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}f^{'}(x) = \sigma(x) \times (1 - \sigma(x))\ \ \forall x" /><br>
 
 The gradient values as seen is significant for range `-3` to `3` and gets flatter in other regions, which implies that values greater than `3` or less than `-3`, we will have very small gradients, hence as the gradient values approaches `0`, the network isn't really learning.
 
@@ -149,11 +149,11 @@ The tanh function is similar to the sigmoid function except that it is symmetric
 
 The mathematical function is, 
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}tanh(x) = 2 sig(2x) - 1" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\textup{tanh}(x) = 2 \sigma(2x) - 1" /><br>
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}f(x) = tanh(x)" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}f(x) = \textup{tanh}(x)" /><br>
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}f^{'}(x) = 1 - tanh^{2}(x)\ \ \forall x" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}f^{'}(x) = 1 - \textup{tanh}^{2}(x)\ \ \forall x" /><br>
 
 The gradient of the tanh function is steeper compared to the sigmoid function. Since it is centered around `0` (symmetrical from `-1` to `1`), it is preferred as it does not restrict the gradients to move in a certain direction (e.g. only positive).
 
