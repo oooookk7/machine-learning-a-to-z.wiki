@@ -4,7 +4,7 @@
 
 (Source: [Malcom Ridgers et., 2020](https://www.kdnuggets.com/2020/08/natural-language-processing-changing-data-analytics.html))
 
-Natural Language Processing (NLP) is a subfield of [linguistics](https://en.wikipedia.org/wiki/Linguistics), [computer science](https://en.wikipedia.org/wiki/Computer_science), and [artificial intelligence](https://en.wikipedia.org/wiki/Artificial_intelligence) with a specific goal of making a computer capable of "understanding" (processing and analyzing) large amounts of natural language data (e.g. documents and their contextual nuances of language in it), so that information and insights can be accurately extracted which can be categorized and organized. For example, it learn and understand the insights or information in a human speech or text.
+Natural Language Processing (NLP) is a subfield of [linguistics](https://en.wikipedia.org/wiki/Linguistics), [computer science](https://en.wikipedia.org/wiki/Computer_science), and [artificial intelligence](https://en.wikipedia.org/wiki/Artificial_intelligence) with a specific goal of making a computer capable of "understanding" (processing and analyzing) large amounts of natural language data (e.g. documents) and their contextual nuances of language in it, so that information and insights can be accurately extracted which can be categorized and organized. For example, it can learn and understand the insights or information in a human speech or text.
 
 Some of the common tasks in NLP are,
 
@@ -15,15 +15,13 @@ Some of the common tasks in NLP are,
 - [Named Entity Recognition](https://en.wikipedia.org/wiki/Named_entity_recognition): Determine from the sentence to tag items/attributes in the text map to proper names such as people or places.
 - [Sentiment Analysis](https://en.wikipedia.org/wiki/Sentiment_analysis): Extracts subjective information from set of documents or text to determine "polarity" about specific objects (e.g. online reviews in social media for marketing).
 
-In general, anything involving parsing or intepreting using linguistics and ML is part of NLP.
-
-### Subtopics & Components
-
 <img src="https://cdn.business2community.com/wp-content/uploads/2021/06/Natural-Language-Generation.jpg" width="400" height="auto" />
 
 (Source: [Mitul Makadia, 2021](https://www.business2community.com/business-intelligence/natural-language-generation-beyond-business-intelligence-02409578))
 
-#### [Natural Language Understanding (NLU)](https://en.wikipedia.org/wiki/Natural-language_understanding)
+In general, anything involving parsing or intepreting using linguistics and ML is part of NLP. It can start from Natural Language Understanding (NLU) to interpret features from the text, it also extents to Natural Language Generation (NLG) to generate a source data into text.
+
+### [Natural Language Understanding (NLU)](https://en.wikipedia.org/wiki/Natural-language_understanding)
 
 Technique where machine reads the given text, comprehends it and interprets a meaning (or information) out of it, like text-processing tasks such as text categorization, analyzing textual content, aggregating new information.
 
@@ -41,9 +39,9 @@ location = {city: New York, country: United States}
 
 The applications are [Machine translation](https://en.wikipedia.org/wiki/Machine_translation), [Automated reasoning](https://en.wikipedia.org/wiki/Automated_reasoning), [Text categorization](https://en.wikipedia.org/wiki/Text_categorization), [Question answering](https://en.wikipedia.org/wiki/Question_answering), [News gathering](https://medium.com/syncedreview/nlp-in-news-feeds-30f38809914e), [Large-scale content analysis](https://ocean.sagepub.com/blog/no-more-tradeoffs-the-era-of-big-data-content-analysis-has-come), [Voice-activation](https://en.wikipedia.org/wiki/Voice_user_interface).
 
-#### [Natural Language Generation (NLG)](https://en.wikipedia.org/wiki/Natural-language_generation)
+### [Natural Language Generation (NLG)](https://en.wikipedia.org/wiki/Natural-language_generation)
 
-Converts information from databases or semantic (language/logic) intents (e.g. generated tree to translate languge) into readable readable language, where it generates content in the form of text and speech based on whatever content is fed into it.
+Converts information from databases or semantic (language/logic) intents (e.g. generated tree to translate languge) into a natural (or readable) language, where it generates content in the form of text and speech based on whatever content is fed into it.
 
 One example is the [The Pollen Forecase for Scotland system](https://www.aclweb.org/anthology/E06-2020/) that reports predicted pollen levels in different parts of Scotland based on given data,
 
@@ -57,64 +55,20 @@ In constrant where the actual forecast (written by a human meteorologist) was:
 
 One of the application is a [Data-to-Text systems](https://linkinghub.elsevier.com/retrieve/pii/S0004370205000998). 
 
-### Key Components
+### Piecing together
 
-#### [Named Entity Extraction (NER)](https://en.wikipedia.org/wiki/Named-entity_recognition)
+> For the rest of this notes/study, it only covers the NLU aspect where features are extracted and analysis are applied. 
 
-Identifies semantic relationships between 2 or more entities in a text which can be names, places, organizations.
+The documents provided needs to be cleaned and reduced (**Text Preprocessing**), then features are extracted from the corpus (**Feature Extraction**), before analysis comes in.
 
-There are 2 [types of extraction](https://cloud.google.com/natural-language/docs/analyzing-entities),
+Some of the key applications in NLP includes,
 
-1. Entity type: Person, place, organization etc.
-2. Salience: Importance or centrality of an entity on the scale of `0`-`1`.
+1. Named Entity Extraction (NER)
+2. Syntactical Analysis (Parsing)
+3. [Semantic Analysis](https://en.wikipedia.org/wiki/Semantic_analysis_(linguistics))
+4. [Sentiment Analysis](https://monkeylearn.com/sentiment-analysis/)
+5. [Pragmatic Analysis](https://en.wikipedia.org/wiki/Pragmatics)
 
-#### [Syntactical Analysis (Parsing)](https://www.tutorialspoint.com/natural_language_processing/natural_language_processing_syntactic_analysis.htm)
-
-Decodes the syntax structure of the given sentence to understand the grammar and relationship between each words. 
-
-[For example](https://cloud.google.com/natural-language/docs/analyzing-syntax) is the [Phrase structure rules](https://en.wikipedia.org/wiki/Phrase_structure_rules),
-      
-<img src="https://www.tutorialspoint.com/natural_language_processing/images/constituency_relation.jpg" width="400" height="auto" />
-     
-(Source: [tutorialspoint.com, n.d.](https://www.tutorialspoint.com/natural_language_processing/natural_language_processing_syntactic_analysis.htm))
-
-For interpretation,
-    
-- S: Sentence
-- D: Demonstrative
-- NP: Noun phrase
-- VP: Verb phrase
-- AP (optional): Adjective
-- PP (optional): Preposition 
-
-#### [Semantic Analysis](https://en.wikipedia.org/wiki/Semantic_analysis_(linguistics))
-
-"Semantic" means "related to meaning or logic". It seeks to understand natural language-the way humans communicate based on meaning and context, and get a sense of the implied meaning. It processes the logical structure of the sentences to identify the most relevant elements in the text and understand the topic discussed.
-
-[For example](https://cloud.google.com/natural-language/docs/classifying-text), it understands that a tweet is talking about politics/economics even if it doesn't contain the actual words but contains related conceptual words (e.g. election, Democrat, speaker of the house, budget, tax, inflation).
-
-#### [Sentiment Analysis](https://monkeylearn.com/sentiment-analysis/)
-
-Detects polarity (e.g. positive or negative opinion) in given sentences and try to understand the sentiment behind every sentence.
-
-[Relies on factors](https://cloud.google.com/natural-language/docs/analyzing-sentiment),
-
-1. Polarity: Object with value from `-1` to `+1` to rate the sentiments of given sentence as negative or positive.
-2. Magnitude: Value of magnitude ranges from `0` to `∞` to signify the weight of assigned polarity.
-
-In a nutshell, focuses on polarity (e.g. positive/negative/neutral) but also the feelings and emotions (e.g. angry/happy/sad) and intentions (e.g. interested/uninterested).
-
-#### [Pragmatic Analysis](https://en.wikipedia.org/wiki/Pragmatics)
-
-Most complex part of the NLP analysis process, as it deals with outside word knowledge (e.g. external information apart from the existing documents/queries). It focuses re-interprets what was described to understand the actual context of the contents or meaning, and is intended to analyze statements in relation to preceding or succeeding statements (or even overall paragraph) to understand its meaning/context.
-
-[For example](https://www.oreilly.com/library/view/python-natural-language/9781787121423/03d0bf64-f5c3-474a-904e-a4781b02606e.xhtml), in this sentence,
-
-> I designed the flower today. But didn’t have the right colors
-
-The commoun noun is "flowers" but the model decodes to what the person is trying to say as "not having the right colors", which requires the computer to look for the earlier statement to get the context right in the sentence.
-
-In summary, it is attempting to find the actual meaning or context rather than the words in the sentence alone (e.g. "What time is it?" could be a question, or a sarcastic reprimanding of a teacher to a student for being late).
 
 ## Text Preprocessing
 
@@ -246,9 +200,26 @@ After pre-processing the text data, the corpus can be converted to useful featur
 Depending on the max features requested, the features can be selected based on highest weight/count from the extracted corpus, and can be classified or run into models for further use of the data.
 
 
-### **Syntactic Parsing**
+### Syntactical Analysis (Parsing)
 
-Involves the analysis of words in the sentence for grammar and their arrangement in a manner that shows the relationships among the words.
+Decodes the syntax structure of the given sentence to understand the grammar and relationship between each words. It involves the analysis of words in the sentence for grammar and their arrangement in a manner that shows the relationships among the words.
+
+[For example](https://cloud.google.com/natural-language/docs/analyzing-syntax) is the [Phrase structure rules](https://en.wikipedia.org/wiki/Phrase_structure_rules),
+      
+<img src="https://www.tutorialspoint.com/natural_language_processing/images/constituency_relation.jpg" width="400" height="auto" />
+     
+(Source: [tutorialspoint.com, n.d.](https://www.tutorialspoint.com/natural_language_processing/natural_language_processing_syntactic_analysis.htm))
+
+For interpretation,
+    
+- S: Sentence
+- D: Demonstrative
+- NP: Noun phrase
+- VP: Verb phrase
+- AP (optional): Adjective
+- PP (optional): Preposition 
+
+They can be broken down into 2 parts, one being the Dependency Trees and the other the Part-of-Speech (POS) tagging.
 
 #### [Dependency Trees](https://phitchuria.wordpress.com/2018/10/11/python-nltk-phrase-structure-parsing-and-dependency-parsing-using-stanford-parser-on-nltk/)
 
@@ -318,59 +289,44 @@ These are their advantages,
    (IN – “within”, “upon”, “except”), (CD – “one”,”two”, “hundred”), (MD – “may”, “mu st”)
    ```
 
+In the case of NLTK library, it uses the tags identified from [Penn tree banking](https://cs.nyu.edu/~grishman/jet/guide/PennPOS.html).
+
+#### Using [Context-Free Grammar (CFG)](https://en.wikipedia.org/wiki/Context-free_grammar)
+
+<img src="https://www.researchgate.net/profile/Yuzhuo-Ren/publication/301880985/figure/fig5/AS:648366987948033@1531594144571/The-parse-trees-of-two-sentences-The-acronyms-in-the-trees-are-S-Sentence-NP-Noun.png" width="500" height="auto" />
+
+(Source: [Yuzhuo Ren et., 2016](https://www.researchgate.net/publication/301880985_Measuring_and_Predicting_Tag_Importance_for_Image_Retrieval))
+
+Applying the CFG rules, it produces the above CFG tree based on a sentence like (e.g. "the dog saw a man in the park") where,
+
+<img src="https://www.nltk.org/images/srparser1-6.png" width="600" height="auto" />
+
+(Source: [nltk.org, n.d.](https://www.nltk.org/book/ch08.html))
+
+To read more and understand CFG, read [here](https://www.tutorialspoint.com/automata_theory/context_free_grammar_introduction.htm).
+
 ### Entity Extraction
 
-Entities are defined as important chunks of a sentence, such a noun phrase or a verb phrase. These algorithms are generally ensemble models of rule based parsing, dictionary lookups, POS tagging and dependency parsing. 
+Entities are defined as important chunks of a sentence, such a noun phrase or a verb phrase.
 
-Examples are, **Named Entity Recognition (NER)**, and **[Topic Modeling](https://www.analyticsvidhya.com/blog/2016/08/beginners-guide-to-topic-modeling-in-python/)**, where it identifies the topics present in text corpus (e.g. "health", "doctor", "patient", "hospital"). Examples are the [Latent Dirichlet Allocation (LDA)](https://towardsdatascience.com/latent-dirichlet-allocation-lda-9d1cd064ffa2) algorithm and **N-Grams** (Bag-of-Words).
+Other examples not covered here is,
 
-#### Statistical Features
+- [Latent Dirichlet Allocation (LDA)](https://towardsdatascience.com/latent-dirichlet-allocation-lda-9d1cd064ffa2) algorithm: Used for [Topic Modeling](https://www.analyticsvidhya.com/blog/2016/08/beginners-guide-to-topic-modeling-in-python/) where it identifies the topics present in text corpus (e.g. "health", "doctor", "patient", "hospital")
 
-Text data is quantified into numbers. One example is the **TF-IDF** algorithm.
+Examples will be covered in Text Vectorization section,
 
-#### [Word Embedding](https://jalammar.github.io/illustrated-word2vec/)
+- N-Grams (Bag-of-Words): Identifying the common words.
+- TF-IDF: Extraction using statistical features.
+- Word Embedding: Identify similarity between words.
 
-Represents words as vector and redefines the high dimensional word features into low dimensional vectors by preserving contextual similarity in the corpus. It is used in [Convolutional Neural Networks (CNN)](https://en.wikipedia.org/wiki/Convolutional_neural_network) and [Recurrent Neural Networks](https://en.wikipedia.org/wiki/Recurrent_neural_network).
+#### [Named Entity Extraction (NER)](https://en.wikipedia.org/wiki/Named-entity_recognition)
 
-Examples are [Word2Vec](https://www.tensorflow.org/tutorials/text/word2vec) and [GloVe](https://nlp.stanford.edu/projects/glove/).
+Identifies semantic relationships between 2 or more entities in a text which can be names, places, organizations.
 
-For an intuition, take for example an personality traits with its range, 
+There are 2 [types of extraction](https://cloud.google.com/natural-language/docs/analyzing-entities),
 
-<img src="https://jalammar.github.io/images/word2vec/big-five-personality-traits-score.png" width="300" height="auto" />
-
-(Source: [Jay Alammar, 2019](https://jalammar.github.io/illustrated-word2vec/))
-
-Then for example person Jay, his personality traits can be plotted like this,
-
-<img src="https://jalammar.github.io/images/word2vec/personality-two-persons.png" width="400" height="auto" />
-
-(Source: [Jay Alammar, 2019](https://jalammar.github.io/illustrated-word2vec/))
-
-Suppose we want to find a person similar to Jay, we can compare via the matrix,
-
-<img src="https://jalammar.github.io/images/word2vec/embeddings-cosine-personality.png" width="400" height="auto"/>
-
-(Source: [Jay Alammar, 2019](https://jalammar.github.io/illustrated-word2vec/))
-
-The similarity score using the [Cosine similarity](https://en.wikipedia.org/wiki/Cosine_similarity) tells us that Person 1 is the most similar.
-
-So how does this works in words or corpus? Take for example words such as queen, king, man, woman, in a color-coded representation,
-
-<img src="https://jalammar.github.io/images/word2vec/king-colored-embedding.png" width="600" height="auto" /><br>
-
-<img src="https://jalammar.github.io/images/word2vec/king-man-woman-embedding.png" width="500" height="auto" /><br>
-
-<img src="https://jalammar.github.io/images/word2vec/king-analogy-viz.png" width="500" height="auto"/>
-
-(Source: [Jay Alammar, 2019](https://jalammar.github.io/illustrated-word2vec/))
-
-Then to derive "queen", we do the following,
-
-```
-queen = king - man + woman
-```
-
-This is intuitive since a king that isn't a man but a women should relate closely to a queen.
+1. Entity type: Person, place, organization etc.
+2. Salience: Importance or centrality of an entity on the scale of `0`-`1`.
 
 ## Text Vectorization
 
@@ -378,7 +334,7 @@ This is intuitive since a king that isn't a man but a women should relate closel
 
 (Source: [GEORGIOS DRAKOS, 2019](https://gdcoder.com/nlp-transforming-tokens-into-features-tf-idf/))
 
-This technique turns text into vectors (or arrays for example) that can be fed to ML models. To do so, it utilises the One Hot Encoding, where for each feature is mapped to a new "column" and if the word/character/phrase exists in the sentence, it is set to `1` (else `0`).
+This technique turns text into vectors (or arrays for example) that can be fed to ML models as features. To do so, it utilises the One Hot Encoding, where for each feature is mapped to a new "column" and if the word/character/phrase exists in the sentence, it is set to `1` (else `0`).
 
 For example,
 
@@ -480,3 +436,87 @@ For example, after the removal of stop words,
 <img src="https://sci2lab.github.io/ml_tutorial/images/tfidf_ex3.png" width="600" height="auto" />
 
 (Source: [sci2lab, n.d.](https://sci2lab.github.io/ml_tutorial/tfidf/))
+
+
+### [Word Embedding](https://jalammar.github.io/illustrated-word2vec/)
+
+Represents words as vector and redefines the high dimensional word features into low dimensional vectors by preserving contextual similarity in the corpus. It is used in [Convolutional Neural Networks (CNN)](https://en.wikipedia.org/wiki/Convolutional_neural_network) and [Recurrent Neural Networks](https://en.wikipedia.org/wiki/Recurrent_neural_network).
+
+Examples are [Word2Vec](https://www.tensorflow.org/tutorials/text/word2vec) and [GloVe](https://nlp.stanford.edu/projects/glove/).
+
+For an intuition, take for example an personality traits with its range, 
+
+<img src="https://jalammar.github.io/images/word2vec/big-five-personality-traits-score.png" width="300" height="auto" />
+
+(Source: [Jay Alammar, 2019](https://jalammar.github.io/illustrated-word2vec/))
+
+Then for example person Jay, his personality traits can be plotted like this,
+
+<img src="https://jalammar.github.io/images/word2vec/personality-two-persons.png" width="400" height="auto" />
+
+(Source: [Jay Alammar, 2019](https://jalammar.github.io/illustrated-word2vec/))
+
+Suppose we want to find a person similar to Jay, we can compare via the matrix,
+
+<img src="https://jalammar.github.io/images/word2vec/embeddings-cosine-personality.png" width="400" height="auto"/>
+
+(Source: [Jay Alammar, 2019](https://jalammar.github.io/illustrated-word2vec/))
+
+The similarity score using the [Cosine similarity](https://en.wikipedia.org/wiki/Cosine_similarity) tells us that Person 1 is the most similar.
+
+So how does this works in words or corpus? Take for example words such as queen, king, man, woman, in a color-coded representation,
+
+<img src="https://jalammar.github.io/images/word2vec/king-colored-embedding.png" width="600" height="auto" /><br>
+
+<img src="https://jalammar.github.io/images/word2vec/king-man-woman-embedding.png" width="500" height="auto" /><br>
+
+<img src="https://jalammar.github.io/images/word2vec/king-analogy-viz.png" width="500" height="auto"/>
+
+(Source: [Jay Alammar, 2019](https://jalammar.github.io/illustrated-word2vec/))
+
+Then to derive "queen", we do the following,
+
+```
+queen = king - man + woman
+```
+
+This is intuitive since a king that isn't a man but a women should relate closely to a queen.
+
+
+## Analysis
+
+These are the types of key components and analysis carried out.
+
+Ones that have been covered before are:
+
+- Named Entity Extraction (NER)
+- Syntactical Analysis (Parsing)
+
+### [Semantic Analysis](https://en.wikipedia.org/wiki/Semantic_analysis_(linguistics))
+
+"Semantic" means "related to meaning or logic". It seeks to understand natural language-the way humans communicate based on meaning and context, and get a sense of the implied meaning. It processes the logical structure of the sentences to identify the most relevant elements in the text and understand the topic discussed.
+
+[For example](https://cloud.google.com/natural-language/docs/classifying-text), it understands that a tweet is talking about politics/economics even if it doesn't contain the actual words but contains related conceptual words (e.g. election, Democrat, speaker of the house, budget, tax, inflation).
+
+### [Sentiment Analysis](https://monkeylearn.com/sentiment-analysis/)
+
+Detects polarity (e.g. positive or negative opinion) in given sentences and try to understand the sentiment behind every sentence.
+
+[Relies on factors](https://cloud.google.com/natural-language/docs/analyzing-sentiment),
+
+1. Polarity: Object with value from `-1` to `+1` to rate the sentiments of given sentence as negative or positive.
+2. Magnitude: Value of magnitude ranges from `0` to `∞` to signify the weight of assigned polarity.
+
+In a nutshell, focuses on polarity (e.g. positive/negative/neutral) but also the feelings and emotions (e.g. angry/happy/sad) and intentions (e.g. interested/uninterested).
+
+### [Pragmatic Analysis](https://en.wikipedia.org/wiki/Pragmatics)
+
+Most complex part of the NLP analysis process, as it deals with outside word knowledge (e.g. external information apart from the existing documents/queries). It focuses re-interprets what was described to understand the actual context of the contents or meaning, and is intended to analyze statements in relation to preceding or succeeding statements (or even overall paragraph) to understand its meaning/context.
+
+[For example](https://www.oreilly.com/library/view/python-natural-language/9781787121423/03d0bf64-f5c3-474a-904e-a4781b02606e.xhtml), in this sentence,
+
+> I designed the flower today. But didn’t have the right colors
+
+The commoun noun is "flowers" but the model decodes to what the person is trying to say as "not having the right colors", which requires the computer to look for the earlier statement to get the context right in the sentence.
+
+In summary, it is attempting to find the actual meaning or context rather than the words in the sentence alone (e.g. "What time is it?" could be a question, or a sarcastic reprimanding of a teacher to a student for being late).
