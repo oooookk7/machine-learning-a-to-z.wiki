@@ -14,53 +14,55 @@ DL is a branch of ML that is implementing through large Artificial Neural Networ
 
 The need for DL comes when the volume of data increases, and ML techniques no matter how optimized becomes inefficient in terms of performance and accuracy. It is used in [image classification](https://www.analyticsvidhya.com/blog/2020/10/create-image-classification-model-python-keras/), [NLP](https://medium.com/dair-ai/deep-learning-for-nlp-an-overview-of-recent-trends-d0d8f40a776d), [speech recognition](https://www.analyticsvidhya.com/blog/2021/01/introduction-to-automatic-speech-recognition-and-natural-language-processing/) and [recommendation systems](https://towardsdatascience.com/deep-learning-based-recommender-systems-3d120201db7e) for example.
 
+<img src="https://i.ytimg.com/vi/YMsci1HYDjs/maxresdefault.jpg" width="600" height="auto" />
+
+(Source: [Victor Lavrenko, 2015](https://www.youtube.com/watch?v=YMsci1HYDjs) - _Rough idea of encoding the features_)
+
 As described by [Yann LeCun, Yoshua Bengio & Geoffrey Hinton, Deep Learning, Nature](https://www.nature.com/articles/nature14539),
 
-> Deep learning allows computational models that are composed of multiple processing layers to learn representations of data with multiple levels of abstraction. These methods have dramatically improved the state-of-the-art in speech recognition, visual object recognition, object detection and many other domains such as drug discovery and genomics. Deep learning discovers intricate structure in large data sets by using the backpropagation algorithm to indicate how a machine should change its internal parameters that are used to compute the representation in each layer from the representation in the previous layer. Deep convolutional nets have brought about breakthroughs in processing images, video, speech and audio, whereas recurrent nets have shone light on sequential data such as text and speech.
+> Deep learning allows computational models that are composed of multiple processing layers to learn representations of data with multiple levels of abstraction. It discovers intricate structure in large data sets by using the backpropagation algorithm to indicate how a machine should change its internal parameters that are used to compute the representation in each layer from the representation in the previous layer.
 
 The **distinct differences between ML** is that DL is that in ML, features are provided manually whereas DL learns features directly from the data (remember the definition of a feature as an individual measurable property or characteristic of a phenomenon - e.g. age, sex, height etc.).
 
 
-## How does it work?
+## [Artificial Neural Networks (ANN)](https://en.wikipedia.org/wiki/Artificial_neural_network)
 
 <img src="https://www.researchgate.net/profile/Facundo-Bre/publication/321259051/figure/fig1/AS:614329250496529@1523478915726/Artificial-neural-network-architecture-ANN-i-h-1-h-2-h-n-o.png" width="400" height="auto" />
 
 (Source: [Facundo Bre et., 2017](https://www.researchgate.net/publication/321259051_Prediction_of_wind_pressure_coefficients_on_building_surfaces_using_Artificial_Neural_Networks))
 
-### Understanding the Network
+It starts with the **Neural Network**, which contains the **Input layer** - which takes in the <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{x}" />-values and its features (e.g. <img src="https://latex.codecogs.com/svg.latex?\large\color{White}x_i" />), the **Hidden layers** which contains **Neurons** with randomized weights for each features, and finally the **Output layer**, which classifies the value into the relevant prediction classes.
 
-#### Neural Network
-
-It starts with the **Neural Network**, that forms the backbone of DL, and its goal is to find an approximation of the unknown function. It is formed by interconnected neurons. The Neural Network can be described by [DISHASHREE GUPTA in Analytics Vidhya](https://www.analyticsvidhya.com/blog/2017/05/25-must-know-terms-concepts-for-beginners-in-deep-learning/) as, 
-
-> Neural networks are made up of numerous interconnected conceptualized artificial Neurons, which pass data between themselves, and which have associated weights which are tuned based upon the network’s “experience.” Neurons have activation thresholds which, if met by a combination of their associated weights and data passed to them, are fired; combinations of fired neurons result in “learning”.
-
-The network could be visualised as a "brain" consisting of interconnected "neurons" communicating with each other.
-
-#### Neuron
-
-<img src="https://editor.analyticsvidhya.com/uploads/36797d11.jpg" width="435" height="auto" />
 <img src="https://3.bp.blogspot.com/-aJO1rNOyXSA/Whb4igsgG4I/AAAAAAAACdk/iI4sGpUX72UQfOS7dmD38U8kdgGz-km_wCLcBGAs/s1600/Neuron-Machine%2Blearning-Shivlu%2BJain.JPG" width="450" height="auto" />
 
-(Source: [SION, 2021](https://www.analyticsvidhya.com/blog/2021/05/a-comprehensive-tutorial-on-deep-learning-part-1/)) (Source: [Shivlu Jain, 2017](http://www.mplsvpn.info/2017/11/what-is-neuron-and-artificial-neuron-in.html))
+(Source: [Shivlu Jain, 2017](http://www.mplsvpn.info/2017/11/what-is-neuron-and-artificial-neuron-in.html))
 
-Then in each **Neuron**, just like it's biological counterpart, it forms the basic element of the "brain" (the network). It receives an input, processes it and generates an output which is either sent to other Neurons for further processing or it becomes the final output.
+The artifical **Neuron** infers from the [human brain](https://en.wikipedia.org/wiki/Neuron) cells (neuron) contained in the brain, that is surrounded by dendrites which receive signals from other neurons, and these signals are summed and forwarded to axons, and thereafter fired to the next neurons via the synapses if it exceeds a particular limit.
 
-Each input gets multiplied by a **Weight**, which is initialized randomly and updated during the model training process. After training, the network assigns higher Weight to the input it considers more important as compared to the ones which are less important.
+The **Neural Network** can be interpreted as the brain which contains the artifical **Neurons**.
+
+<img src="https://editor.analyticsvidhya.com/uploads/36797d11.jpg" width="435" height="auto" />
+
+(Source: [SION, 2021](https://www.analyticsvidhya.com/blog/2021/05/a-comprehensive-tutorial-on-deep-learning-part-1/)) 
+
+In each **Neuron**, just like it's biological counterpart, it receives an input, processes it and generates an output which is either sent to other Neurons for further processing or it becomes the final output.
+
+Each input gets multiplied by a **Weight**, which is initialized randomly and updated during the model training process. After training, the network assigns higher Weight to the input it considers more important as compared to the ones which are less important. 
+
+As this process continues, the Neuron that are important gets "activated" and the non-important ones gets "deactivated" (which are simply percentages), sending "signal" to the next Neuron in the next layer (e.g. `0.0001 * 0.00002` will result in a lower "activation" value compared to `0.1 * 0.2` as the process goes on).
 
 In addition to the Weights, another linear component is applied to the input called the **Bias**, to change the range of weight multiplied input. The **Activation Function** then takes in the sum of the Weights applied to previous computed output (or initial input) and the bias to return its current Neuron output.
 
-Say for example, you want weight > 10, so you might want some bias to make it greater than 10 to be activated, so add a bias to deactivate. The bias tells how much the weighted sum needs to be, before meaningfully activated.
-
-Update the weight and biases to get the lowest cost.
+This Bias is useful as say for example, setting bias greater than `10` would cause weights `> 10` to be activated. Hence, the Bias tells how much the weighted sum needs to be meaningfully activated.
 
 <img src="https://ars.els-cdn.com/content/image/3-s2.0-B9780444528551500155-f14-14-9780444528551.jpg" width="300" height="auto" />
 
 (Source: [M. Kounelakis et., 2007](https://www.sciencedirect.com/topics/veterinary-science-and-veterinary-medicine/multilayer-perceptron))
 
-A [Multi-Layer Perceptron (MLP)](https://en.wikipedia.org/wiki/Multilayer_perceptron), is when stacks of Neurons generate generate desired output. In short, each layer has multiple Neurons and all Neurons in each layer are connected to all Neurons in the next layer (known as fully connected networks).
+One of the most common example of ANN is the [Multi-Layer Perceptron (MLP)](https://en.wikipedia.org/wiki/Multilayer_perceptron), where each Neuron is connected to all Neurons in each layer(s).
 
-### Putting it together
+
+### Creating the Neural Network
 
 <img src="https://www.researchgate.net/publication/303744090/figure/fig3/AS:368958596239360@1464977992159/Feedforward-Backpropagation-Neural-Network-architecture.png" width="330" height="auto" />
 <img src="https://st11.ning.com/topology/rest/1.0/file/get/3388408048?profile=RESIZE_710x" width="450" height="auto" />
@@ -91,6 +93,7 @@ The steps to [making a Neural Networks starts with](https://towardsdatascience.c
    3. Implement **Backward Propagation**, the process where the gradients - derivative of loss computed with regards to weights and parameters of the Neural Network are computed. It starts with computing the gradient of the parameters of the last layer, which computed gradient is used to compute the gradients of the prior layer and so on. In summary, the information flows from right to left, compared to the Forward Propogation which starts from left to right. As the gradients of the layer is found, the subsequent weight also gets updated by the gradient descent process (algorithms such as [Adaptive Moment Estimation (AdaM) is usually preferred over the Stocashtic Gradient Descent (SGD)](https://medium.com/mdr-inc/from-sgd-to-adam-c9fce513c4bb), for [more read here](https://ruder.io/optimizing-gradient-descent/)). For each Backward Propagation, where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\alpha" /> is the learning rate (slope of descent),<br><br>
       <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{w} := \mathbf{w} - \alpha \frac{\partial J(\mathbf{w}, \mathbf{b})}{\partial(\mathbf{w}, \mathbf{b})}" /><br>
 
+In the prediction phase, the Unit Step (or Binary Step) function can be used to evaluate or classify if it belongs to a class in a boolean manner (true or false).
 
 ## Types of [Activation Functions](https://en.wikipedia.org/wiki/Activation_function)
 
@@ -232,26 +235,16 @@ The mathematical function is,
 Compared to the Parametric and Leaky ReLU, instead of a straight line, it uses a log curve for defining the negative values, and is shown to obtain higher classification accuracy than ReLU.
 
 
-## [Artifical Neural Network (ANN)](https://en.wikipedia.org/wiki/Artificial_neural_network)
-
-<img src="https://editor.analyticsvidhya.com/uploads/28366d2.png" width="400" height="auto" />
-
-(Source: [DISHASHREE GUPTA, 2020](https://www.analyticsvidhya.com/blog/2020/01/fundamentals-deep-learning-activation-functions-when-to-use-them/))
-
-
-
-...
-
-
-https://lilianweng.github.io/lil-log/2017/06/21/an-overview-of-deep-learning.html
-
-https://www.analyticsvidhya.com/blog/2021/05/a-comprehensive-tutorial-on-deep-learning-part-1/
-
-
 ## Convolutional Neural Networks (CNN)
 
 ...
 
+
 ## Recurrent neural network (RNN)
 
 ...
+
+## 
+
+
+https://lilianweng.github.io/lil-log/2017/06/21/an-overview-of-deep-learning.html
