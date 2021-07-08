@@ -516,7 +516,7 @@ To add residuals, we derive to,
 
 Where,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}a_j = f_{act}(\mathbf{w} \cdot o_j + \mathbf{b} + o_{j - 2})\ \ \forall j \geq 2" />
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}a_j = f_{act}(\mathbf{w} \cdot o_j + \mathbf{b} + o_{j - 2})\ \ \forall j \geq 2" /><br>
 
 <img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2018/12/Screenshot-from-2018-12-10-15-50-21.png" width="400" height="auto" />
 
