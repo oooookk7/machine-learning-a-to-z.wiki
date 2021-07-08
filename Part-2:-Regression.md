@@ -303,6 +303,8 @@ Which summaries into this optimization statement,
 
 Where finding for the <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{w}" /> and <img src="https://latex.codecogs.com/svg.latex?\large\color{White}b" /> values solves the statement above. This can be solved using [Lagrange multipliers](http://www-math.mit.edu/~edelman/publications/support_vector.pdf).
 
+Note that optimizing for <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\frac{y_i}{\mathbf{w}} = \frac{1}{\mathbf{w}}" /> also does the same thing.
+
 #### Soft-Margin
 
 <img src="https://qph.fs.quoracdn.net/main-qimg-0a3e8d1f008e7e86c10efe9936ead943.webp" width="500" height="auto" />
