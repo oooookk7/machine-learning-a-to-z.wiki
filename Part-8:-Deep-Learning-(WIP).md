@@ -108,7 +108,20 @@ The steps to [making a Neural Networks starts with](https://towardsdatascience.c
       For each Backward Propagation, where <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\alpha" /> is the learning rate (slope of descent),<br><br>
       <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{w} := \mathbf{w} - \alpha \frac{\partial J(\mathbf{w}, \mathbf{b})}{\partial(\mathbf{w}, \mathbf{b})}" /><br>
 
-In the prediction phase, the Unit Step (or Binary Step) function can be used to evaluate or classify if it belongs to a class in a boolean manner (true or false).
+Remember that every Neurons contains the <img src="https://latex.codecogs.com/svg.latex?\large\color{White}n" />-weights (corresponding to the number of <img src="https://latex.codecogs.com/svg.latex?\large\color{White}n" /> features), and these weighted values gets passed on to the next layer Neurons (e.g. <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{w}_n \cdot \mathbf{x}" />), which the eventual output layer returns the number of final "features" depending on the number of neurons in the last hidden layer.
+
+<img src="https://miro.medium.com/max/600/1*iNPHcCxIvcm7RwkRaMTx1g.jpeg" width="300" height="auto" />
+<img src="https://i.imgur.com/uqKsueE.jpeg" width="330" height="auto" />
+
+(Source: [Agnes Sauer, 2020](https://morioh.com/p/15c995420be6)) (Source: [@alkasm, 2017](https://stackoverflow.com/questions/46569899/gradient-descendent-coust-increass-by-each-iteraction-in-linear-regression-with))
+
+The gradient descent phase would reduce the derivative at each backpropagation which further gets in the chain of layers until convergence (reducing the weight size helps in reducing step size). Large step sizes can result in cost like `<` and `>` than prior cost value.
+
+The final output of the <img src="https://latex.codecogs.com/svg.latex?\large\color{White}n" />-features prediction would be provided, and it's up to one to decide what to do with the values.
+
+For example, one may take an average of the total prediction values and apply it using the Unit Step (or Binary Step) function to evaluate or classify if it belongs to a class in a boolean manner (`0` or `1`).
+
+Sometimes due to imbalanced data, the threshold of the sigmoid function doesn't return `0.5`, so another method is to `(max + min) / 2`. However, there are other [better strategies](https://www.analyticsvidhya.com/blog/2020/07/10-techniques-to-deal-with-class-imbalance-in-machine-learning/) to handle such scenarios.
 
 ## Types of [Activation Functions](https://en.wikipedia.org/wiki/Activation_function)
 
@@ -260,10 +273,9 @@ Compared to the Parametric and Leaky ReLU, instead of a straight line, it uses a
 
 ## [Convolutional Neural Networks (CNN)](https://en.wikipedia.org/wiki/Convolutional_neural_network)
 
-
 <img src="https://lilianweng.github.io/lil-log/assets/images/visual_cortex_system.png" width="550" height="auto" />
 
-(Source: [Lilian Weng, 2017](https://lilianweng.github.io/lil-log/2017/06/21/an-overview-of-deep-learning.html#convolutional-neural-network))
+(Source: [Lilian Weng, 2017](https://lilianweng.github.io/lil-log/2017/06/21/an-overview-of-deep-learning.html))
 
 CNN is a type of Feed-Forward ANN, which connectivity pattern between its neurons is inpsired by the organization of the [**visual cortex system**](https://en.wikipedia.org/wiki/Visual_cortex). 
 
@@ -484,23 +496,21 @@ The underlying idea behind was to use a much simpler network by having convoluti
 - **Parameters**: `138` million
 - **Activation function**: ReLu
 
-
 ### [Residual Neural Network (ResNet)](https://en.wikipedia.org/wiki/Residual_neural_network)
 
 <img src="https://miro.medium.com/max/868/0*sGlmENAXIZhSqyFZ" width="300" height="auto" />
 
 (Source: [Connor Shorten, 2019](https://towardsdatascience.com/introduction-to-resnets-c0a830a288a4)) 
 
-<img src="https://i.ytimg.com/vi/IJ9atfxFjOQ/maxresdefault.jpg" width="500" height="auto" />
+<img src="https://cdn-images-1.medium.com/max/1460/1*FWy4STsp8k0M5Yd8LifG_Q.png" width="500" height="auto" />
 
-(Source: [Krish Naik, 2019](https://www.youtube.com/watch?v=IJ9atfxFjOQ))
+(Source: [@thebrownviking20, 2018](https://www.kaggle.com/thebrownviking20/intro-to-recurrent-neural-networks-lstm-gru))
 
-For problems like vanishing and exploding gradients (decay of information over time) whilst training deep networks, we can use **Residual blocks** to help in the training to reduce such problems.
+There are problems like [vanishing gradient problem](https://en.wikipedia.org/wiki/Vanishing_gradient_problem), where some gradients through the process of repeated multiplication gets reduced and completely vanish, resulting in decay of information over time, as no learning is taking place with no gradients. To resolve this, whilst training deep networks, we can use **Residual blocks** to help in the training to reduce such problems.
 
 For example, this the general flow of calculating activations,
 
 <img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2018/12/Screenshot-from-2018-12-10-15-35-36.png" width="230" height="auto" />
-<img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2018/12/Screenshot-from-2018-12-10-15-38-20.png" width="250" height="auto" />
 
 <img src="https://cdn.analyticsvidhya.com/wp-content/uploads/2018/12/Screenshot-from-2018-12-10-15-43-30.png" width="500" height="auto" />
 
@@ -514,7 +524,7 @@ To add residuals, we derive to,
 
 (Source: [PULKIT SHARMA, 2018](https://www.analyticsvidhya.com/blog/2018/12/guide-convolutional-neural-network-cnn/))
 
-Where,
+Which results in this equation,
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}a_j = f_{act}(\mathbf{w} \cdot o_j + \mathbf{b} + o_{j - 2})\ \ \forall j \geq 2" /><br>
 
@@ -525,9 +535,84 @@ Where,
 The benefits of using such is that the training error does not increase as more layers are added (causing information loss).
 
 
-## Recurrent neural network (RNN)
+## [Recurrent neural network (RNN)](https://en.wikipedia.org/wiki/Recurrent_neural_network)
 
-...
+<img src="https://miro.medium.com/max/627/1*go8PHsPNbbV6qRiwpUQ5BQ.png" width="450" height="auto" />
+
+(Source: [Lilian Weng, 2017](https://aditi-mittal.medium.com/understanding-rnn-and-lstm-f7cdf6dfc14e))
+
+The model's chain-like nature intuitively relates to sequences and lists. It processes one element in the sequence at one time step, which result is passed to the next to facilitate the compution of the next element.
+
+In short, it uses their internal state (memory) to process sequences of inputs, which enables it to process long sequential data to tackle tasks with context spreading in time. 
+
+One example is reading a Wikipedia article, where the model reads character by character and predicts the following words given the context.
+
+<img src="https://cdn-images-1.medium.com/max/600/1*f3O3GIYIWRZB0PPpP0eb9g.gif" width="550" height="auto" />
+
+(Source: [BAI3, 2021](https://www.analyticsvidhya.com/blog/2021/06/a-visual-guide-to-recurrent-neural-networks/))
+
+Another example of its use-case is in NLP, where each sentence can have a variable number of tokens. For example, the sentence "Delightful place to have dinner" results in 5 token, but "Food was nice but service wasn’t’" is 6, resulting in a mismatch. Even using the maximum sentence token length may also create astronomically high number of parameters making it least performant.
+
+Here's a basic idea of a RNN cell,
+
+<img src="https://datascience-enthusiast.com/figures/rnn_step_forward.png" width="550" height="auto" />
+
+(Source: [Fisseha Berhane, n.d.](https://datascience-enthusiast.com/DL/Building_a_Recurrent_Neural_Network-Step_by_Step_v1.html))
+
+In RNN, you have multiple repetitions of the same cell. For example, a sentence "Delightful place to have dinner" becomes `x1 = "Delightful"`, `x2 = "place"`, `x3 = "to"`, `x4 = "have"`, `x5 = "dinner"` (means `4` time steps).
+
+Below is an example,
+
+<img src="https://cdn-images-1.medium.com/max/800/1*FDRQz1wcw-kyr55rA-0P4A.gif" width="500" height="auto" />
+
+(Source: [BAI3, 2021](https://www.analyticsvidhya.com/blog/2021/06/a-visual-guide-to-recurrent-neural-networks/))
+
+<img src="https://lilianweng.github.io/lil-log/assets/images/encoder-decoder-example.png" width="400" height="auto" />
+
+(Source: [Lilian Weng, 2018](https://lilianweng.github.io/lil-log/2018/06/24/attention-attention.html))
+
+One familar example can be used is translation, that is done using the [Encoder and Decoder model (e.g. Seq2seq)](https://en.wikipedia.org/wiki/Seq2seq), which contains 2 parts,
+
+- **Encoder** that processes input sequence and compresses the information into a context vector (aka sentence embedding/"thought" vector) of a fixed length. It is expected to be a good summary of the meaning of the whole source sequence.
+- **Decoder** that emits the transformed output.
+
+(One disadvantage is that _it requires a fixed length_)
+
+However, RNN suffers from short-term memory. If the sequence is long enough, there might be a problem carrying information from earlier time steps to later ones and it may leave out important information from the beginning - this is a result of vanishing gradient as mentioned earlier.
+
+<img src="https://cdn-images-1.medium.com/max/800/1*d9cDMmLmqKYAAAKkI7eOjA.png" width="500" height="auto" />
+
+(Source: [BAI3, 2021](https://www.analyticsvidhya.com/blog/2021/06/a-visual-guide-to-recurrent-neural-networks/))
+
+The solution to tackle these vanishing gradient problem is to use LSTM and GRU RNN units.
+
+### [Long Short-term Memory (LSTM)](https://en.wikipedia.org/wiki/Long_short-term_memory)
+
+<img src="https://datascience-enthusiast.com/figures/LSTM.png" width="650" height="auto" />
+
+(Source: [Fisseha Berhane, n.d.](https://datascience-enthusiast.com/DL/Building_a_Recurrent_Neural_Network-Step_by_Step_v1.html))
+
+This contains the following components,
+
+- **Forget gate**: Keeps track of the memory to forget. For example in a sentence, if the subject changes from a singular word to a plural word, get rid of the previously stored memory value.
+
+- **Update gate**: Updates to reflect the latest state. For example in a sentence, if the new subject is plural, update the subject to become plural.
+
+- **Output gate**: Decides what the output should be given out.
+
+The previously factored importance would get reflected into the next subsequent time states.
+
+### [Gated Recurrent Unit (GRU)](https://en.wikipedia.org/wiki/Gated_recurrent_unit)
+
+<img src="https://www.researchgate.net/publication/339094287/figure/fig4/AS:855921337053186@1581078957497/The-structure-diagram-of-Gate-Recurrent-Unit-GRU-The-input-of-reset-gate-R-and.ppm" width="450" height="auto" />
+
+(Source: [Liqing Wei et., 2020](https://www.researchgate.net/publication/339094287_Prediction_of_Driver's_Attention_Points_Based_on_Attention_Model))
+
+This contains the following components,
+
+- **Update gate**: Similar to the forget gate of an LSTM. It decides what information to throw away and add.
+
+- **Reset gate**: Decides how much past information to forget.
 
 ## Generative Adversarial Network (GAN)
 
