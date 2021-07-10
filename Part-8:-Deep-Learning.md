@@ -703,7 +703,9 @@ With the Q-table matrix and model represented as such,
 
 In the case of Deep Q-Learning (DQL), it utilises ANN by creating the Q-Network that makes the action decision.
 
-<img src="https://i1.wp.com/rubikscode.net/wp-content/uploads/2019/07/rdq.jpg?w=772&ssl=1" width="500" height="auto" />
+<img src="https://www.novatec-gmbh.de/wp-content/uploads/reinforcement_learning_loop-650x294.png" width="500" height="auto" />
+
+(Source: [Philip Ossenkopp, 2018](https://www.novatec-gmbh.de/en/blog/deep-q-networks/))
 
 <img src="https://i1.wp.com/rubikscode.net/wp-content/uploads/2019/07/networks-1.jpg?w=627&ssl=1" width="500" height="auto" />
 
