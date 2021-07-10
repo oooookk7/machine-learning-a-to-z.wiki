@@ -614,14 +614,97 @@ This contains the following components,
 
 - **Reset gate**: Decides how much past information to forget.
 
-## Generative Adversarial Network (GAN)
+## [Generative Adversarial Network (GAN)](https://developers.google.com/machine-learning/gan/gan_structure)
 
-...
+<img src="https://cdn-images-1.medium.com/max/1600/1*tUhgr3m54Qc80GU2BkaOiQ.gif" width="500" height="auto" />
+
+<img src="https://cdn-images-1.medium.com/max/1600/1*5DG4hHjxAyWTfV1J3mRH_A.png" width="400" height="auto" />
+
+(Source: [Ajay Uppili Arasanipalai, 2019](https://blog.floydhub.com/gans-story-so-far/) - _1st being the process of each epoch generating a new fake data, and 2nd a result of such_)
+
+The idea is to use two neural networks, pitting one against the other (thus the "adversarial"), in order to generate new, synthetic instances of data that can pass for real data. They are used widely in image generation, video generation and voice generation.
+
+These are the few ways GAN can be used too, such as translating text into images or faces into emoji,
+
+<img src="https://editor.analyticsvidhya.com/uploads/37782text-image-translation.PNG" width="400" height="auto" />
+
+<img src="https://editor.analyticsvidhya.com/uploads/12712photos-to-emoji.PNG" width="400" height="auto" />
+
+(Source: [HARSH_DHAMECHA, 2021](https://www.analyticsvidhya.com/blog/2021/06/a-detailed-explanation-of-gan-with-implementation-using-tensorflow-and-keras/))
+
+It is made up of 2 components, the **Generator** that generates new data instances, and the **Discriminator** that tries to distinguish the generated/fake data from the real dataset.
+
+<img src="https://editor.analyticsvidhya.com/uploads/68909architecture.PNG" width="600" height="auto" /> 
+
+(Source: [HARSH_DHAMECHA, 2021](https://www.analyticsvidhya.com/blog/2021/06/a-detailed-explanation-of-gan-with-implementation-using-tensorflow-and-keras/))
+
+The Discriminator algorithm tries to classify the input data, and predict the label or category the data belongs. They are concerned soley with the correlation. The Generator algorithm does the opposite, it simply attempts to predict features based on a given label.
+
+The Generator network is fed noise (e.g. random distribution) generates fake data from the noise before it is inputted to the Discrimator.
+
+1. **Phase 1**: Generator is fed random data, and creates some random images given to the Discriminator, which then takes classifies these fake noises using the random images and actual iamges. The difference between the predicted and actual results are backpropagated through the network and the weights of the Disciminator is updated (note that the Generator is not trained or updated in this phase).
+
+2. **Phase 2**: The produced fake images are then given to the Discrimator again and this time, real images are not given for comparison. The Generator learns by tricking the Discriminator into outputting false positives, and the Discriminator outputs probabilities which are assessed against the actual results and the weights updated from the prior backpropagation (note that the Discrimanator is not trained or updated in this phase).
 
 
-## Autoencoders
+<img src="https://www.researchgate.net/profile/Seiichi-Uchida/publication/333207236/figure/fig1/AS:760476535369728@1558323143100/Overview-of-the-GAN-framework.ppm" width="400" height="auto" />
 
-...
+(Source: [Seiichi Uchida et., 2019](https://www.researchgate.net/publication/333207236_Biosignal_Generation_and_Latent_Variable_Analysis_with_Recurrent_Generative_Adversarial_Networks))
+
+However, in some cases, the Generator produces only a single sample, and learns to trick the Discriminator with a single image or a few images to believe as real image. 
+
+Another involves the generator and discriminator oscillating during training, rather than converging to a fixed point. If one agent becomes much more powerful than the other, the learning signal to the other agent becomes useless, and the system does not learn. 
+
+One of the methods to improve such is to use Deep Convolution GAN.
 
 
-https://lilianweng.github.io/lil-log/2017/06/21/an-overview-of-deep-learning.html
+## [Autoencoders](https://blog.keras.io/building-autoencoders-in-keras.html)
+
+<img src="https://miro.medium.com/max/600/1*nqzWupxC60iAH2dYrFT78Q.png" width="450" height="auto" />
+
+(Source: [Deepak Birla, 2019](https://medium.com/@birla.deepak26/autoencoders-76bb49ae6a8f))
+
+<img src="https://blog.keras.io/img/ae/autoencoder_schema.jpg" width="400" height="auto" />
+
+(Source: [Francois Chollet, 2016](https://blog.keras.io/building-autoencoders-in-keras.html))
+
+<img src="https://www.jeremyjordan.me/content/images/2018/03/Screen-Shot-2018-03-07-at-8.24.37-AM.png" width="450" height="auto" />
+
+(Source: [JEREMY JORDAN, 2018](https://www.jeremyjordan.me/autoencoders/) - _ANN view_)
+
+Auto-encoding is a data compression algorithm.
+
+They are data-specific, meaning they will only be able to compress data similar to what they have been trained on. 
+
+They are also lossy, which means that the decompressed outputs will be degraded compared to the original inputs (similar to MP3 or JPEG compression) as opposed to lossless compression.
+
+They are learned automatically from data examples, and doesn't require any new engineering but just appropriate training data.
+
+It consists of the **Encoder** that maps the input into the **Code** (see bottleneck), and the **Decoder** that maps the **Code** to a reconstruction of the input.
+
+The practical applications of autoencoders are [data denoising](https://towardsdatascience.com/autoencoders-and-the-denoising-feature-from-theory-to-practice-db7f7ad8fc78) and [dimensionality reduction](https://towardsdatascience.com/dimensionality-reduction-pca-versus-autoencoders-338fcaf3297d) for data visualization.
+
+
+## Deep Reinforcement Learning
+
+In Q-learning, the formula is represented as such,
+
+<img src="https://i2.wp.com/rubikscode.net/wp-content/uploads/2019/07/image-15.png?w=467&ssl=1" width="450" height="auto" />
+
+(Source: [rubikscode.net, 2019](https://rubikscode.net/2019/07/08/deep-q-learning-with-python-and-tensorflow-2-0/))
+
+With the Q-table matrix and model represented as such,
+
+<img src="https://i2.wp.com/rubikscode.net/wp-content/uploads/2019/06/image-18.png?w=826&ssl=1" width="500" height="auto" />
+
+<img src="https://i1.wp.com/rubikscode.net/wp-content/uploads/2019/07/Qtable.jpg?w=772&ssl=1" width="500" height="auto" />
+
+(Source: [rubikscode.net, 2019](https://rubikscode.net/2019/07/08/deep-q-learning-with-python-and-tensorflow-2-0/))
+
+In the case of Deep Q-Learning (DQL), it utilises ANN by creating the Q-Network that makes the action decision.
+
+<img src="https://i1.wp.com/rubikscode.net/wp-content/uploads/2019/07/rdq.jpg?w=772&ssl=1" width="500" height="auto" />
+
+<img src="https://i1.wp.com/rubikscode.net/wp-content/uploads/2019/07/networks-1.jpg?w=627&ssl=1" width="500" height="auto" />
+
+(Source: [rubikscode.net, 2019](https://rubikscode.net/2019/07/08/deep-q-learning-with-python-and-tensorflow-2-0/))
