@@ -188,38 +188,36 @@ For matrix <img src="https://latex.codecogs.com/svg.latex?\large\color{White}U" 
 
 Then calculate the eigenvectors and eigenvalues, where each eigenvectors is normalized,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\lambda_1 = 25,\ \lambda_2 = 9"/>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\lambda_1 = 25,\ \lambda_2 = 9"/><br>
 
-
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}u_1 = \begin{pmatrix}1\\1\end{pmatrix} \rightarrow \begin{pmatrix}\frac{1}{\sqrt{2}}\\\frac{1}{\sqrt{2}}\end{pmatrix},\ u_2 = \begin{pmatrix}1\\1\end{pmatrix} \rightarrow \begin{pmatrix}\frac{1}{\sqrt{2}}\\-\frac{1}{\sqrt{2}}\end{pmatrix}"/>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}u_1 = \begin{pmatrix}1\\1\end{pmatrix} \rightarrow \begin{pmatrix}\frac{1}{\sqrt{2}}\\\frac{1}{\sqrt{2}}\end{pmatrix},\ u_2 = \begin{pmatrix}1\\1\end{pmatrix} \rightarrow \begin{pmatrix}\frac{1}{\sqrt{2}}\\-\frac{1}{\sqrt{2}}\end{pmatrix}" />
 
 For matrix <img src="https://latex.codecogs.com/svg.latex?\large\color{White}V^T" />, find the following,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}A^TA = \begin{pmatrix}13 & 12 & 2\\12 & 13 & -2\\2 & -2 & 8\end{pmatrix}" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}A^TA = \begin{pmatrix}13 & 12 & 2\\12 & 13 & -2\\2 & -2 & 8\end{pmatrix}" />
 
 Then calculate the eigenvectors and eigenvalues, where each eigenvectors is normalized,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\lambda_1 = 25,\ \lambda_2 = 9,\ \lambda_3 = 0"/>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\lambda_1 = 25,\ \lambda_2 = 9,\ \lambda_3 = 0"/><br>
 
-
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}u_1 = \begin{pmatrix}1\\1\\0\end{pmatrix} \rightarrow \begin{pmatrix}\frac{1}{\sqrt{2}}\\\frac{1}{\sqrt{2}}\\0\end{pmatrix},\ u_2 = \begin{pmatrix}1\\-1\\4\end{pmatrix} \rightarrow \begin{pmatrix}\frac{1}{\sqrt{18}}\\-\frac{1}{\sqrt{18}}\\\frac{4}{\sqrt{18}}\end{pmatrix},\ u_3 = \begin{pmatrix}-2\\2\\1\end{pmatrix} \rightarrow \begin{pmatrix}\frac{2}{3}\\-\frac{2}{3}\\-\frac{1}{3}\end{pmatrix}"/>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}u_1 = \begin{pmatrix}1\\1\\0\end{pmatrix} \rightarrow \begin{pmatrix}\frac{1}{\sqrt{2}}\\\frac{1}{\sqrt{2}}\\0\end{pmatrix},\ u_2 = \begin{pmatrix}1\\-1\\4\end{pmatrix} \rightarrow \begin{pmatrix}\frac{1}{\sqrt{18}}\\-\frac{1}{\sqrt{18}}\\\frac{4}{\sqrt{18}}\end{pmatrix},\ u_3 = \begin{pmatrix}-2\\2\\1\end{pmatrix} \rightarrow \begin{pmatrix}\frac{2}{3}\\-\frac{2}{3}\\-\frac{1}{3}\end{pmatrix}"/><br>
 
 
 Then it should be use to form matrices such that,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}A = USV^T = \begin{pmatrix}\frac{1}{\sqrt{2}} & \frac{1}{\sqrt{2}}\\\frac{1}{\sqrt{2}} & -\frac{1}{\sqrt{2}}\end{pmatrix} \begin{pmatrix}5 & 0 & 0\\0 & 3 & 0\end{pmatrix}\begin{pmatrix}\frac{1}{\sqrt{2}} & \frac{1}{\sqrt{2}} & 0\\ \frac{1}{\sqrt{18}} & -\frac{1}{\sqrt{18}} & \frac{4}{\sqrt{18}}\\ \frac{2}{3} & -\frac{2}{3} & -\frac{1}{3}\end{pmatrix}"/>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}A = USV^T = \begin{pmatrix}\frac{1}{\sqrt{2}} & \frac{1}{\sqrt{2}}\\\frac{1}{\sqrt{2}} & -\frac{1}{\sqrt{2}}\end{pmatrix} \begin{pmatrix}5 & 0 & 0\\0 & 3 & 0\end{pmatrix}\begin{pmatrix}\frac{1}{\sqrt{2}} & \frac{1}{\sqrt{2}} & 0\\ \frac{1}{\sqrt{18}} & -\frac{1}{\sqrt{18}} & \frac{4}{\sqrt{18}}\\ \frac{2}{3} & -\frac{2}{3} & -\frac{1}{3}\end{pmatrix}"/><br>
 
 #### Calculating co-variance matrix
 
 The co-variance matrix can be calculated as such,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\textup{cov}_{population} = \frac{\mathbf{X}^T\mathbf{X}}{N}"/>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\textup{cov}_{population} = \frac{\mathbf{X}^T\mathbf{X}}{N}"/><br>
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\textup{cov}_{sample} = \frac{\mathbf{X}^T\mathbf{X}}{N -  1}"/>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\textup{cov}_{sample} = \frac{\mathbf{X}^T\mathbf{X}}{N -  1}"/><br>
 
 Where,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{X}^T\mathbf{X} = VS^2V^T"/>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\mathbf{X}^T\mathbf{X} = VS^2V^T"/><br>
 
 ### [Kernel PCA](https://en.wikipedia.org/wiki/Kernel_principal_component_analysis)
 
