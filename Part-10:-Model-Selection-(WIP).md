@@ -72,3 +72,22 @@ Probably the simplest and most widely used method for estimating prediction erro
 An example is the widely used k-fold cross-validation that splits the training dataset into k folds where each example appears in a test set only once.
 
 Another is the leave one out (LOOCV) where the test set is comprised of a single sample and each sample is given an opportunity to be the test set, requiring N (the number of samples in the training set) models to be constructed and evaluated.
+
+## k-fold
+
+Shuffle the dataset randomly.
+Split the dataset into k groups
+For each unique group:
+Take the group as a hold out or test data set
+Take the remaining groups as a training data set
+Fit a model on the training set and evaluate it on the test set
+Retain the evaluation score and discard the model
+Summarize the skill of the model using the sample of model evaluation scores
+
+## Grid search
+
+...
+
+## Lasso
+
+https://scikit-learn.org/stable/auto_examples/linear_model/plot_lasso_model_selection.html
