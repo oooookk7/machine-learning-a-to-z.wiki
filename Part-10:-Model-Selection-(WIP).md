@@ -73,16 +73,46 @@ An example is the widely used k-fold cross-validation that splits the training d
 
 Another is the leave one out (LOOCV) where the test set is comprised of a single sample and each sample is given an opportunity to be the test set, requiring N (the number of samples in the training set) models to be constructed and evaluated.
 
-## k-fold
+## [k-fold Cross Validation](https://machinelearningmastery.com/k-fold-cross-validation/)
 
-Shuffle the dataset randomly.
-Split the dataset into k groups
-For each unique group:
-Take the group as a hold out or test data set
-Take the remaining groups as a training data set
-Fit a model on the training set and evaluate it on the test set
-Retain the evaluation score and discard the model
-Summarize the skill of the model using the sample of model evaluation scores
+<img src="https://miro.medium.com/max/1400/1*jV0KAk3OgKlY1tI_7FFKQw.png" width="500" height="auto" />
+
+(Source: [Rukshan Pramoditha, 2020](https://towardsdatascience.com/k-fold-cross-validation-explained-in-plain-english-659e33c0bc0))
+
+For example, in the training data,
+
+> Sample data `[0.1, 0.2, 0.3, 0.4, 0.5, 0.6]`
+>
+> - Fold1: `[0.5, 0.2]`
+> - Fold2: `[0.1, 0.3]`
+> - Fold3: `[0.4, 0.6]`
+
+The configuration becomes like this,
+
+> - (Iteration 1) **Model (param 1)**: Trained on Fold1 + Fold2, Tested on Fold3
+> - (Iteration 2) **Model (param 2)**: Trained on Fold2 + Fold3, Tested on Fold1
+> - (Iteration 3) **Model (param 3)**: Trained on Fold1 + Fold3, Tested on Fold2
+
+
+
+<img src="https://miro.medium.com/max/2000/1*aNizO4C0Ub3JsItCgz0TIA.png" width="800" height="auto" />
+
+(Source: [Rukshan Pramoditha, 2020](https://towardsdatascience.com/k-fold-cross-validation-explained-in-plain-english-659e33c0bc0))
+
+To give an insight of the process (from [machinelearningmastery.com](https://machinelearningmastery.com/k-fold-cross-validation/)), 
+
+> 1. Shuffle the dataset randomly.
+> 2. Split the dataset into `k` groups
+> 3. For each unique group:
+>    1. Take the group as a hold out or test data set
+>    2. Take the remaining groups as a training data set
+>    3. Fit a model on the training set and evaluate it on the test set
+>    4. Retain the evaluation score and discard the model
+> 4. Summarize the skill of the model using the sample of model evaluation scores
+
+
+https://towardsdatascience.com/k-fold-cross-validation-explained-in-plain-english-659e33c0bc0
+
 
 ## Grid search
 
