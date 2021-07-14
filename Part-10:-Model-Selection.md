@@ -12,6 +12,6 @@ See related notebook `10/k-fold_and_grid-search.ipynb`.
 
 See related notebook for simple application `10/aic_and_bic.ipynb`.
 
-## XGBoost
+## [XGBoost](https://xgboost.readthedocs.io/)
 
 See related notebook `10/xg_boost-classifier.ipynb` (for classifier) and `10/xg_boost-regressor.ipynb` (for regressor).
