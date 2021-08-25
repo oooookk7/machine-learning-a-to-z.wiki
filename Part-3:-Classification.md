@@ -118,6 +118,12 @@ For Elasticnet, [it is a combination of L1 and L2](https://machinelearningmaster
 2. L2 preferes weight vectors with many small weights, L1 prefers sparse solutions with some larger weights but many more weights set to `0`.
 3. L1 regularization leads to much sparser weight vectors and far fewer features.
 
+Imagine the scenario of deducting the weight each time the cost function attempts to find the optimal max weights.
+
+<img src="L1-L2-weight.png" width="500" height="auto" />
+
+(Source: [Machine Learning & My Music, 2019](https://www.youtube.com/watch?v=QNxNCgtWSaY))
+
 For finding the optimized <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\lambda" />, read [here](https://developers.google.com/machine-learning/crash-course/regularization-for-simplicity/lambda).
 
 #### Decision boundary
