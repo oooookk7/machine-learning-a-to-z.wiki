@@ -14,12 +14,15 @@ Note that k-fold is different from its extension, the [Stratified k-fold](https:
 
 (Source: [Z² Little, 2020](https://xzz201920.medium.com/stratifiedkfold-v-s-kfold-v-s-stratifiedshufflesplit-ffcae5bfdf))
 
+Instead of a single fold as the test dataset, it takes samples from each fold to set as parts of the test data. It only and always shuffles data **1 time** before splitting.
+
 Or the [Stratified shuffle split](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.StratifiedShuffleSplit.html?highlight=stratifiedshufflesplit)
 
 <img src="https://miro.medium.com/max/1166/0*aTMi1QU2F5eimluf.png" width="400" height="auto" />
 
 (Source: [Z² Little, 2020](https://xzz201920.medium.com/stratifiedkfold-v-s-kfold-v-s-stratifiedshufflesplit-ffcae5bfdf))
 
+In shuffle split, the data is shuffled **every time** and then split, meaning that the test sets may overlap between the splits.
 
 ## [Akaike information criterion (AIC)](https://en.wikipedia.org/wiki/Akaike_information_criterion) and [Bayesian information criterion (BIC)](https://en.wikipedia.org/wiki/Bayesian_information_criterion)
 
