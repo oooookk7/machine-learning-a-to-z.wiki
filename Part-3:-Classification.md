@@ -120,7 +120,7 @@ For Elasticnet, [it is a combination of L1 and L2](https://machinelearningmaster
 
 Imagine the scenario of deducting the weight each time the cost function attempts to find the optimal max weights.
 
-<img src="L1-L2-weight.png" width="500" height="auto" />
+<img src="https://raw.githubusercontent.com/oooookk7/machine-learning-a-to-z/master/L1-L2-weight.png" width="500" height="auto" />
 
 (Source: [Machine Learning & My Music, 2019](https://www.youtube.com/watch?v=QNxNCgtWSaY))
 
