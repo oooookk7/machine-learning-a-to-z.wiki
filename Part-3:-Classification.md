@@ -100,7 +100,7 @@ In short, we want to find the values of <img src="https://latex.codecogs.com/svg
 
 In some cases, we want to [regularize](https://en.wikipedia.org/wiki/Regularization_(mathematics)) the weights to find the optimal weight to prevent overfitting. To do so, we add a [regularization function <img src="https://latex.codecogs.com/svg.latex?\large\color{White}r(\mathbf{w})" /> to penalize large weights](https://web.stanford.edu/~jurafsky/slp3/5.pdf) where,
 
-<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\hat{\mathbf{w}} = argmax_{(\mathbf{w})}(\hat{L}(\mathbf{w}\ |\ \mathbf{x}_i, y_i\ \forall\ i \in [1, n])) + r(\mathbf{w})" /><br>
+<img src="https://latex.codecogs.com/svg.latex?\large\color{White}\hat{\mathbf{w}} = argmax_{(\mathbf{w})}(\hat{L}(\mathbf{w}\ |\ \mathbf{x}_i, y_i\ \forall\ i \in [1, n])) - r(\mathbf{w})" /><br>
 
 For L2 type, there is the **[Ridge regression (L2)](https://en.wikipedia.org/wiki/Tikhonov_regularization)** where (for [dual problem](https://www.youtube.com/watch?v=4OifjG2kIJQ), read [here](https://jack.valmadre.net/notes/2014/09/03/ridge-regression-dual/)) where,
 
@@ -113,6 +113,10 @@ For L1 type, there is the **[Lasso regression (L1)](https://en.wikipedia.org/wik
 For Elasticnet, [it is a combination of L1 and L2](https://machinelearningmastery.com/elastic-net-regression-in-python) where,
 
 <img src="https://latex.codecogs.com/svg.latex?\large\color{White}r(\mathbf{w}) = \lambda \sum_{j=0}^{p} |{\beta}_j| + (1 - \lambda)\sum_{j=0}^{p} {\beta}_j^2" /><br>
+
+1. L1 regularization is more complex as the derivative of <img src="https://latex.codecogs.com/svg.latex?\large\color{White}|\beta|"/> is non-continuous at `0`.
+2. L2 preferes weight vectors with many small weights, L1 prefers sparse solutions with some larger weights but many more weights set to `0`.
+3. L1 regularization leads to much sparser weight vectors and far fewer features.
 
 For finding the optimized <img src="https://latex.codecogs.com/svg.latex?\large\color{White}\lambda" />, read [here](https://developers.google.com/machine-learning/crash-course/regularization-for-simplicity/lambda).
 
