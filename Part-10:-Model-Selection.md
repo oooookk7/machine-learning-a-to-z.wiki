@@ -8,6 +8,19 @@ It is the process of selecting one final ML model from among a collection of can
 
 See related notebook `10/k-fold_and_grid-search.ipynb`.
 
+Note that k-fold is different from its extension, the [Stratified k-fold](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.StratifiedKFold.html),
+
+<img src="https://miro.medium.com/max/562/0*QKJTHrcriSx2ZNYr.png" width="400" height="auto" />
+
+(Source: [Z² Little, 2020](https://xzz201920.medium.com/stratifiedkfold-v-s-kfold-v-s-stratifiedshufflesplit-ffcae5bfdf))
+
+Or the [Stratified shuffle split](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.StratifiedShuffleSplit.html?highlight=stratifiedshufflesplit)
+
+<img src="https://miro.medium.com/max/1166/0*aTMi1QU2F5eimluf.png" width="400" height="auto" />
+
+(Source: [Z² Little, 2020](https://xzz201920.medium.com/stratifiedkfold-v-s-kfold-v-s-stratifiedshufflesplit-ffcae5bfdf))
+
+
 ## [Akaike information criterion (AIC)](https://en.wikipedia.org/wiki/Akaike_information_criterion) and [Bayesian information criterion (BIC)](https://en.wikipedia.org/wiki/Bayesian_information_criterion)
 
 See related notebook for simple application `10/aic_and_bic.ipynb`.
